@@ -1,0 +1,25 @@
+.c-product-group-link {
+    background-color: color(white);
+    border: 1px solid color(gray, border-light);
+    padding: 14px 20px;
+    color: color(black);
+    display: block;
+    position: relative;
+
+    text-decoration: none;
+    
+
+    h4 {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    p {
+        color: color(gray, text-light);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.5;
+        min-height: 1.5em;
+    }
+}

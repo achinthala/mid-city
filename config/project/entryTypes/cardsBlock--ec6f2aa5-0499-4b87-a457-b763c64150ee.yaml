@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: green
+description: null
+fieldLayouts:
+  159a14aa-9ef6-466e-8030-bac0e634c2cc:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:59:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7d81c3c1-db62-4e33-a664-6c7e9be4a1b9 # Blocks - Card Slider - Headline
+            handle: null
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a55c6b6e-ca52-489a-88c1-a6489ec8abf3
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:59:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 691788a7-bbb1-4f13-ac8d-8170067852c1 # Homepage CTA Section - Subtitle
+            handle: null
+            instructions: null
+            label: Subtitle
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6a8906fa-f83e-4c89-803f-0392594d9c47
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:59:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6d5eafe1-bb53-4846-8201-3532fce1249d # Blocks - Card Slider - Cards - Text
+            handle: text
+            instructions: null
+            label: Text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d3a986ce-29ea-4639-9de4-30ea4d664638
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 8cc6c6ed-5a44-4637-b403-371893f4ca99
+        userCondition: null
+    thumbFieldKey: null
+handle: cardsBlock
+hasTitleField: false
+icon: square
+name: 'Card Slider - Card'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

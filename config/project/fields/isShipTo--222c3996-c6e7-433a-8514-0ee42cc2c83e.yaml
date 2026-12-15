@@ -1,0 +1,13 @@
+columnSuffix: yatcbrcv
+handle: isShipTo
+instructions: 'Synced from Eclipse - whether the account and its addresses are available to be shipped to'
+name: 'Is Ship To'
+searchable: false
+settings:
+  default: true
+  offLabel: 'No'
+  onLabel: 'Yes'
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

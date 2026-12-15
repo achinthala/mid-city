@@ -1,0 +1,13 @@
+columnSuffix: kbslgmgb
+handle: syncProductPrice
+instructions: 'Turn on and save product to clear cached customer prices and re-sync price with eclipse on next page load'
+name: 'Sync Product Price'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

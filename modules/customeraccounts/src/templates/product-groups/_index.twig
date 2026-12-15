@@ -1,0 +1,29 @@
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Product Groups" %}
+{% set elementType = 'modules\\customeraccounts\\elements\\ProductGroup' %}
+
+{% set selectedSubnavItem = 'product-groups' %}
+
+{% set crumbs = [
+  {
+    label: 'Customer Accounts',
+    url: cpUrl('customer-accounts'),
+  },
+  {
+    label: 'Product Groups',
+    url: cpUrl('customer-accounts/product-groups'),
+  },
+] %}
+
+{% set tabs = {
+  content: {
+    label: 'Product Groups'|t,
+    url: cpUrl('customer-accounts/product-groups'),
+  },
+} %}
+
+{% block actionButton %}
+    {% if currentUser.can('create-customer-accounts') %}
+        <a class="btn submit add icon" href="{{ url('customer-accounts/product-groups/new') }}">{{ "New Product Group"|t }}</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+columnSuffix: oovqqfmh
+handle: formSelector
+instructions: null
+name: 'Blocks - Form - Form Selector'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: 1
+  selectionLabel: 'Select a Form'
+  showSearchInput: true
+  showSiteMenu: true
+  sources: '*'
+  targetSiteId: null
+  validateRelatedElements: true
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: verbb\formie\fields\Forms

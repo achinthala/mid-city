@@ -1,0 +1,31 @@
+.o-form {
+    &__label {
+        display: block;
+        width: 100%;
+        font-size: 12px;
+
+        &:not(:last-child) {
+            margin-bottom: 12px;
+        }
+
+        > strong {
+            display: block;
+            margin-bottom: 7px;
+        }
+    }
+
+    input {
+        font-size: 14px;
+        display: block;
+        width: 100%;
+    }
+
+    &__errors {
+        font-size: 11px;
+
+        .o-message {
+            font-weight: 500;
+            font-size: inherit;
+        }
+    }
+}

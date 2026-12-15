@@ -1,0 +1,157 @@
+{#
+  How to name/use:
+  {% import '_macros/_images' as images %}
+#}
+
+{#
+    Foreground
+    Provides a foreground img element, with retina srcset, lazily loaded by default.
+
+    @param {object} asset,
+    @param {string|object} transform,
+        either the name of the desired transform
+        OR an valid transform object, e.g.
+        {
+            'width': 800, * REQUIRED
+            'height': 450,
+            'quality': 82,
+            'format': 'auto',
+        }
+    @param {object} options (optional)
+        {
+            {string} alt (optional), defaults to asset.title
+            {boolean} lazyLoad (optional), defaults to true
+            {string} classes (optional)
+            {array} transformSizes (optional), set objects with props "scale" and optional prop "quality" - defaults to 1x, 2x
+            {string} sizes (optional), defaults to "100vw"
+        }
+
+    Usage:
+    - {{ images.foreground(image, {width: 2060, height: 1220}) }}
+    - {{ images.foreground(img.image.one(), { width: 64 }, { lazyLoad: false, classes: 'c-product-feature__thumbnail' }) }}
+#}
+{% macro foreground(asset, transform, options = {}) %}{% apply spaceless %}
+    {# define defaults & compose over-rides #}
+    {% set defaults = {
+        alt: asset.alt ?? asset.title ?? null,
+        lazyLoad: true,
+        classes: "",
+        transformSizes: [
+            { scale: 1 },
+            { scale: 2 },
+        ],
+        sizes: "100vw",
+    } %}
+    {% set options = defaults|merge(options) %}
+
+
+    {% if asset is iterable %}
+        {# normalize the provided image transform object,
+        # - take Craft's Image Transform object pattern https://docs.craftcms.com/v3/image-transforms.html#defining-transforms-in-your-templates
+        # - turn into Imager object pattern https://github.com/aelvan/Imager-Craft
+        #}
+        {% if transform is iterable %}
+            {# transform is a transform object, so dynamically create optimazations #}
+
+            {% set baseTransform = {
+                'width': transform.width,
+                'ratio': (transform.height|default(false) ? transform.width / transform.height : null),
+                'format': transform.format|default(null),
+                'mode': transform.mode|default('crop'),
+                'position': asset.getFocalPoint(),
+            } %}
+
+
+            {# create our optimized images #}
+            {% set sizes = options.transformSizes|map((t) => ({
+                width: baseTransform.width * t.scale,
+                jpegQuality: t.quality ?? 60
+            })) %}
+            {% set optimizations = craft.imagerx.transformImage(asset, sizes, baseTransform) %}
+
+        {% elseif transform is not null %}
+
+            {# transform is likely a string, so retrieve pre-generated optimizations #}
+            {% set optimizations = craft.imagerx.transformImage(asset, transform) %}
+            
+        {% endif %}
+
+        {% set imageSource = options.lazyLoad ?
+            craft.imagerx.placeholder({
+                width: optimizations[0].width,
+                height: optimizations[0].height
+            }) :
+            optimizations[0].url
+        %}
+
+        <img
+            class="{{ options.classes }}{% if options.lazyLoad %} lazyload{% endif %}"
+            src="{{ imageSource }}"
+            {%if options.lazyLoad %}data-{% endif %}srcset="{{ craft.imagerx.srcset(optimizations) }}"
+            sizes="{{ options.sizes }}"
+            alt="{{ options.alt }}"
+        />
+
+        
+
+    {% else %}
+        {# Not Iterable - src was passed in #}
+
+        <img class="{{ options.classes }} lazyload"
+            data-srcset="{{ asset }}"
+            sizes="{{ options.sizes }}"
+            alt="{{ options.alt }}"
+        />
+
+    {% endif %}
+
+{% endapply %}{% endmacro %}
+
+
+{#
+    Background
+    Provides a direct image url.
+
+    @param {object} asset,
+    @param {string|object} transform,
+        either the name of the desired transform
+        OR an valid transform object, e.g.
+        {
+            'width': 800, * REQUIRED
+            'height': 450,
+            'quality': 82,
+            'format': 'auto',
+        }
+
+    Usage:
+    - {{ images.background(image, {width: 2060, height: 1220}) }}
+    - {{ images.background(img.image.one(), { width: 64 }) }}
+#}
+{% macro background(asset, transform) %}{% apply spaceless %}
+
+    {# normalize the provided image transform object,
+     # - take Craft's Image Transform object pattern https://docs.craftcms.com/v3/image-transforms.html#defining-transforms-in-your-templates
+     # - turn into Imager object pattern https://github.com/aelvan/Imager-Craft
+     #}
+    {% if transform is iterable %}
+        {# transform is a transform object, so dynamically create optimazations #}
+
+        {% set transform = {
+            'width': transform.width,
+            'ratio': (transform.height|default(false) ? transform.width / transform.height : null),
+            'format': transform.format|default(null),
+            'mode': transform.mode|default('crop'),
+            'position': asset.getFocalPoint(),
+        } %}
+
+    {% elseif transform is not null %}
+        {# transform is likely a string, so retrieve pre-generated optimizations #}
+        {# TODO #}
+    {% endif %}
+
+    {# create our optimized image #}
+    {% set optimization = craft.imagerx.transformImage(asset, transform) %}
+
+    {# return optimized url #}
+    {{ optimization.url }}
+{% endapply %}{% endmacro %}

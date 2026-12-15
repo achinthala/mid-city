@@ -1,0 +1,25 @@
+{% set account = craft.customerAccounts.myCustomerAccount %}
+
+{% set userData = {} %}
+{% if currentUser %}
+    {% set userData = {
+        username: currentUser.username,
+        fullName: currentUser.fullName,
+        permission_tags: account ? account.permissionTags.ids() : [],
+        my_store_id: craft.customerAccounts.myStoreId,
+        my_store_label: craft.customerAccounts.myStoreLabel,
+        my_store_manager: craft.customerAccounts.myStoreManager,
+        is_admin: currentUser.admin ? true : false,
+
+        product_access: account.restrictProductAccess ? 'restricted' : 'full',
+        product_restrictions: craft.customerAccounts.buyLineRestrictions,
+    } %}
+{% endif %}
+
+{% set data = {
+    userIsLoggedIn: currentUser ? true : false,
+    rememberedUsername: craft.app.user.rememberedUsername,
+    userData: userData
+} %}
+
+<div data-vue-props>{{ data|json_encode|raw }}</div>

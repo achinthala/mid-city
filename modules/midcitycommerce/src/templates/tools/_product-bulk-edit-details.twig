@@ -1,0 +1,116 @@
+{% extends "commerce/_layouts/tools.twig" %}
+
+{% set title = "Product Bulk Edit Details" %}
+{% set fullPageForm = true %}
+
+{% block submitButton %}
+    <a class="btn submit" href="{{ url('commerce/tools/product-bulk-edit?reload=' ~ data.uid) }}">Reload</a>
+
+{% endblock %}
+
+{% set crumbs = [
+    {
+        label: 'Product Bulk Edit',
+        url: url('commerce/tools/product-bulk-edit'),
+    },
+    {
+        label: 'Details',
+        url: url('commerce/tools/product-bulk-edit/' ~ data.id),
+    },
+] %}
+
+{% block content %}
+
+    <style>
+        .product-bulk-edit-details td {
+            vertical-align: top;
+        }
+        .product-bulk-edit-details label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .product-bulk-edit-details h3 {
+            font-size: 18px;
+        }
+        .product-bulk-edit-details p + h3 {
+            margin-top: 35px;
+        }
+        .product-bulk-edit-details .flex-item-half {
+            flex: 0 0 45%;
+        }
+        .text-red {
+            color: red;
+        }
+    </style>
+
+    <div class="product-bulk-edit-details">
+        {# <h3>Basic Info:</h3> #}
+        <p>
+            <label>Run Date:</label>
+            <span>{{ data.dateCreated|date("F j, Y - g:ia") }}</span>
+        </p>
+        <p>
+            <label>MC #'s:</label>
+            <span>{{ data.mcInputRaw }}</span>
+        </p>
+
+        <h3>Updates:</h3>
+        {% if data.notice is not null %}
+            <p>
+                <label>Notice:</label>
+                {% if data.notice %}
+                    {{ data.notice }}
+                {% else %}
+                    <span class="text-red">clear</span>
+                {% endif %}
+            </p>
+        {% endif %}
+        {% if data.permissionTags is not null %}
+            <p>
+                <label>Permission Tags ({{ (data.permissionTagsMethod ?? 'override')|capitalize }}):</label>
+                {% for tag in data.permissionTags %}
+                    <span style="display:block;">
+                        <a href="{{ url('commerce/product-certifications/' ~ tag.id)  }}">{{ tag.title }}</a>
+                    </span>
+                {% endfor %}
+                {% if (data.permissionTagsMethod ?? 'override') == 'override' and not data.permissionTags|length %}
+                    <span class="text-red">clear</span>
+                {% endif %}
+            </p>
+        {% endif %}
+
+        <h3>Results:</h3>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div class="flex-item-half">
+                {# <p> #}
+                    <label>Updated Products ({{ data.itemsUpdatedIds|length }}):</label>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>MC#</th>
+                                <th>Product</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in data.itemsUpdated %}
+                                <tr>
+                                    <td>{{ item.productId }}</td>
+                                    <td><a href="{{ url('entries/products/' ~ item.id) }}">{{ item.title }}</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {# </p> #}
+            </div>
+            <div class="flex-item-half">
+                <p>
+                    <label style="margin-top: 8px;">Skipped MC #'s ({{ data.mcSkipped|length }}):</label>
+                    <span>{{ data.mcSkipped|join(', ') }}</span>
+                </p>
+            </div>
+        </div>
+        
+    </div>
+
+{% endblock %}

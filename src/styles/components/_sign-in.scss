@@ -1,0 +1,221 @@
+.c-sign-in {
+    --tX: 100%;
+    --tDuration: 0.6s;
+
+    position: fixed;
+    z-index: z-index(side-nav);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 80vw;
+    padding: 60px 20px;
+    transform: translate(var(--tX, 0px), var(--tY, 0px));
+    transition: transform var(--tDuration);
+    transition-timing-function: cubic-bezier(.4, .12, .97, .37);
+    box-shadow: -4px 0px 14px rgba(0, 0, 0, 0.3);
+
+    &.active {
+        --tX: 0px;
+        transition-timing-function: cubic-bezier(.12, .4, .27, .97);
+    }
+
+    &__contextContainer {
+        --context-tDuration: 0.4s;
+        --context-tDelay: calc(var(--context-tDuration) * 0.75);
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 200%;
+        > * {
+            flex: 0 0 50%;
+        }
+    }
+
+    &__formContainer {
+        --form-opacity: 1;
+        --form-visibility: visible;
+        --form-transition: all 0s;
+        --message-opacity: 0;
+        --message-visibility: hidden;
+        --message-transition: all 0s;
+        --message-tY: 10px;
+        position: relative;
+
+        &.showMessage {
+            --form-opacity: 0;
+            --form-visibility: hidden;
+            --form-transition: all 0.4s;
+            --form-tY: 6px;
+            --message-opacity: 1;
+            --message-visibility: visible;
+            --message-transition: all 0.6s 0.3s;
+            --message-tY: 0px;
+        }
+
+        // Context Management (sign in / forgot password)
+
+        opacity: 0;
+        visibility: hidden;
+        transition-property: opacity, transform, visibility, pointer-events;
+        transition-duration: var(--context-tDuration), var(--context-tDuration), 0s, 0s;
+        transition-delay: 0s, 0s, var(--context-tDuration), 0s;
+
+        &.active {
+            opacity: 1;
+            visibility: visible;
+            transition-delay: var(--context-tDelay);
+        }
+
+        &[data-context="sign-in"] {
+            transform: scale(0.8);
+
+            &.active {
+                transform: scale(1);
+            }
+        }
+        &[data-context="forgot-password"] {
+            transform: translateX(0%);
+
+            &.active {
+                transform: translateX(-100%);
+            }
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        opacity: var(--form-opacity);
+        visibility: var(--form-visibility);
+        transition: var(--form-transition);
+        translate: translateY(var(--form-tY, 0px));
+
+        > p {
+            flex: min-content;
+            line-height: 1.25;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        &.error {
+            animation: errorShake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+            transform: translateX(0px);
+        }
+    }
+
+    &__formContainer &__success {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) translateY(var(--message-tY, 0px));
+        width: 100%;
+        padding: 15px 15px 50px;
+        opacity: var(--message-opacity);
+        visibility: var(--message-visibility);
+        transition: var(--message-transition);
+        
+        font-size: 24px;
+        font-weight: 500;
+        text-align: center;
+        color: var(--color-2);
+    }
+
+    &__message {
+        margin-top: 4px;
+        min-height: 16px;
+    }
+
+    // &__error,
+    // &__success {
+    &__error {
+        font-size: 12px;
+        line-height: 1.33;
+        font-weight: 500;
+    }
+
+    &__error {
+        color: color(red);
+    }
+
+    // &__success {
+    //     color: color(green);
+    // }
+
+    &__form-options {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+
+        // take off 6px margin of children
+        // margin: 6px 0px 26px;
+        margin: 0px -6px 20px;
+
+        >button {
+            @include buttonReset;
+            font-size: 12px;
+            font-weight: 700;
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        > *,
+        > button {
+            margin: 6px;
+        }
+
+        .o-checkbox {
+            --checkbox-bg: #{color(gray, extra-light)};
+
+            &__label {
+                font-size: 12px;
+                font-weight: 700;
+            }
+        }
+    }
+
+    &__pageFilter {
+        @include pageFilter(1000);
+    }
+
+
+    @keyframes errorShake {
+        10% {
+            transform: translateX(5px);
+        }
+
+        20% {
+            transform: translateX(-5px);
+        }
+
+        30% {
+            transform: translateX(4px);
+        }
+
+        40% {
+            transform: translateX(-4px);
+        }
+
+        50% {
+            transform: translateX(3px);
+        }
+
+        60% {
+            transform: translateX(-3px);
+        }
+
+        70% {
+            transform: translateX(2px);
+        }
+
+        80% {
+            transform: translateX(-2px);
+        }
+
+        90% {
+            transform: translateX(1px);
+        }
+    }
+}

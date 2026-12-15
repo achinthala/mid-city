@@ -1,0 +1,61 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  dda3bc49-88ff-42bc-b008-8a549cc2c8ff:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:50b010c1-b437-4e8d-847f-dfbf40f8ecca'
+      - 'layoutElement:e5fb11f4-29aa-45af-98a3-2d40ec0eb129'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d901de3b-a86a-463a-8bd2-0bbd9273f948 # Questions - Question - Question
+            handle: null
+            instructions: null
+            label: Question
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 50b010c1-b437-4e8d-847f-dfbf40f8ecca
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1fea2c4c-159a-4703-a0c2-7154afb5ad75 # Questions - Question - Answer
+            handle: null
+            instructions: null
+            label: Answer
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e5fb11f4-29aa-45af-98a3-2d40ec0eb129
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: dbe941c0-0f61-4514-81aa-a3d02ace09df
+        userCondition: null
+    thumbFieldKey: null
+handle: question
+hasTitleField: false
+icon: null
+name: Question
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

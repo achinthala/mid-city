@@ -1,0 +1,59 @@
+// =============================================================================
+// OBJECTS/MODULES
+// =============================================================================
+
+
+.o-modules {
+    --module-gap: 50px;
+
+    >&__block:not(:last-child) {
+        margin-bottom: var(--module-gap, 50px);
+    }
+
+    @include mq($until: desktop) {
+        --module-gap: 35px;
+    }
+
+
+    // Sizes
+    &--xxs {
+        --module-gap: 10px;
+    }
+
+    &--xs {
+        --module-gap: 20px;
+    }
+
+    &--sm {
+        --module-gap: 30px;
+    }
+
+    &--lg {
+        --module-gap: 100px;
+
+        @include mq($until: desktop) {
+            --module-gap: 85px;
+        }
+
+        @include mq($until: tablet) {
+            --module-gap: 75px;
+        }
+    }
+    &--section {
+        --module-gap: var(--section-padding);
+    }
+
+
+    // With Borders
+    &--withBorders > &__block {
+        &:not(:last-child) {
+            padding-bottom: var(--module-gap, 50px);
+            border-bottom: 1px solid color(gray, light);
+        }
+
+        &--noBorders:not(:last-child) {
+            border-bottom: none;
+            padding-bottom: 0px;
+        }
+    }
+}

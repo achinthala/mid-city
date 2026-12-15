@@ -1,0 +1,30 @@
+fieldLayouts:
+  d9da7a5a-1231-4080-ac22-93638a4df8a5:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 255c42e1-f08e-4eda-aadb-eb727b36c281 # Invoice Notes
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 90ed01fc-6b68-4549-9645-1b06521df9e7
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: 49313349-f8ef-4946-812c-fab39ccaa81e
+        userCondition: null
+    thumbFieldKey: null
+handle: invoices
+name: Invoices
+sortOrder: 6

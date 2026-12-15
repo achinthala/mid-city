@@ -1,0 +1,19 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Ship Vias" %}
+{% set elementType = 'modules\\midcitycommerce\\elements\\ShipVia' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Ship Vias',
+    url: url('commerce/ship-vias'),
+  },
+] %}
+
+
+{% block actionButton %}
+  {% if currentUser.can('mcc:manage-ship-vias') %}
+    <a class="btn submit add icon" href="{{ url('commerce/ship-vias/new') }}"> {{ "New Ship Via"|t }}</a>
+	{% endif %}
+{% endblock %}

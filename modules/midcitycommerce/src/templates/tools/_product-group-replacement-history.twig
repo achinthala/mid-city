@@ -1,0 +1,85 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% paginate historyQuery.limit(20) as pageInfo, history %}
+
+
+{% set title = "Product Group Replacement" %}
+{% set fullPageForm = true %}
+{% set submitButtonLabel = "Assign" %}
+
+{% block submitButton %}{% endblock %}
+
+{% set crumbs = [
+    {
+        label: 'Product Group Replacement',
+        url: url('commerce/tools/product-group-replacement'),
+    },
+    {
+        label: 'History',
+        url: url('commerce/tools/product-group-replacement-history'),
+    },
+] %}
+
+{% block content %}
+    <style>
+        .text-red {
+            color: red;
+        }
+        .text-green {
+            color: green;
+        }
+    </style>
+    <table>
+        <thead>
+            <tr>
+                <th title="id">ID</th>
+                <th title="Timestamp">Timestamp</th>
+                <th title="Original MC#">Original MC#</th>
+                <th title="Replacement MC#">Replacement MC#</th>
+                <th title="Count Replaced">Count</th>
+                <th title="Email Sent">Email Sent</th>
+                <th title="Reverted">Status</th>
+                {# <th title="Action - Undo">Undo</th> #}
+                <th title="View Details">Details</th>
+            </tr>
+        </thead>
+        {% for record in history %}
+            <tr>
+                <td>{{ record.id }}</td>
+                <td style="white-space: nowrap;">{{ record.dateCreated|date("Y-m-j g:ia") }}</td>
+                <td><a href="{{ record.originalProduct.getCpEditUrl() }}" target="_blank">{{ record.originalProduct.productId }}</a></td>
+                <td><a href="{{ record.newProduct.getCpEditUrl() }}" target="_blank">{{ record.newProduct.productId }}</a></td>
+                <td>{{ record.itemsUpdated }}</td>
+
+                {% if record.emailSent %}
+                    <td class="text-green">Yes</td>
+                {% else %}
+                    <td class="text-red">No</td>
+                {% endif %}
+
+                {% if record.reverted %}
+                    <td class="text-red">Reverted</td>
+                {% else %}
+                    <td class="text-green">Success</td>
+                {% endif %}
+                {# <td><a href="{{ cpUrl('commerce/tools/product-group-replacement/undo/' ~ record.uid) }}">Undo</a></td> #}
+                <td><a href="{{ cpUrl('commerce/tools/product-group-replacement-history/' ~ record.id) }}">Details</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+
+{% endblock %}
+
+{% block footer %}
+    
+    <div id="count-container" class="light flex-grow">
+        {% include '_includes/pagination' with {
+            'pageInfo' : pageInfo,
+            'itemLabel' : 'Replacement Record',
+            'itemsLabel': 'Replacement Records'
+        } %}
+    </div>
+    
+
+{% endblock %}

@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  7592bfdb-fdac-4e2b-b349-b6824ed3762b:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7033a13a-259c-4910-9ea3-b2ba04bbfa60 # Blocks - Location Slider - Locations
+            handle: locations
+            instructions: null
+            label: Locations
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 73153f89-fd69-4e73-b915-dd630ba4b41a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: f4d1130f-a8ea-4458-9eea-5223cbf5aca4
+        userCondition: null
+    thumbFieldKey: null
+handle: locationSlider2
+hasTitleField: false
+icon: null
+name: 'Location Slider'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

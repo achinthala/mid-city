@@ -1,0 +1,51 @@
+.c-product-images {
+    --images-gap: 10px;
+    display: flex;
+
+    // --- on desktop, slide icons underneath and rotate horizontally --- //
+    @include mq($until: desktop) {
+        flex-direction: column-reverse;
+    }
+
+    &__icons {
+        flex: 0 0 70px;
+        margin-right: var(--images-gap);
+
+        @include mq($until: desktop) {
+            flex: unset;
+        }
+
+
+        .o-product-image {
+            cursor: pointer;
+            width: 100%;
+
+            @include mq($until: desktop) {
+                width: auto;
+                display: inline-block;
+                width: 70px;
+                padding-bottom: 70px;
+            }
+
+            @include mq($until: tablet-lg) {
+                --product-padding: 4px;
+                width: 50px;
+                padding-bottom: 50px;
+            }
+            
+            &:not(:last-child) {
+                margin-bottom: var(--images-gap);
+
+                @include mq($until: desktop) {
+                    margin-bottom: 0px;
+                    margin-right: var(--images-gap);
+                }
+
+            }
+        }
+    }
+
+    &__featured {
+        flex: 1 1 auto;
+    }
+}

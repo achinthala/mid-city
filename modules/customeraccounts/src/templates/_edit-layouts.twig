@@ -1,0 +1,37 @@
+{% extends "_layouts/cp.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Customer Account Field Layout" %}
+{% set fullPageForm = true %}
+
+{% if not craft.app.config.general.allowAdminChanges %}
+    {% redirect "customer-accounts" %}
+{% endif %}
+
+{% block content %}
+    {# Have the form submit to a customer-accounts/save controller action #}
+    {{ actionInput('customer-accounts/field-layout/save') }}
+    
+    {# Have the save action redirect to /settings afterward #}
+    {{ redirectInput('customer-accounts/fields') }}
+
+    {{ forms.fieldLayoutDesignerField({
+        fieldLayout: craft.app.fields.getLayoutByType(
+            'modules\\customeraccounts\\elements\\CustomerAccount'
+        ),
+    }) }}
+    
+{% endblock %}
+
+
+{# {% set tabs = {
+  content: {
+    label: 'Accounts'|t,
+    url: cpUrl('customer-accounts'),
+  },
+  settings: {
+    label: 'Settings'|t,
+    url: '',
+  },
+} %} #}
+{# {% set selectedTab = 'settings' %} #}

@@ -1,0 +1,90 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  0898c1d6-a287-427a-bf93-8f871a72df7a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0dcecf1a-ee2c-43b7-829e-47ce79b34378 # User Basic Information - Job TItle
+            handle: null
+            instructions: null
+            label: 'Job TItle'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 36dc8cca-306f-4306-ad84-29e6c4b657a0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e5dd357f-e44a-4dd2-a932-e332a0c7c8b0 # User Basic Information - Company Name
+            handle: null
+            instructions: null
+            label: 'Company Name'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8c4ff1c8-cf50-40e8-84e1-60978b6ab2f7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6ac22c81-e4d4-432c-8edd-725d19b99c3f # Contact Info - Phone
+            handle: null
+            instructions: null
+            label: Phone
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 38634bba-31f2-4206-ab88-b900bd83b53f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2ff63c64-6815-455e-bab5-9bf808442268 # User Basic Information - Fax
+            handle: null
+            instructions: null
+            label: Fax
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8ca468db-f5fa-4522-af82-6b0d3492e65b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 3b9ce25a-feb7-49a6-8f91-77ac7601fea2
+        userCondition: null
+    thumbFieldKey: null
+handle: userBasicInformationBlock
+hasTitleField: false
+icon: null
+name: 'User Basic Information Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

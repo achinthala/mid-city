@@ -1,0 +1,217 @@
+{
+    "description": "STD BLK 3/4\"X 1/2\" 90 ELBOW",
+    "productGlType": "PVF",
+    "productStatusId": 1,
+    "keywords": "SBL903/4X1/2 BLACK ELL 34X12B90,269850140 04B21-25,SBL90,350-109,3/4\" X 1/2\" BLACK RED. ELBOW,3/4\" X 1/2\" BLACK RED. ELBOW, , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , , ,Webready,PDD4B1",
+    "priceAsProductId": null,
+    "matrixType": "",
+    "indexType": "Primary",
+    "priceLineId": "BLKFIT",
+    "unitWeight": 0.36,
+    "pdwItemId": null,
+    "buyLineId": "LEGEND",
+    "loadFactor": 0,
+    "commodityCode": "340",
+    "defaultSalesUomPosition": null,
+    "defaultPurchaseUomPosition": null,
+    "defaultTransferUomPosition": null,
+    "defaultAdjustmentUomPosition": null,
+    "defaultInventoryUomPosition": null,
+    "procureGroupId": "",
+    "selectCode": "",
+    "sortCode": "00000001880",
+    "catalogNumber": "350-109",
+    "tpCxRationalizedFlag": false,
+    "tpCxRationalizedDatetime": null,
+    "tpCxDeadStockFlag": false,
+    "createDate": "1997-04-15T05:00:00Z",
+    "createTime": "2022-10-28T21:16:11Z",
+    "createDateTime": "1997-04-15T21:16:11Z",
+    "createUser": "ECLIPSE",
+    "branchCostPerUm": "ea",
+    "branchCostPerQty": 1,
+    "upc": "",
+    "pricingUpdateIdentifiers": [
+      {
+        "index": 1,
+        "description": "MATCO350-109",
+        "value": ""
+      },
+      {
+        "index": 2,
+        "description": "ZMBLR0403",
+        "value": ""
+      },
+      {
+        "index": 3,
+        "description": "MC4973",
+        "value": ""
+      },
+      {
+        "index": 4,
+        "description": "269850140",
+        "value": ""
+      },
+      {
+        "index": 5,
+        "description": "",
+        "value": ""
+      },
+      {
+        "index": 6,
+        "description": "662545024233",
+        "value": ""
+      },
+      {
+        "index": 7,
+        "description": "",
+        "value": ""
+      },
+      {
+        "index": 8,
+        "description": "",
+        "value": ""
+      },
+      {
+        "index": 9,
+        "description": "CHA660147",
+        "value": ""
+      },
+      {
+        "index": 10,
+        "description": "",
+        "value": ""
+      }
+    ],
+    "alternateDescription": "",
+    "mergeProductId": null,
+    "msdsHazardousClass": "",
+    "msdsHazardousClassDescription": "",
+    "msdsHazardousIdNumber": "",
+    "msdsHazardousPackGroup": "",
+    "msdsHazardousCode": "",
+    "msdsSheetId": null,
+    "centralWarehouseType": "None",
+    "kitCalcSellMethod": "UseKitProductPrice",
+    "kitPrintComponentsFlag": false,
+    "kitCalcCogsMethod": "UseKitProductPrice",
+    "kitCalcCostMethod": "UseKitProductPrice",
+    "pointsProgramCalcPercentageFlag": false,
+    "inventoryOverrideGlAccountId": null,
+    "salesBudgetGroupId": "",
+    "workOrderTemplateId": "",
+    "workOrderQtyCreated": null,
+    "workOrderCalcSellMethod": "UseAssembledProductPrice",
+    "workOrderCalcCostMethod": "UseAssembledProductCost",
+    "workOrderSerialNumberPromptOption": "DefaultInprocessComplete",
+    "workOrderSerialNumberMask": "",
+    "treadDepth": null,
+    "prepaidFederalExciseTaxFlag": false,
+    "directShipFlag": false,
+    "directShipDefaultVendorId": null,
+    "dynamicKitFlag": false,
+    "dutyHarmonizingCode": "",
+    "countryOfOrigin": "",
+    "lastUpdateDate": "2022-10-03T05:00:00Z",
+    "lastUpdateTime": "2022-10-28T15:38:21Z",
+    "lastUpdateDateTime": "2022-10-03T15:38:21Z",
+    "erouteTimeToDeliverMinutes": null,
+    "erouteSpecialVolume": null,
+    "orderToInventoryPercentage": null,
+    "disableDuplicateOrderCheckFlag": false,
+    "secondarySerialNumber": "",
+    "productDimensionsLength": null,
+    "productDimensionsWidth": null,
+    "productDimensionsHeight": null,
+    "excludeDetailLotFromAvailIfOnHold": false,
+    "excludeDetailLotFromAvailIfQualityNotMet": false,
+    "defaultLeadTimeForProcessing": null,
+    "lockLineItemProcessingStepPosition": null,
+    "wizardSubroutine": "",
+    "parentPns": 83805,
+    "partialKitProratePriceFlag": false,
+    "deliveryLabelPer": "",
+    "productLocationClass": "",
+    "giftCardFlag": false,
+    "giftCardExpireDays": null,
+    "giftCardVerifyFlag": false,
+    "strategicPricingDefaultCoreStatus": "NON CORE D",
+    "okToRemoveTagAlongParentFromOrder": false,
+    "cutProductType": null,
+    "excludeRemnantPilPercentage": null,
+    "excludeRemnantQty": null,
+    "strategicPricingCoreStatusFamily": "",
+    "dimensionedProductType": "",
+    "dimensionedProductId": null,
+    "dimensionedProductHeight": null,
+    "dimensionedProductWidth": null,
+    "dimensionedProductModel": "",
+    "dimensionedProductOptions": "",
+    "excl856Directs": false,
+    "avalaraTaxCode": "",
+    "eanCode": "",
+    "webReady": false,
+    "mtrRequired": false,
+    "strategicPricingDefaultCoreness": 1,
+    "minRemnantQty": null,
+    "minRemnantCost": null,
+    "couponID": "",
+    "keySystem": "",
+    "masterSubProductsList": [],
+    "masterSubProductList": [],
+    "masterProductList": [],
+    "branchAccessList": [],
+    "strategicPricing": [],
+    "certificationCodes": [],
+    "inventoryAddDemandList": [
+      {
+        "addDemandRelationshipFactor": "None",
+        "addDemandProductId": 4973,
+        "addDemandProductPilFlag": false,
+        "addDemandExpireDate": null,
+        "addDemandToBranch": "7",
+        "addDemandFromBranch": "2",
+        "customers": []
+      }
+    ],
+    "kitComponents": [],
+    "kitParent": [],
+    "processingSteps": [],
+    "wizardtagdata": [],
+    "reminders": [],
+    "secondaryBuyLines": [],
+    "secondaryUpcs": [
+      {
+        "secondaryUpc": "66254506054"
+      },
+      {
+        "secondaryUpc": "03288836193"
+      },
+      {
+        "secondaryUpc": "08264706283"
+      },
+      {
+        "secondaryUpc": "84787700022"
+      },
+      {
+        "secondaryUpc": "66254502423"
+      }
+    ],
+    "substitutes": [],
+    "tagAlongs": [],
+    "taxExceptionGroups": [],
+    "uoms": [
+      {
+        "uom": "ea",
+        "uomQty": 1
+      }
+    ],
+    "webReferences": [],
+    "zoneInfoList": [],
+    "unitsMeasureNoCuts": [],
+    "dimChildProductId": [],
+    "shipRestrictExclude": [],
+    "shipRestrictInclude": [],
+    "updateKey": "F3F83F1746520FB2A10376B562AF6FF2",
+    "id": "4973"
+  }

@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  c3b0d795-b0a1-4e0f-8fbd-370b4422e732:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3737209a-928a-42ef-8e68-68c7c0bb3109 # Contact Links - Contact Info Links
+            handle: null
+            instructions: null
+            label: 'Contact Info Links'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d8924202-e581-46cf-8b19-559ad9a95926
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: fa55c403-3236-4f87-9821-5ae4f9abe3eb # Contact Links - Additional Links
+            handle: null
+            instructions: null
+            label: 'Additional Links'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3b7882e0-5a7f-43fe-9473-2172ff2d5d8a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: e8ec21bc-796d-45aa-81f7-bd9a7e7d4856
+        userCondition: null
+    thumbFieldKey: null
+handle: contactLinksBlock
+hasTitleField: false
+icon: null
+name: 'Contact Links Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

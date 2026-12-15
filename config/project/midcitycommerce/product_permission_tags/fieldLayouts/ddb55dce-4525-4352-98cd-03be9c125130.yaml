@@ -1,0 +1,73 @@
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 9fe044e4-747c-4269-8cf3-79f04c8075b1 # Product Selector
+        instructions: null
+        label: 'Restricted Products'
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: ecf48586-4bc3-4639-9c07-ebaad0507609
+        userCondition: null
+        warning: null
+        width: 50
+      -
+        elementCondition: null
+        fieldUid: c80dec8c-544e-481c-9fa8-4cd0a4799329 # Customer Account Selector
+        instructions: null
+        label: 'Certified Accounts'
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: d2904b91-7b90-4362-b918-035208901297
+        userCondition: null
+        warning: null
+        width: 50
+    name: Relations
+    uid: 37637b16-9d20-40ba-b1ad-83c58c7155d4
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 3be16d8d-dd72-4f50-ad35-afa202159893 # Buy Line ID
+        instructions: 'Products synced over with a matching Buy Line ID will be automatically added to this certification group'
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: f8c3099b-9a4b-4747-83fc-bf20234fd4b6
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: ecb75579-50e6-4b34-ba93-8d2830c328ca # Restricted Message
+        instructions: "Default message if blank:\r\n{ title } certification is required to purchase this item."
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 94c4e1a4-4d02-4765-a3ea-e68048458e3d
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 7a83c454-5991-4ef3-8cfb-1f6251f5180e # Require Equipment Compatibility Verification
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 33f4423e-56bf-4036-915b-9074ad78843e
+        userCondition: null
+        warning: null
+        width: 100
+    name: Settings
+    uid: 13f2c412-1b20-4814-ae65-3c5018648ce5
+    userCondition: null

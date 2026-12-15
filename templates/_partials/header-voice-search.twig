@@ -1,0 +1,131 @@
+{# Adds a global microphone control to the Vue header search after the bundle mounts. #}
+<style>
+  .c-search-bar__voice {
+    position: absolute;
+    top: 50%;
+    right: calc(11px + var(--search-btn-size) + 6px);
+    transform: translateY(-50%);
+    width: var(--search-btn-size);
+    height: var(--search-btn-size);
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--icon-color, #be1e2d);
+    cursor: pointer;
+  }
+  .c-search-bar__voice:hover,
+  .c-search-bar__voice.is-listening {
+    background-color: #f1f1f1;
+  }
+  .c-search-bar__voice svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: currentColor;
+    pointer-events: none;
+  }
+  .c-search-bar:has(.c-search-bar__voice) .c-search-bar__input {
+    padding-right: calc(26px + (var(--search-btn-size) * 2));
+  }
+</style>
+<script>
+  (function () {
+    // Edge/Chrome speech engines often append sentence punctuation (e.g. "valve.").
+    // Strip trailing . ? ! so voice queries match typed search.
+    function normalizeVoiceQuery(text) {
+      return String(text || '')
+        .trim()
+        .replace(/[.?!。．…]+$/g, '')
+        .trim();
+    }
+
+    function initVoiceSearch() {
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var form = document.querySelector('#main-search-bar .c-search-bar');
+      if (!form || form.querySelector('.c-search-bar__voice')) {
+        return;
+      }
+
+      var input = form.querySelector('input[name="q"]');
+      var submit = form.querySelector('.c-search-bar__submit');
+      if (!input || !submit) {
+        return;
+      }
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'c-search-bar__voice';
+      button.setAttribute('aria-label', SpeechRecognition ? 'Voice search' : 'Voice search is not supported in this browser');
+      button.disabled = !SpeechRecognition;
+      button.title = SpeechRecognition
+        ? 'Voice search'
+        : 'Voice search requires Chrome, Edge, or Safari';
+      button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v5c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></svg>';
+
+      form.insertBefore(button, submit);
+
+      if (!SpeechRecognition) {
+        return;
+      }
+
+      var recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      // Prefer raw transcript when the browser supports it (Chrome/Edge unspoken punctuation).
+      try {
+        if ('unspokenPunctuation' in recognition) {
+          recognition.unspokenPunctuation = false;
+        }
+      } catch (e) { /* ignore */ }
+      var finalTranscript = '';
+
+      button.addEventListener('click', function () {
+        try {
+          button.classList.add('is-listening');
+          recognition.start();
+        } catch (e) {
+          button.classList.remove('is-listening');
+        }
+      });
+
+      recognition.addEventListener('result', function (event) {
+        var transcript = Array.prototype.map.call(event.results, function (result) {
+          return result[0].transcript;
+        }).join('');
+        transcript = normalizeVoiceQuery(transcript);
+        input.value = transcript;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalTranscript = normalizeVoiceQuery(event.results[i][0].transcript);
+          }
+        }
+      });
+
+      recognition.addEventListener('end', function () {
+        button.classList.remove('is-listening');
+        var query = normalizeVoiceQuery(finalTranscript || input.value || '');
+        finalTranscript = '';
+        if (query) {
+          input.value = query;
+          window.location.href = '/search?q=' + encodeURIComponent(query);
+        }
+      });
+
+      recognition.addEventListener('error', function () {
+        button.classList.remove('is-listening');
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        window.setTimeout(initVoiceSearch, 400);
+      });
+    } else {
+      window.setTimeout(initVoiceSearch, 400);
+    }
+  })();
+</script>

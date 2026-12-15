@@ -1,0 +1,6 @@
+{# DocSearch v4 — CSS + preconnect (no npm). Include in <head>. @see https://docsearch.algolia.com/docs/docsearch/ #}
+{% set dsApp = getenv('DOCSEARCH_APP_ID')|default('')|trim %}
+{% if dsApp != '' %}
+<link rel="preconnect" href="https://{{ dsApp }}-dsn.algolia.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@4">
+{% endif %}

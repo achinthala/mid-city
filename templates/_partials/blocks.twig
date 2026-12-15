@@ -1,0 +1,20 @@
+{% if section is not defined %}
+    {# default props #}
+    {% set section = {
+        dividers: false,
+        blocks: []
+    } %}
+{% endif %}
+
+{% set component = {
+    dividers: dividers ?? section.dividers,
+    blocks: blocks ?? section.blocks,
+} %}
+
+<div class="o-modules{% if component.dividers %} o-modules--withBorders{% endif %}">
+    {% for block in component.blocks.all() %}
+        <div class="o-modules__block">
+            {% include "_partials/blocks/" ~ block.type.handle %}
+        </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,72 @@
+.o-split-view {
+    $split-view-break: 768px;
+    --col-gap: 125px;
+
+    margin: calc(-0.5 * var(--col-gap));
+
+    @include mq($from: $split-view-break) {
+        display: flex;
+
+        &--image-left {
+            flex-direction: row-reverse;
+        }
+
+        &--align-top {
+            align-items: flex-start;
+        }
+
+        &--align-center {
+            align-items: center;
+        }
+
+        &--align-bottom {
+            align-items: flex-end;
+        }
+    }
+
+    @include mq($until: 1200px) {
+        --col-gap: 100px;
+    }
+    @include mq($until: desktop) {
+        --col-gap: 60px;
+    }
+    @include mq($until: tablet-lg) {
+        --col-gap: 30px;
+    }
+
+
+    &__col {
+        flex: 1 1 50%;
+        margin: calc(0.5 * var(--col-gap));
+        
+        @include mq($until: desktop) {
+            flex: 1 1 60%;
+        }
+
+        @include mq($until: $split-view-break - 1px) {
+            &:not(:first-child) {
+                margin-top: 50px;
+            }
+        }
+
+
+        &--image {
+            flex: 0 2 500px;
+
+            @include mq($until: tablet-lg) {
+                flex: 0 2 350px;
+            }
+
+            img {
+                width: 100%;
+            }
+        }
+    }
+
+    .c-rte {
+        ul {
+            columns: 2;
+            column-gap: 50px;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+columnSuffix: plyyybsd
+handle: equipmentCompatibilityVerificationMessage
+instructions: 'When a customer has an item in their cart with a certification tag requiring verification, this message will appear in checkout with a required checkbox before purchasing.'
+name: 'Equipment Compatibility Verification Message'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

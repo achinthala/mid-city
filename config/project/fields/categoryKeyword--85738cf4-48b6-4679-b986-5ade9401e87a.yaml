@@ -1,0 +1,16 @@
+columnSuffix: tgwwomad
+handle: categoryKeyword
+instructions: 'Enter the PDD keyword associated with this category. This will be used to sync from eclipse.'
+name: 'Category Keyword'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

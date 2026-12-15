@@ -1,0 +1,86 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% paginate historyQuery.limit(20) as pageInfo, history %}
+
+
+{% set title = "Product Bulk Edit" %}
+{% set fullPageForm = true %}
+{% set submitButtonLabel = "Assign" %}
+
+{% block submitButton %}{% endblock %}
+
+{% set crumbs = [
+    {
+        label: 'Product Bulk Edit',
+        url: url('commerce/tools/product-bulk-edit'),
+    },
+    {
+        label: 'History',
+        url: url('commerce/tools/product-bulk-edit-history'),
+    },
+] %}
+
+{% block content %}
+    <style>
+        .text-red {
+            color: red;
+        }
+    </style>
+    <table>
+        <thead>
+            <tr>
+                <th title="Timestamp">Timestamp</th>
+                <th title="Input - MC #'s">MC #'s</th>
+                <th title="Field - Notice">Notice</th>
+                <th title="Field - Permission Tags">Permission Tags</th>
+                <th title="Skipped MC #'s">Updated</th>
+                <th title="Skipped MC #'s">Skipped</th>
+                <th title="Action - Reload">Reload</th>
+                <th title="View Details">Details</th>
+            </tr>
+        </thead>
+        {% for record in history %}
+            <tr>
+                <td style="white-space: nowrap;">{{ record.dateCreated|date("Y-m-j g:ia") }}</td>
+                <td>{{ record.mcInputIds|slice(0, 3)|join(', ') }}{% if record.mcInputIds|length > 3 %}...{% endif %}</td>
+                <td>
+                    {% if record.notice is not null %}
+                        {% if record.notice %}
+                            {{ record.notice|slice(0, 25) }}{{ record.notice|length > 25 ? "..." : "" }}
+                        {% else %}
+                            <span class="text-red">clear</span>
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if record.permissionTags is not null %}
+                        {% if record.permissionTags|length %}
+                            {{  record.permissionTags|map(tag => tag.title)|join(", ") }}
+                        {% else %}
+                            <span class="text-red">clear</span>
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td>{{ record.itemsUpdatedIds|length }}</td>
+                <td>{{ record.mcSkipped|length }}</td>
+                <td><a href="{{ cpUrl('commerce/tools/product-bulk-edit', { reload: record.uid }) }}">Reload</a></td>
+                <td><a href="{{ cpUrl('commerce/tools/product-bulk-edit/' ~ record.id) }}">Details</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+
+{% endblock %}
+
+{% block footer %}
+    
+    <div id="count-container" class="light flex-grow">
+        {% include '_includes/pagination' with {
+            'pageInfo' : pageInfo,
+            'itemLabel' : 'Edit Record',
+            'itemsLabel': 'Edit Records'
+        } %}
+    </div>
+    
+
+{% endblock %}

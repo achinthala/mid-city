@@ -1,0 +1,17 @@
+/*
+Breakpoints
+========================================================================== */
+//set media query breakpoints here
+
+$mq-breakpoints: (
+    xs: 320px,
+    mobile: 480px,
+    mobile-lg: 600px,
+    tablet: 740px,
+    sidebar: 740px,
+    tablet-lg: 850px,
+    mobile-nav: 850px,
+    desktop: 980px,
+    desktop-lg: 1180px,
+    wide: 1300px,
+) !default;

@@ -1,0 +1,73 @@
+/* ==========================================================================
+   OBJECTS/WRAPPER
+   ========================================================================== */
+
+
+
+.o-wrapper {
+
+	//default
+	--wrapper-width: 94vw;
+	--wrapper-max-width: 1340px;
+	--wrapper-margin: calc(50vw - 0.5 * min(var(--wrapper-width), var(--wrapper-max-width)));
+
+	display: block;
+	margin: 0 auto;
+
+	width: var(--wrapper-width);
+	max-width: var(--wrapper-max-width);
+	
+
+	&--relative {
+		position: relative;
+	}
+
+	&--sm {
+
+		--wrapper-width: 88vw;
+
+		@include mq($from: mobile) {
+			--wrapper-width: 80vw;
+			--wrapper-max-width: 1140px;
+		}
+
+	}
+
+	&--desktop-sm {
+
+		--wrapper-width: 88vw;
+
+		@include mq($from: tablet) {
+			--wrapper-width: 86vw;
+		}
+
+		@include mq($from: desktop) {
+			--wrapper-width: 80vw;
+			--wrapper-max-width: 1140px;
+		}
+	}
+
+	&--xs {
+		--wrapper-width: 75vw;
+		--wrapper-max-width: 900px;
+
+		@include mq($until: tablet-lg) {
+			--wrapper-width: 80vw;
+		}
+
+		@include mq($until: mobile-lg) {
+			--wrapper-width: 86vw;
+		}
+	}
+
+	&--article {
+		--wrapper-max-width: 740px;
+	}
+
+	&--no-print {
+		@media print {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+}

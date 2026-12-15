@@ -1,0 +1,32 @@
+defaultPlacement: beginning
+enableVersioning: true
+entryTypes:
+  -
+    handle: default
+    uid: d03e8955-6a51-4134-99ad-8aa5436fbd08 # Default
+  -
+    uid: 65430ca8-3cb1-4ad0-b9ee-c6fc3a361779 # Homepage
+  -
+    uid: 69c25393-c6ca-4e05-acbb-9a0519d2dce4 # FAQ
+  -
+    uid: a8c255e7-ea1b-4219-9b42-884dcfb6c0e8 # Locations
+handle: pages
+maxAuthors: 1
+minAuthors: 0
+name: Pages
+previewTargets:
+  -
+    label: 'Primary Entry Page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22: # Mid City Supply Co
+    enabledByDefault: true
+    hasUrls: true
+    template: _entry.twig
+    uriFormat: '{parent.uri}/{slug}'
+structure:
+  maxLevels: null
+  uid: 1edc457b-596f-4ffa-ab61-0a617bfe53a1
+type: structure

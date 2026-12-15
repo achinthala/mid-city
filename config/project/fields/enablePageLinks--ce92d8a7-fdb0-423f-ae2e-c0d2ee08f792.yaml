@@ -1,0 +1,13 @@
+columnSuffix: ukrqhhcy
+handle: enablePageLinks
+instructions: 'Use alphabetical page links at the top of the page for quick scrolling. NOTE: This feature will not work if "None" is selected for sort method.'
+name: 'Blocks - Table Lookup - Settings - Enable Page Links'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

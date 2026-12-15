@@ -1,0 +1,6 @@
+<div class="c-rte">
+    {{ block.text|replace({
+        '<table': '<div class="c-rte__table"><table',
+        '</table>': '</table></div>'
+    })|raw }}
+</div>

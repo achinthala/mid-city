@@ -1,0 +1,32 @@
+{% import "_macros/_images" as images %}
+
+<div class="c-product-images" data-product-images-app>
+    <div class="c-product-images__icons">
+        {% set featuredImage = product.productFeaturedImage.one() ?? productSettings.productFeaturedImage.one()  %}
+        {% set productImages = product.productImages.all() %}
+        {% set productImages = [featuredImage]|merge(productImages)|filter(image => image) %}
+
+        {% for image in productImages %}
+            <button class="o-product-image" data-image-selector>
+                {{
+                    images.foreground(image, 'ProductImage', {
+                        sizes: "70px",
+                        alt: (image.alt ?? product.titleOverride ?? product.title)|striptags|trim|purify
+                    })
+                }}
+            </button>
+        {% endfor %}
+    </div>
+    <div class="c-product-images__featured">
+        <div class="o-product-image" data-featured-image-container data-image-sizes="500px">
+            {{
+                images.foreground(featuredImage, 'ProductImage', {
+                    sizes: "500px",
+                    alt: featuredImage.alt ?? product.titleOverride ?? product.title,
+                    width: "500px",
+                    height: "auto"
+                })
+            }}
+        </div>
+    </div>
+</div>

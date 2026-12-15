@@ -1,0 +1,209 @@
+{% extends "_layouts/cp.twig" %}
+{% import "_includes/forms" as forms %}
+
+{% set title = "Algolia Search Settings" %}
+{% set selectedSubnavItem = 'settings' %}
+{% set fullPageForm = true %}
+
+{% block content %}
+    <form method="post" accept-charset="UTF-8" data-saveshortcut>
+        {{ csrfInput() }}
+        {{ actionInput('algolia-search/settings/save') }}
+        {{ redirectInput('algolia-search/settings') }}
+
+        <div id="settings">
+            {{ forms.lightswitchField({
+                label: "Enable Algolia Search",
+                instructions: "When enabled, search will use Algolia. When disabled, only Craft CMS search will be used.",
+                id: 'enabled',
+                name: 'enabled',
+                on: settings.enabled,
+                errors: settings.getErrors('enabled')
+            }) }}
+
+            {{ forms.lightswitchField({
+                label: "Enable Craft CMS Fallback",
+                instructions: "When enabled, if Algolia search fails or returns no results, the system will automatically fall back to Craft CMS search.",
+                id: 'enableFallback',
+                name: 'enableFallback',
+                on: settings.enableFallback,
+                errors: settings.getErrors('enableFallback')
+            }) }}
+
+            {{ forms.textField({
+                label: "Suggested products count",
+                instructions: "How many products appear under “Suggested Products” in the header search dropdown (autocomplete). Integer from 1 to 50. Default 10.",
+                id: 'suggestedProductsLimit',
+                name: 'suggestedProductsLimit',
+                value: settings.suggestedProductsLimit,
+                size: 3,
+                errors: settings.getErrors('suggestedProductsLimit')
+            }) }}
+
+            {{ forms.textareaField({
+                label: "InstantSearch /search — Sort by (Algolia indices)",
+                instructions: "Optional. One sort option per line: <code>Label|exact_algolia_index_name</code>. The first line should use your <strong>primary</strong> products index for relevance ranking. Additional lines must be <strong>replicas</strong> of that index (Algolia Dashboard → your index → Replicas), each configured to sort by attributes such as <code>title</code> or <code>productId</code>. Example:<br><code>Most relevant|midcity_products<br>Title (A–Z)|midcity_products_title_asc<br>MC#|midcity_products_productId_asc</code><br>Leave blank for the primary index only (no sort dropdown).",
+                id: 'instantSearchSortBy',
+                name: 'instantSearchSortBy',
+                value: settings.instantSearchSortBy,
+                rows: 5,
+                placeholder: "Most relevant|your_primary_products_index",
+                errors: settings.getErrors('instantSearchSortBy')
+            }) }}
+
+            {{ forms.textareaField({
+                label: "InstantSearch /search — Facet labels",
+                instructions: "Optional. Override the heading shown above each facet on <code>/search</code>. Facets themselves come from your Algolia index (<strong>Configuration → Facets</strong> and <strong>Facet display</strong>); this field only changes display titles. One mapping per line: <code>Display label|algolia_attribute</code>. Example:<br><code>Brand|brand<br>Category|category_label<br>Size|searchSize</code><br>Leave blank to auto-generate labels from attribute names (e.g. <code>category_label</code> → Category Label).",
+                id: 'instantSearchFacetLabels',
+                name: 'instantSearchFacetLabels',
+                value: settings.instantSearchFacetLabels,
+                rows: 5,
+                placeholder: "Brand|brand\nCategory|category_label",
+                errors: settings.getErrors('instantSearchFacetLabels')
+            }) }}
+
+            {{ forms.lightswitchField({
+                label: "InstantSearch /search — Preferred Categories layout",
+                instructions: "When on, Categories uses the live Craft product-type list: each row is a link to that category with the current search as <code>?q=…</code> (same as mid-city.com). When off, Categories stays an Algolia facet checkbox filter.",
+                id: 'instantSearchCategoryPreferredLayout',
+                name: 'instantSearchCategoryPreferredLayout',
+                on: settings.instantSearchCategoryPreferredLayout,
+                errors: settings.getErrors('instantSearchCategoryPreferredLayout')
+            }) }}
+
+            <hr>
+
+            <h2>Algolia Recommend</h2>
+            <p class="light">Recommendations use the <a href="https://www.algolia.com/doc/rest-api/recommend/" rel="noopener" target="_blank">Recommend API</a>. Train a model in the Algolia dashboard for this index first.</p>
+
+            {{ forms.lightswitchField({
+                label: "Enable recommendations API",
+                instructions: "Master switch for Algolia Recommend. When off, the product detail page hides all recommendation carousels and the model settings below are hidden. When on, enable individual models under Recommendation models.",
+                id: 'recommendEnabled',
+                name: 'recommendEnabled',
+                on: settings.recommendEnabled,
+                errors: settings.getErrors('recommendEnabled')
+            }) }}
+
+            <div id="algolia-recommend-models"{% if not settings.recommendEnabled %} hidden{% endif %}>
+            <h3 class="first">Recommendation models</h3>
+            <p class="light">Enable one or more. Each enabled model becomes its own carousel on the PDP (order: Looking similar → Related products → Frequently bought together). The API response includes <code>enabledModels</code>; if a model is listed there but missing from <code>blocks</code>, Algolia returned no recommendations for that model (e.g. Looking similar needs images / training). Train each enabled model in Algolia Recommend → Models.</p>
+
+            {{ forms.lightswitchField({
+                label: "Looking similar",
+                instructions: "Image-based similarity (requires image attributes in the index). Algolia model id: <code>looking-similar</code>. Extra filters should be configured in Algolia Recommend; Craft still applies the seed product’s Manufacturer automatically when known.",
+                id: 'recommendModelLookingSimilar',
+                name: 'recommendModelLookingSimilar',
+                on: settings.recommendModelLookingSimilar,
+                errors: settings.getErrors('recommendModelLookingSimilar')
+            }) }}
+
+            {{ forms.textField({
+                label: "Carousel title — Looking similar",
+                instructions: "Heading above the slider on the product page. Leave blank to use the Algolia model id (<code>looking-similar</code>).",
+                id: 'recommendTitleLookingSimilar',
+                name: 'recommendTitleLookingSimilar',
+                value: settings.recommendTitleLookingSimilar,
+                placeholder: 'You may also like',
+                errors: settings.getErrors('recommendTitleLookingSimilar')
+            }) }}
+
+            {{ forms.lightswitchField({
+                label: "Related products",
+                instructions: "Collaborative / content-based related items. Algolia model id: <code>related-products</code>.",
+                id: 'recommendModelRelatedProducts',
+                name: 'recommendModelRelatedProducts',
+                on: settings.recommendModelRelatedProducts,
+                errors: settings.getErrors('recommendModelRelatedProducts')
+            }) }}
+
+            {{ forms.textField({
+                label: "Carousel title — Related products",
+                instructions: "Leave blank to use <code>related-products</code>.",
+                id: 'recommendTitleRelatedProducts',
+                name: 'recommendTitleRelatedProducts',
+                value: settings.recommendTitleRelatedProducts,
+                placeholder: 'Related products',
+                errors: settings.getErrors('recommendTitleRelatedProducts')
+            }) }}
+
+            {{ forms.lightswitchField({
+                label: "Frequently bought together",
+                instructions: "Requires sufficient purchase / conversion events in Algolia. Model id: <code>bought-together</code>.",
+                id: 'recommendModelBoughtTogether',
+                name: 'recommendModelBoughtTogether',
+                on: settings.recommendModelBoughtTogether,
+                errors: settings.getErrors('recommendModelBoughtTogether')
+            }) }}
+
+            {{ forms.textField({
+                label: "Carousel title — Frequently bought together",
+                instructions: "Leave blank to use <code>bought-together</code>.",
+                id: 'recommendTitleBoughtTogether',
+                name: 'recommendTitleBoughtTogether',
+                value: settings.recommendTitleBoughtTogether,
+                placeholder: 'Frequently bought together',
+                errors: settings.getErrors('recommendTitleBoughtTogether')
+            }) }}
+
+            {{ forms.textField({
+                label: "Max recommendations",
+                instructions: "Items returned per request (1–30). Seed is the first search hit for q, or objectID if passed explicitly.",
+                id: 'recommendMaxResults',
+                name: 'recommendMaxResults',
+                value: settings.recommendMaxResults,
+                size: 3,
+                errors: settings.getErrors('recommendMaxResults')
+            }) }}
+            </div>
+
+            <hr>
+
+            <h2>Index Configuration</h2>
+
+            {{ forms.textareaField({
+                label: "Algolia index names",
+                instructions: "One index per line (or separate with commas). Same order as here: the first index is queried first, then the next, until a search returns results where that behaviour applies. If this is empty, set ALGOLIA_INDEX (single name) or ALGOLIA_INDEX_NAMES in the environment instead.",
+                id: 'customIndexNames',
+                name: 'customIndexNames',
+                value: settings.getCustomIndexNamesArray()|join("\n"),
+                rows: 5,
+                placeholder: "primary_products_index\nbackup_products_index",
+                errors: settings.getErrors('customIndexNames')
+            }) }}
+
+            <div class="readable">
+                <blockquote class="note">
+                    <p><strong>How this list is used</strong></p>
+                    <p>Only these index names are used for product search — nothing is appended automatically. Put your real Algolia index handles here (one per line).</p>
+                    <p>Example — try <code>prod_products</code> first, then <code>staging_products</code>:</p>
+                    <pre>prod_products
+staging_products</pre>
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="btn submit">Save Settings</button>
+        </div>
+    </form>
+{% endblock %}
+
+{% js %}
+(() => {
+  const toggle = document.getElementById('recommendEnabled');
+  const panel = document.getElementById('algolia-recommend-models');
+  if (!toggle || !panel) {
+    return;
+  }
+  const sync = () => {
+    const on = toggle.classList.contains('on');
+    panel.hidden = !on;
+  };
+  toggle.addEventListener('click', () => {
+    // Craft lightswitch toggles class after the click handler runs
+    setTimeout(sync, 0);
+  });
+  sync();
+})();
+{% endjs %}

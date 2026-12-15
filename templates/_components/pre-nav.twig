@@ -1,0 +1,33 @@
+{% set globalLinks = header.siteNav.all() %}
+{% set infoLink = header.infoLink %}
+
+{% set nav = {
+    links: links ?? globalLinks ?? []
+} %}
+
+<div class="c-pre-nav">
+    <div class="c-pre-nav__details">
+        <div class="c-pre-nav__detail">
+            {% cache %}
+                {{ svg('@webroot/assets/images/icons/truck-delivery.svg') }}
+            {% endcache %}
+            <strong>Daily Delivery*</strong>
+            {% if infoLink and not infoLink.isEmpty() %}
+                <a href="{{ infoLink.getUrl() }}" class="o-link" target="{{ infoLink.getTarget() }}">{{ infoLink.getText() }}</a>
+            {% endif %}
+        </div>
+        <div class="c-pre-nav__detail">
+            {% include "_partials/my-store" %}
+        </div>
+    </div>
+    <div class="c-pre-nav__links">
+        {% for link in nav.links %}
+            {% if not link.linkField.isEmpty() %}
+                <a class="c-pre-nav__link {{ (link.highlighted ?? false) ? "highlighted" : "" }}" href="{{ link.linkField.getUrl() }}" target="{{ link.linkField.getTarget() }}">
+                    {{ link.linkField.getText() }}
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+</div>

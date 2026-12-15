@@ -1,0 +1,29 @@
+{% extends '_layouts/default' %}
+
+{% block content %}
+
+	{% block pageTop %}{% endblock %}
+
+    <section class="o-section o-section--cover o-section--sm o-theme--white">
+        <div class="o-wrapper">
+            <div class="o-page" {% if block('pageId') %}id="{% block pageId %}{% endblock %}"{% endif %}>
+
+                {% if block('sideBar') %}
+                    <div class="o-page__sidebar">
+                        {% block sideBar %}{% endblock %}
+                    </div>
+                {% endif %}
+
+                {% if block('main') %}
+                    <div class="o-page__main">
+                        {% block main %}{% endblock %}
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+	{% block pageBottom %}{% endblock %}
+
+{% endblock %}

@@ -1,0 +1,71 @@
+<header class="c-header o-theme--white">
+	{% if header.bannerMessage %}
+		<div class="c-header__banner o-theme--red">
+			<div class="o-wrapper">
+				{{ header.bannerMessage|raw }}
+			</div>
+		</div>
+	{% endif %}
+	<div class="c-header__preNav o-theme--gray u-hide-mobile-nav-down">
+		<div class="o-wrapper">
+			{% include "_components/pre-nav" %}
+		</div>
+	</div>
+	<div class="c-header__main o-theme--white">
+		<div class="o-wrapper">
+			<div class="c-header-main">
+				<a href="{{ siteUrl() }}" aria-label="home" class="c-header-main__logo">
+					<img src="/assets/images/mid-city-logo.png" alt="Mid-City Supply Co., Inc." srcset="/assets/images/mid-city-logo_236x119.png, /assets/images/mid-city-logo_472x238.png 2x" width="85px" height="43px" />
+					{# {{ svg("@webroot/assets/images/logo.svg") }} #}
+				</a>
+				<div id="main-search-bar" class="c-header-main__search">
+					{% include "_partials/vue-props/suggested-search-results" %}
+				</div>
+				<div class="c-header-main__user-controls">
+					<div class="c-header-main__user-menu">
+						<div class="c-header-main__user-actions">
+							<div id="sign-in" class="u-hide-mobile-nav-down">
+								{% include "_partials/vue-props/csrf" %}
+								{% include "_partials/vue-props/sign-in" %}
+								<div class="u-hide">
+									<div class="o-callout o-callout--sm o-callout--bt o-theme--gray" data-vue-content data-vue-prop="calloutBox">
+										<h4 class="u-mb-sm" style="font-weight: 800; font-size: 14px;">Need Help? Contact Our Sales Team</h4>
+										<div class="o-tag-group">
+											{% include "_partials/phone" with {classes: "o-tag o-theme--white"} %}
+											{% include "_partials/email" with {classes: "o-tag o-theme--white"} %}
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="user-cart-badge">
+								{% include "_partials/vue-props/cart-badge" %}
+							</div>
+						</div>
+						<div id="header-quick-order" class="u-hide-mobile-nav-down">
+							{% include "_partials/vue-props/header-quick-order" %}
+						</div>
+					</div>
+					<div id="mobile-nav" class="u-hide-mobile-nav-up">
+						{% cache globally using key "header-nav--mobile-v2" %}
+							{% include "_partials/vue-props/mobile-nav" %}
+						{% endcache %}
+						{% include "_partials/vue-props/mobile-nav-quick-order" %}
+						{% include "_partials/vue-props/sign-in" %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	{% cache globally using key "header-nav--links" %}
+		<div class="c-header__nav o-theme--white u-hide-mobile-nav-down">
+			<div class="o-wrapper">
+				{% include "_components/nav" with {
+					id: "main-nav",
+					navLinks: header.productCategorySelector.all()
+				} %}
+			</div>
+		</div>
+	{% endcache %}
+	
+
+</header>

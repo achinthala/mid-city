@@ -1,0 +1,31 @@
+.o-flex-wrap {
+    --flex-gap: 20px;
+    --flex-item-margin: calc(0.5 * var(--flex-gap));
+    --flex-container-margin: calc(-1 * var(--flex-item-margin));
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: var(--flex-container-margin);
+
+    > * {
+        margin: var(--flex-item-margin);
+        
+        &:is(button) {
+            margin: var(--flex-item-margin);
+        }
+    }
+
+    &--sm {
+        --flex-gap: 15px;
+    }
+    &--xs {
+        --flex-gap: 10px;
+    }
+
+    &--lg {
+        --flex-gap: 30px;
+    }
+    &--xl {
+        --flex-gap: 50px;
+    }
+}

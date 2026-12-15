@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE IDMS-XML SYSTEM "http://www.eclipseinc.com/dtd/IDMS-XML.dtd">
+<IDMS-XML>
+    <OrderAttachmentInquiry>
+        <Security>
+            <Login>
+                <LoginID>eden</LoginID>
+                <Password>garage-food-291</Password>
+            </Login>
+        </Security>
+        <OrderID>S4417140</OrderID>
+        <CreatePDF>Yes</CreatePDF>
+        <GenerationID>1</GenerationID>
+    </OrderAttachmentInquiry>
+</IDMS-XML>

@@ -1,0 +1,6 @@
+{% for link in [row.linkOne.one(), row.linkTwo.one()] %}
+    {% include "_components/ads/ad-content" with {
+        link: link.linkField,
+        image: link.image.one()
+    } %}        
+{% endfor %}

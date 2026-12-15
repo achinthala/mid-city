@@ -1,0 +1,80 @@
+.o-page {
+    --sidebar-size: 250px;
+    --page-gap: 50px;
+
+    @include mq($until: desktop) {
+        --page-gap: 30px;
+    }
+
+    @include mq($from: sidebar) {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        // align-items: center;
+
+        @include mq($from: sidebar) {
+            flex: 0 0 100%;
+        }
+
+        h1 {
+            // force same height as dropdown selector in top-right.
+            // we're approximating align-items center, because we may have additional content below
+            line-height: 46px;
+
+            @include mq($until: mobile-lg) {
+                line-height: 34px;
+            }
+        }
+
+        h1 .subheader {
+            font-size: 20px;
+            color: var(--color-2);
+
+            @include mq($until: tablet) {
+                font-size: 16px;
+            }
+        }
+    }
+
+    &__sidebar {
+        @include mq($until: sidebar) {
+            margin-bottom: 30px;
+        }
+
+        @include mq($from: sidebar) {
+            --sidebar-top-offset: calc( var(--mc-header-height, 0px) + var(--section-padding, 0px) );
+            flex: 1 0 var(--sidebar-size);
+            max-width: var(--sidebar-size);
+            margin-right: var(--page-gap);
+            position: -webkit-sticky;
+            position: sticky;
+            top: var(--sidebar-top-offset, 0px);
+
+            // fix overflow problem
+            max-height: calc(98vh - var(--sidebar-top-offset, 0px));
+            max-height: calc(98dvh - var(--sidebar-top-offset, 0px));
+            overflow: hidden;
+            overflow-y: scroll;
+        }
+    }
+
+    &__sidebar + &__main {
+        @include mq($from: sidebar) {
+            position: -webkit-sticky;
+            position: sticky;
+            top: calc( var(--mc-header-height, 0px) + var(--section-padding, 0) );
+        }
+    }
+
+    &__main {
+        @include mq($from: sidebar) {
+            flex: 0 1 1000px;
+            max-width: calc(100% - var(--sidebar-size) - var(--page-gap));
+        }
+    }
+}

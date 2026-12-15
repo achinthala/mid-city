@@ -1,0 +1,104 @@
+fieldLayouts:
+  b1eb1d5f-fa20-4895-8044-c8df03387edb:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 54f9cf88-4c12-4339-9aaf-01864d198b94 # Footer Menu
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ab236d34-e5b5-4795-8c06-4afd10eaba01
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Footer Menu'
+        uid: ab211a02-8576-44a4-b1f6-21da36b39e2d
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            elementCondition: null
+            heading: 'Follow Us'
+            type: craft\fieldlayoutelements\Heading
+            uid: 371a89b8-9f7a-4165-8c30-f07d2ee1e62c
+            userCondition: null
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 530f14e6-af87-4d33-a461-eb33c7f55fe7 # Social Link Selector
+            handle: null
+            instructions: null
+            label: 'Social Media Links'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 57ba5770-7bfc-43ee-bd28-d383c1bef940
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            elementCondition: null
+            heading: 'Contact Mid-City Supply'
+            type: craft\fieldlayoutelements\Heading
+            uid: f5c7ff34-29b7-4a42-b5af-9a178ebb0245
+            userCondition: null
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1b2172f3-5734-4bc8-9f23-2c2297f9df53 # Contact Links
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a96f13b3-0c6f-43d3-8608-5b7aa631558f
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Contact Links'
+        uid: 851917ad-0a05-46f6-9351-227ff01a97bf
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8d84d080-bc58-4426-a835-12e84beedf04 # Policy Links
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: dd30c664-72a6-4ca0-ad15-944496827916
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Policy Links'
+        uid: 92afffe5-9e61-4010-92cb-7e0e8e556db0
+        userCondition: null
+    thumbFieldKey: null
+handle: footer
+name: Footer
+sortOrder: 2

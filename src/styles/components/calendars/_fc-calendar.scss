@@ -1,0 +1,40 @@
+.fc-row > .fc-bg > table {
+    border-left: unset;
+    border-right: unset;
+    border-bottom: unset;
+    border-top: 0 hidden;
+}
+
+// .fc-event:not([href]) {
+//     cursor: default;
+// }
+
+.qtip-bootstrap {
+
+    .qtip-content {
+        // set max height to avoid off-screen content
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    p {
+        font-size: 14px;
+
+        &:not(:last-child) {
+            padding-bottom: 8px;
+        }
+    }
+
+    .event-description {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        
+        a {
+            color: inherit;
+            
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}

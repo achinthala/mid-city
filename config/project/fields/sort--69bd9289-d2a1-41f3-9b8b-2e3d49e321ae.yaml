@@ -1,0 +1,44 @@
+columnSuffix: yeiyxzrp
+handle: sort
+instructions: null
+name: 'Blocks - Product List - Sort'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Manual
+        -
+          - value
+          - manual
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - MC
+        -
+          - value
+          - mc
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Title
+        -
+          - value
+          - title
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\RadioButtons

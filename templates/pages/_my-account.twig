@@ -1,0 +1,91 @@
+{% extends "_layouts/page-with-sidebar.twig" %}
+
+
+{% if not currentUser %}
+	{% redirect '/' %}
+{% endif %}
+
+
+{% block pageId %}my-account-page{% endblock %}
+
+{% block main %}
+	{% set account = craft.customerAccounts.myCustomerAccount %}
+
+	{% set productGroups = craft.productGroups.getGroups() %}
+	{% set orderSearchStatuses = craft.orders.statuses().orderBy('orderSearchName').all()|group('orderSearchName') %}
+
+	{% set basicInformation = currentUser.userBasicInformation.one() %}
+
+	{% set suppliSso = craft.mcCommerce.getSuppliSso() %}
+	
+	{% set data = {
+		_user: {
+			id: currentUser.id,
+			username: currentUser.username,
+			fullName: currentUser.fullName,
+			jobTitle: basicInformation ? basicInformation.jobTitle : null,
+			companyName: basicInformation ? basicInformation.companyName : null,
+			email: currentUser.email,
+			phone: basicInformation ? basicInformation.phone : null,
+			fax: basicInformation ? basicInformation.fax : null,
+
+			productGroups: productGroups,
+			lastOrder: craft.orderGenerations.getLastOrderGeneration(),
+			canViewOrderHistory: currentUser.can('mcc:view-order-history'),
+			canViewAccountInquiry: currentUser.can('mcc:view-account-inquiry'),
+
+			permission_tags: account ? account.permissionTags.ids() : [],
+			product_access: account.restrictProductAccess ? 'restricted' : 'full',
+			product_restrictions: craft.customerAccounts.buyLineRestrictions,
+
+		},
+		orderStatusOptions: orderSearchStatuses|keys|map(name => {
+			label: name,
+			value: orderSearchStatuses[name]|map(s => s.handle)|join(','),
+		}),
+		suppliSso: suppliSso,
+	} %}
+
+	{% set data = data|merge({
+		upcomingEvents: craft.calendar.events({
+			rangeStart: "today",
+			rangeEnd: "2 months",
+			limit: 2,
+			orderBy: "startDate ASC",
+		}).with(['storeSelector']).all()
+	}) %}
+
+
+	{# {% set calendar = craft.calendar.calendar({
+		handle: 'default'
+	}) %}
+	{% if calendar %}
+		{% set data = data|merge({
+			calendar: {
+				color: calendar.color,
+				contrastColor: calendar.contrastColor,
+				lighterColor: calendar.lighterColor,
+				name: calendar.name,
+				id: calendar.id,
+				events: craft.calendar.events({
+					rangeStart: "today",
+					rangeEnd: "2 months",
+					calendarId: calendar.id,
+					limit: 2,
+					orderBy: "startDate ASC",
+				}).with(['storeSelector']).all()
+			}
+		}) %}
+	{% endif %} #}
+
+	<div data-vue-props>{{ data|json_encode|raw|striptags('<br><p>') }}</div>
+{% endblock %}
+
+
+{% block pageBottom %}
+	<section class="o-section o-theme--white">
+		<div class="o-wrapper">
+			{% include "_components/imageCta" %}
+		</div>
+	</section>
+{% endblock %}

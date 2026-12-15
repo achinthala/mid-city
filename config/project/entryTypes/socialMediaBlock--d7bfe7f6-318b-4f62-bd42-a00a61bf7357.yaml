@@ -1,0 +1,106 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  77ad577f-10ae-4144-a3b4-846b2c6c05e2:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bc44db58-fd87-4aaa-82c1-556ac6d87f8f # Social Media - Facebook
+            handle: null
+            instructions: null
+            label: Facebook
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a2f7b3c7-d87b-4088-a8bd-42874e04a6ad
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c879b5b9-4964-4743-8bbb-6bec46c6fcc9 # Social Media - Instagram
+            handle: null
+            instructions: null
+            label: Instagram
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a1887116-41bf-4421-b0d4-380226cdda38
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4cdfb244-f14b-4c98-a672-3142a8d7f82f # Social Media - LinkedIn
+            handle: null
+            instructions: null
+            label: LinkedIn
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 51701ee5-b619-4bf0-b393-bb6e3b8e0fc1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f2c897fc-005b-42d4-8f78-1abb28fce5f9 # Social Media - Twitter
+            handle: null
+            instructions: null
+            label: Twitter
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f4ebedb9-fc38-4c3d-8f46-dafb7061c27c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 029ea173-eea4-44cd-85b9-7aebb9b4cd7b # Social Media - YouTube
+            handle: null
+            instructions: null
+            label: YouTube
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ffcc6c6b-0fca-4f57-9847-51c839428448
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 0cd60f7e-1d11-4fdf-9550-d935c8bdca6d
+        userCondition: null
+    thumbFieldKey: null
+handle: socialMediaBlock
+hasTitleField: false
+icon: null
+name: 'Social Media Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

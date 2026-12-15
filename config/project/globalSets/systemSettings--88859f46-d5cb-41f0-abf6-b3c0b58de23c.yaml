@@ -1,0 +1,77 @@
+fieldLayouts:
+  54fdec83-2541-4ab4-a83d-f7eebbf26608:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-04-24T14:44:36+00:00'
+            dismissible: false
+            elementCondition: null
+            style: warning
+            tip: 'Turning maintenance mode will immediately disable the front-end of the website, and may disrupt activity for users who are currently on the site. If possible, we recommend using the global banner notice (in Globals > Header) to alert users before turning this setting on.'
+            type: craft\fieldlayoutelements\Tip
+            uid: 0ad36407-0c64-4dcc-bee4-211b5041c7b9
+            userCondition: null
+          -
+            dateAdded: '2026-04-24T14:44:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 088286eb-a6c6-4b68-bdd9-a7ff398feb15 # Maintenance Mode
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0a5bb1d0-496f-4ac2-97a3-a3336f410a6e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-04-24T14:44:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4336d3d6-704e-42f5-b12c-58d9b1f55f55 # Disable Eclipse Sync
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e7dc6296-fdc8-4a06-ae51-70de6f262add
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-04-24T14:53:31+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\HorizontalRule
+            uid: 95b7101c-5eb7-4034-81ee-5aaf26468efa
+            userCondition: null
+          -
+            dateAdded: '2026-04-24T14:51:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 350595b2-f697-4649-bf3b-c3b45d9f74f3 # Maintenance Graphic
+            handle: null
+            instructions: 'This image will display on the 503 maintenance page on the front-end IF Maintenance Mode is enabled. This image can be safely uploaded, edited, or removed while Maintenance Mode is off, without any impacts to the site.'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1af8d444-206c-4772-b461-064640a8f6ab
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Maintenance Mode'
+        uid: 6fbcd278-f3ce-47d7-970a-c92415610df1
+        userCondition: null
+    thumbFieldKey: null
+handle: systemSettings
+name: 'System Settings'
+sortOrder: 10

@@ -1,0 +1,40 @@
+{% import "_macros/_images" as images %}
+
+{# Setup page meta data #}
+{% do seomatic.helper.loadMetadataForUri('homepage') %}
+{% do seomatic.meta.seoTitle("Site Under Maintenance") %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Under Maintenance</title>
+    <link rel="stylesheet" type="text/css" href="/assets/css/main.css?v={% include '_partials/cache-smash' %}">
+</head>
+
+<body>
+    <main>
+        <section class="o-section o-section--xl o-theme--white">
+            <div class="o-wrapper">
+                <div class="o-callout o-callout--border-gray o-theme--gray">
+                    <div class="u-py-sm">
+                        <div class="c-rte u-text-center">
+                            <h1 class="u-mb-sm">503 - Site Under Maintenance</h1>
+                            <p>Please check back later.</p>
+                            {% set maintenanceImage = systemSettings.maintenanceGraphic.one() %}
+                            {% if maintenanceImage %}
+                                {{
+                                    images.foreground(maintenanceImage, 'WrapperImage', {
+                                        classes: "o-image--centered",
+                                        lazyLoad: false,
+                                        alt: maintenanceImage.alt ?? "Site down for maintenance"
+                                    })
+                                }}
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>

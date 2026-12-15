@@ -1,0 +1,102 @@
+svg.o-loading-svg {
+    --icon-size: 20px;
+    color: currentColor;
+    height: var(--icon-size);
+    width: var(--icon-size);
+    animation: spin 1s linear infinite;
+    margin: 2px;
+    vertical-align: middle;
+
+    circle {
+        opacity: 0.25;
+        fill: color(white);
+    }
+
+    path {
+        opacity: 0.75;
+        fill: currentColor;
+    }
+
+
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+}
+
+.o-loading-ellipse {
+    --icon-size: 20px;
+    --aDuration: 0.6s;
+    display: inline-block;
+    position: relative;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: currentColor;
+    opacity: 0.6;
+
+    div {
+        position: absolute;
+        top: calc(var(--icon-size) * .4);
+        width: calc(var(--icon-size) * .2);
+        height: calc(var(--icon-size) * .2);
+        border-radius: 50%;
+        background: currentColor;
+        animation-timing-function: cubic-bezier(0, 1, 1, 0);
+    }
+
+    div:nth-child(1) {
+        left: calc(var(--icon-size) * 0.1);
+        animation: lds-ellipsis1 var(--aDuration) infinite;
+    }
+
+    div:nth-child(2) {
+        left: calc(var(--icon-size) * 0.1);
+        animation: lds-ellipsis2 var(--aDuration) infinite;
+    }
+
+    div:nth-child(3) {
+        left: calc(var(--icon-size) * 0.4);
+        animation: lds-ellipsis2 var(--aDuration) infinite;
+    }
+
+    div:nth-child(4) {
+        left: calc(var(--icon-size) * 0.7);
+        animation: lds-ellipsis3 var(--aDuration) infinite;
+    }
+
+    @keyframes lds-ellipsis1 {
+        0% {
+            transform: scale(0);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes lds-ellipsis3 {
+        0% {
+            transform: scale(1);
+        }
+
+        100% {
+            transform: scale(0);
+        }
+    }
+
+    @keyframes lds-ellipsis2 {
+        0% {
+            transform: translate(0, 0);
+        }
+
+        100% {
+            transform: translate(calc(var(--icon-size) * 0.3), 0);
+        }
+    }
+
+}

@@ -1,0 +1,44 @@
+columnSuffix: zwsrglbn
+handle: topicIcon
+instructions: null
+name: 'Topic Icon'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Power
+        -
+          - value
+          - power
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - House
+        -
+          - value
+          - house
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Shower
+        -
+          - value
+          - shower
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

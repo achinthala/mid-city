@@ -1,0 +1,67 @@
+.c-sidebar {
+    &__subheader {
+        // font-size: 16px;
+        // font-weight: 800;
+        // margin-bottom: 15px;
+        // line-height: 1.1;
+    }
+
+    .o-callout {
+        --callout-child-spacing: 14px;
+    }
+
+    .o-dropdown {
+        &__bar {
+            padding: 5px 0px;
+        }
+
+        &__content {
+            padding-top: 10px;
+        }
+    }
+
+    &__links {
+        list-style-type: none;
+
+        li {
+            margin: 0px -8px;
+        }
+
+        a {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            font-size: 14px;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 5px;
+            padding: 8px;
+
+            &:hover {
+                background-color: color(gray, hover);
+            }
+        }
+
+        .suggested-category {
+            a {
+                font-weight: 600;
+            }
+
+            span {
+                margin-left: 10px;
+            }
+        }
+    }
+
+    &__navLink {
+        display: block;
+        color: inherit;
+        font-weight: 800;
+        padding: 4px 0;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

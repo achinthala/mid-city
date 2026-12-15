@@ -1,0 +1,145 @@
+{% import "_macros/_images" as images %}
+{% extends "_layouts/page.twig" %}
+
+{% block main %}
+
+	<h1 class="u-visually-hidden">{{ entry.title|default('Mid City Supply Co.') }}</h1>
+
+	<section class="o-section">
+		<div class="o-wrapper">
+			<div class="o-modules">
+				{# Image Slider #}
+				{% cache %}
+					{% set slider = entry.imageFader %}
+					{% if slider.count() > 0 %}
+						<div class="o-modules__block">
+							{% include "_components/imageFader" with {
+								slides: slider.all(),
+								autoplay: true,
+							} %}
+						</div>
+					{% endif %}
+				{% endcache %}
+
+				{# Content Blocks #}
+				{% cache %}
+					{% if entry.contentBlocks.one() and entry.contentBlocks.one().blocks.count() %}
+						<div class="o-modules__block">
+							{% include "_partials/blocks" with {
+								blocks: entry.contentBlocks.one().blocks.all()
+							} %}
+						</div>
+					{% endif %}
+				{% endcache %}
+				
+
+				{# Shopping Categories #}
+				{% cache %}
+					{% set categories = entry.productCategorySelector.with(['productFeaturedImage']).all() %}
+
+					{% if categories|length %}
+						<div class="o-modules__block">
+
+							<h2 class="u-mb-md u-text-center">Shop by Category</h2>
+							<div class="o-grid o-grid--no-collapse" data-cols="4">
+								{% for product in categories %}
+									{% include "_components/product-listing" with {
+										type: 'category',
+										sizes: "(max-width: 600px) 200px, (max-width: 300px) 270px, 320px",
+										listingClass: "c-product-listing--no-collapse",
+									} %}
+								{% endfor %}
+							</div>
+						</div>
+					{% endif %}
+				{% endcache %}
+
+				{# Advertisements #}
+				{% cache %}
+					{% if entry.advertisements.count() %}
+						<div class="o-modules__block">
+							{% include "_components/ads/ads-grid" %}
+						</div>
+					{% endif %}
+				{% endcache %}
+				
+
+				{# Featured Products #}
+				{% cache %}
+					{% set featuredProducts = entry.featuredProducts.with(['permissionTags', 'productFeaturedImage']).all() %}
+					{% if featuredProducts|length == 0 %}
+						{% set featuredProducts = productSettings.featuredProducts.with(['permissionTags', 'productFeaturedImage']).all() %}
+					{% endif %}
+
+					{% if featuredProducts|length %}
+						<div class="o-modules__block">
+
+							<h2 class="u-mb-md u-text-center">Featured Products</h2>
+
+							<div data-product-slider-vue>
+								{% include "_partials/vue-props/product-list-data" with {
+									products: featuredProducts,
+									cols: 4,
+									display: 'price',
+								} %}
+							</div>
+						</div>
+					{% endif %}
+				{% endcache %}
+			</div>
+		</div>
+	</section>
+
+	{# CTA Section #}
+	{% cache %}
+		{% set ctaSection = entry.homepageCtaSection.one() %}
+		<section class="o-section o-section--image o-theme--image">
+			<div class="o-section__bg">
+				{{
+					images.foreground(ctaSection.backgroundImage.one(), 'FullImage')
+				}}
+			</div>
+			<div class="o-wrapper o-wrapper--xs">
+				<div class="o-grid o-grid--collapse-tablet-lg u-mb-lg" data-cols="2">
+					<div class="o-callout o-callout--bt o-theme--white">
+						<h2 class="h1 u-mb-md">{{ ctaSection.headline }}</h2>
+						{% if ctaSection.subtitle %}
+							<strong style="font-size: 14px">{{ ctaSection.subtitle }}</strong>
+						{% endif %}
+					</div>
+					<div class="u-mt-xxs">
+						<div class="o-tag-group">
+							{% include "_partials/phone.twig" with {classes: "o-tag o-theme--gray"} %}
+							{% include "_partials/email.twig" with {classes: "o-tag o-theme--gray"} %}
+							{% for link in ctaSection.quickLinks %}
+								{% if not link.linkField.isEmpty() %}
+									<a class="o-tag o-theme--gray" href="{{ link.linkField.getUrl() }}" target="{{ link.linkField.getTarget() }}">
+										{{ svg("@webroot/assets/images/icons/#{link.icon.value}.svg") }}
+										<span>{{ link.linkField.getText() }}</span>
+									</a>
+
+								{% endif %}
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+				<div class="o-grid o-grid--collapse-tablet-lg" data-cols="3">
+					{% for callout in ctaSection.callouts %}
+						<div class="o-callout o-callout--bt o-theme--white">
+							<div class="c-rte">
+								<h4>{{ callout.headline }}</h4>
+								<div class="c-rte">
+									{{ callout.text|raw }}
+								</div>
+							</div>
+							{% if callout.linkField and not callout.linkField.isEmpty() %}
+								<a href="{{ callout.linkField.getUrl() }}" class="o-link" target="{{ callout.linkField.getTarget() }}">{{ callout.linkField.getText() }}</a>
+							{% endif %}
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		</section>
+	{% endcache %}
+	
+{% endblock %}

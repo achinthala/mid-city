@@ -1,0 +1,58 @@
+{% extends "_layouts/page-with-sidebar.twig" %}
+
+{# Set up article list #}
+{% set posts = craft.entries({
+    section: "techTopics",
+}) %}
+
+{% block pageTop %}
+    {% include "_components/hero" with {
+        image: techTopics.heroImage.one(),
+        title: "Tech Topics",
+    } %}
+{% endblock %}
+
+{% block sideBar %}
+
+    {# Set up global categories #}
+    {% set categories = craft.categories()
+        .group('techTopics')
+        .orderBy('lft ASC')
+        .all()
+        |map(cat => {
+            url: cat.url,
+            slug: cat.slug,
+            title: cat.title,
+            description: cat.categoryDescription,
+            icon: cat.topicIcon
+        })
+    %}
+
+    {% include "_partials/sidebar/categories" with {
+        headline: "Explore Article Topics",
+        categories: categories
+    } %}
+
+{% endblock %}
+
+{% block main %}
+
+    <div class="o-spacer--sidebarHeadline"></div>
+    <section>
+        <div class="o-modules o-modules--withBorders">
+            
+            {% for post in posts %}
+                <div class="o-modules__block">
+                    {% include "_components/postLink" with {
+                        withExcerpt: true,
+                    } %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+{% endblock %}
+
+
+{% block pageBottom %}
+{% endblock %}

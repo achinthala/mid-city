@@ -1,0 +1,97 @@
+columnSuffix: abfquyqn
+handle: specifications
+instructions: null
+name: Specifications
+searchable: false
+settings:
+  addRowLabel: 'Add a Specification'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Name
+            -
+              - handle
+              - name
+            -
+              - width
+              - ''
+            -
+              - type
+              - singleline
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Value
+            -
+              - handle
+              - value
+            -
+              - width
+              - ''
+            -
+              - type
+              - singleline
+      -
+        - col3
+        -
+          __assoc__:
+            -
+              - heading
+              - Hidden
+            -
+              - handle
+              - hidden
+            -
+              - width
+              - ''
+            -
+              - type
+              - lightswitch
+  defaults:
+    -
+      __assoc__:
+        -
+          - col1
+          - 'Mid-City Product ID'
+        -
+          - col2
+          - ''
+        -
+          - col3
+          - ''
+    -
+      __assoc__:
+        -
+          - col1
+          - Manufacturer
+        -
+          - col2
+          - ''
+        -
+          - col3
+          - ''
+    -
+      __assoc__:
+        -
+          - col1
+          - 'Manufacturer Part Number'
+        -
+          - col2
+          - ''
+        -
+          - col3
+          - ''
+  maxRows: null
+  minRows: null
+  staticRows: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table

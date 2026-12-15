@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: locations
+instructions: null
+name: 'Blocks - Location Slider - Locations'
+searchable: true
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - bed64e27-7cb5-4cd7-bb7a-c0e5ad75bc1c # Blocks - Location Slider - Locations Block
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

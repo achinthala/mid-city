@@ -1,0 +1,112 @@
+fieldLayouts:
+  b44c6eeb-8fda-46ce-89cc-8ab3dd4398ba:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5df7512e-519b-4b6a-ba60-7670af90aff7 # Info Link
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4ae6ac53-34b2-44c1-b7d1-ad7d822da27d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e754bbe4-612a-4c03-a87b-df3ee9b6f929 # Site Nav
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: aac8435c-111f-4b6a-9e82-b06a54d87786
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Site Nav'
+        uid: ed8e281e-0138-4ac8-9c35-041aff43632c
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f842c110-7b3a-4c9e-8f2d-112233445566 # Quick Order Button
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b3f4a5c6-d7e8-4901-a234-567890abcdef
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Quick Order Button'
+        uid: a2b3c4d5-e6f7-4890-abcd-ef1234567890
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2d24f981-eee8-4443-977d-009a8d9aba4d # Product Category Selector
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c93427d8-abb0-40d7-aac2-667791cd67dd
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Products Nav'
+        uid: 9a4813d0-369a-4361-898a-fcad03d886e6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d6921c10-8cd0-43ff-a21c-6618d5d94403 # Banner Message
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8b08b5ff-17f9-436b-ad74-724a713755d5
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Banner Notice'
+        uid: 8a6a9b24-c393-4028-be58-0f411811a0a1
+        userCondition: null
+    thumbFieldKey: null
+handle: header
+name: Header
+sortOrder: 1

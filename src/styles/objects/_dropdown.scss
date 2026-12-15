@@ -1,0 +1,58 @@
+.o-dropdown {
+    --tDuration: 0.4s;
+    --tTimingFunc: ease-out;
+    // --padY: 25px;
+    // --padX: 0px;
+
+    // @include mq($until: mobile-lg) {
+    //     --padY: 18px;
+    // }
+
+    &__bar {
+        @include buttonReset;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+        // padding: var(--padY) var(--padX);
+
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.1;
+
+        svg {
+            --rotate: -90deg;
+            width: 0.6em;
+            height: auto;
+            transform: rotate(var(--rotate));
+            margin-left: 20px;
+            transition: transform 0.2s;
+            flex: 0 0 auto;
+
+            path {
+                fill: var(--icon-color, #{color(red)});
+            }
+        }
+
+        &[aria-expanded="true"] {
+            svg {
+                --rotate: 0deg;
+            }
+        }
+    }
+
+    &__container {
+        height: 0;
+        overflow: hidden;
+        transition: height var(--tDuration) var(--tTimingFunc);
+    }
+
+    [data-state="open"] &__container {
+        height: auto;
+    }
+
+    &__content {
+
+    }
+}

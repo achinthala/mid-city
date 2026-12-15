@@ -1,0 +1,212 @@
+.c-footer {
+    --border-color: #{color(gray, border)};
+    border-top: 3px solid color(red);
+
+    &__row {
+        display: flex;
+        padding: 15px 0px;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+
+        @include mq($until: mobile-lg) {
+            flex-direction: column;
+        }
+
+        &--sm {
+            font-size: 12px;
+            padding: 5px 0px;
+
+            p {
+                font-size: inherit;
+            }
+        }
+    }
+
+    &__main-content {
+        padding: 70px 0px;
+        justify-content: space-between;
+
+        @include mq($until: tablet-lg) {
+            padding: 30px 0px;
+        }
+    }
+
+
+    &__logo {
+        @include buttonReset();
+        flex: 0 1 236px;
+        margin-right: 60px;
+
+        @include mq($until: mobile-lg) {
+            flex: 0 0 auto;
+            max-width: 236px;
+            margin-right: auto;
+            margin-left: auto;
+            margin-bottom: 30px;
+        }
+
+        svg, img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    &__nav {
+        margin: 0px auto;
+    }
+
+    &__contact {
+        --footer-contact-section-spacing: 50px;
+        --footer-contact-link-spacing: 30px;
+        line-height: 1.5;
+
+        @include mq($until: tablet-lg) {
+            flex-direction: column;
+        }
+
+        >div {
+            padding: 9px 0px;
+            flex: 1 1 auto;
+
+            @include mq($until: mobile-lg) {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            &:not(:last-child) {
+                padding-right: var(--footer-contact-section-spacing);
+                margin-right: var(--footer-contact-section-spacing);
+                border-right: 1px solid var(--border-color);
+
+
+                @include mq($until: tablet-lg) {
+                    flex-direction: column;
+                    padding-right: 0px;
+                    margin-right: 0px;
+                    padding-bottom: 15px;
+                    margin-bottom: 15px;
+                    border-bottom: 1px solid var(--border-color);
+                    border-right: none;
+                }
+            }
+
+            >span {
+                font-weight: 700;
+                vertical-align: middle;
+                &:not(:last-child) {
+                    margin-right: var(--footer-contact-link-spacing);
+
+                    @include mq($until: mobile-lg) {
+                        margin-right: 0px;
+                    }
+                }
+            }
+
+            svg {
+                path {
+                    fill: var(--icon-color, #{color(red)});
+                }
+            }
+        }
+
+        a {
+            @include buttonReset();
+            font-weight: 400;
+            &:not(:first-child) {
+                margin-left: var(--footer-contact-link-spacing);
+            }
+        }
+    }
+
+    &__link-group {
+        display: inline-flex;
+        flex-wrap: wrap;
+
+        @include mq($until: mobile-lg) {
+            margin-top: 10px;
+
+            &--contacts {
+                flex-direction: column;
+            }
+        }
+
+    }
+
+    &__socialLink {
+        width: 24px;
+
+        svg {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    &__contactLink {
+
+        @include mq($until: mobile-lg) {
+            margin-left: 0px !important;
+            margin-bottom: 5px !important;
+        }
+
+        svg {
+            margin-right: 10px;
+            width: 24px;
+            height: auto;
+        }
+
+        span {
+            text-decoration: underline;
+        }
+
+        &:hover span {
+            text-decoration: none;
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+
+        @include mq($until: tablet) {
+            flex-direction: column;
+        }
+
+        > div {
+            display: flex;
+            align-items: center;
+
+            &:not(:last-child) {
+                @include mq($until: tablet) {
+                    margin-bottom: 10px;
+                }
+            }
+        }
+
+        img {
+            display: block;
+            width: 37px;
+            height: auto;
+            margin-right: 30px;
+        }
+
+        a {
+            @include buttonReset();
+            text-decoration: underline;
+
+            &:not(:last-child) {
+                padding-right: 10px;
+                margin-right: 10px;
+                border-right: 1px solid currentColor;
+            }
+
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+.c-locations-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    @include mq($until: tablet-lg) {
+        display: block;
+
+        > *:not(:last-child) {
+            margin-bottom: 20px;
+        }
+    }
+}

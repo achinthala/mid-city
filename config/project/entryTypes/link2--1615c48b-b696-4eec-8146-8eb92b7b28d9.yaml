@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: amber
+description: null
+fieldLayouts:
+  23eaf245-6a37-4152-a3dd-a5c73277ac15:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:177106b4-3d40-4993-8f59-0b9d09a60a43'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T19:39:09+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8b32e410-8d01-4c52-87c5-901f4afd4a94 # Additional Links - Link - Icon
+            handle: icon
+            instructions: null
+            label: Icon
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 177106b4-3d40-4993-8f59-0b9d09a60a43
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T19:39:09+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c794fad0-f6f2-47cd-8b8c-917051c0a6d3 # Additional Links - Link - Link Field
+            handle: linkField
+            instructions: null
+            label: 'Link Field'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0f0618d9-9081-4717-8aef-7b288cb32539
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: fb7f5c85-f971-40f1-9889-76367771c66d
+        userCondition: null
+    thumbFieldKey: 'layoutElement:0f0618d9-9081-4717-8aef-7b288cb32539'
+handle: link2
+hasTitleField: false
+icon: link-simple
+name: Link
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

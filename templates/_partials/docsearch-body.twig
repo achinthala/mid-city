@@ -1,0 +1,27 @@
+{# DocSearch v4 — CDN script + init (JavaScript only, no bundler). @see https://docsearch.algolia.com/docs/docsearch/
+   Requires DOCSEARCH_APP_ID, DOCSEARCH_INDEX_NAME, DOCSEARCH_API_KEY in .env (search-only key).
+   Optional: `{% include ... with { docsearchContainer: '#my-search', docsearchSkipDiv: true } %}` if the div already exists in your markup.
+#}
+{% set dsApp = getenv('DOCSEARCH_APP_ID')|default('')|trim %}
+{% set dsIndex = getenv('DOCSEARCH_INDEX_NAME')|default('')|trim %}
+{% set dsKey = getenv('DOCSEARCH_API_KEY')|default('')|trim %}
+{% if dsApp != '' and dsIndex != '' and dsKey != '' %}
+{% set _dsSel = docsearchContainer|default('#docsearch') %}
+{% if not (docsearchSkipDiv ?? false) %}
+<div id="{{ _dsSel|replace({'#': ''}) }}"></div>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/@docsearch/js@4"></script>
+<script>
+(function () {
+  if (typeof docsearch !== 'function') {
+    return;
+  }
+  docsearch({
+    container: {{ _dsSel|json_encode|raw }},
+    appId: {{ dsApp|json_encode|raw }},
+    indexName: {{ dsIndex|json_encode|raw }},
+    apiKey: {{ dsKey|json_encode|raw }}
+  });
+})();
+</script>
+{% endif %}

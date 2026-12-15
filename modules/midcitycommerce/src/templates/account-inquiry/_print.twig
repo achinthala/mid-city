@@ -1,0 +1,27 @@
+{% extends 'commerce/_layouts/account-inquiry' %}
+
+{% block content %}
+
+    <div class="o-wrapper o-wrapper--no-print">
+        {% if not currentUser %}
+            {% redirect '/' %}
+        {% endif %}
+
+        {% if currentUser.customerAccount and currentUser.can('mcc:view-account-inquiry') %}
+            <div class="u-pb-md">
+            
+                <div id="account-inquiry-app">
+                    {% set data = {
+                        isPrintView: true
+                    } %}
+                    <div data-vue-props>{{ data|json_encode|raw|striptags('<br><p>') }}</div>
+                </div>
+
+            </div>
+        {% else %}
+            <h1 class="u-p-md u-text-center">You do not have access to view this page</h1>
+        {% endif %}
+            
+    </div>
+
+{% endblock %}

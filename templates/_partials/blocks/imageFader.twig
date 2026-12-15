@@ -1,0 +1,7 @@
+
+{% set slider = block.images %}
+{% if slider.count() > 0 %}
+    {% include "_components/imageFader" with {
+        slides: slider.all(),
+    } %}
+{% endif %}

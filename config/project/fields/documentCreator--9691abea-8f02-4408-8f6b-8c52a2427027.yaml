@@ -1,0 +1,38 @@
+columnSuffix: null
+handle: documentCreator
+instructions: null
+name: 'Document Creator'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: true
+  allowUploads: true
+  allowedKinds:
+    - image
+    - pdf
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: true
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  restrictedLocationSubpath: resources
+  selectionLabel: 'Add a Document'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets

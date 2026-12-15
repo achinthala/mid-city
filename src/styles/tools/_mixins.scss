@@ -1,0 +1,126 @@
+// ==========================================================================
+// TOOLS/MIXINS
+// ==========================================================================
+
+
+
+// @include buttonReset()
+// ==============================================
+
+// Make hrefs and buttons visually equal
+
+@mixin buttonReset() {
+  color: inherit;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  vertical-align: middle;
+  font-family: inherit;
+  text-align: center;
+  text-decoration: none;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+
+// @include fill()
+// ==============================================
+
+// Make an element fill its parent container (requires parent to have position relative or absolute)
+@mixin fill() {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+
+
+// @include pageFilter()
+// ==============================================
+
+//create a full-screen page filter element, with optional z-index parameter
+
+@mixin pageFilter($zIndex: 1000, $opacity: 0.9, $tDuration: 0.4s) {
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $zIndex;
+
+  --tDuration: #{$tDuration};
+
+  background-color: #444444;
+  opacity: 0;
+  visibility: hidden;
+  transition-property: visibility, opacity;
+  transition-duration: 0s, var(--tDuration);
+  transition-delay: var(--tDuration), 0s;
+  transition-timing-function: ease-in;
+
+  &.active {
+      opacity: $opacity;
+      visibility: visible;
+
+      transition-delay: 0s;
+      transition-timing-function: ease-out;
+  }
+}
+
+
+
+// @include responsivize()
+// ==============================================
+
+//create sets of class variants for different screen sizes
+
+@mixin responsivize() {
+
+  @content;
+
+  @each $alias,
+  $bp in $mq-breakpoints {
+    @include mq($until: $alias) {
+      &-#{$alias}-down {
+        @content;
+      }
+    }
+
+    @include mq($from: $alias) {
+      &-#{$alias}-up {
+        @content;
+      }
+    }
+  }
+}
+
+
+// @include hideInputArrows()
+// ==============================================
+
+//hides the arrows on a number type input
+
+@mixin hideInputArrows() {
+
+  //=== Hide Arrows ===//
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+  }
+
+  /* Firefox */
+  &[type=number] {
+      -moz-appearance: textfield;
+  }
+
+  //====================//
+}

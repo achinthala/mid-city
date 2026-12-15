@@ -1,0 +1,16 @@
+columnSuffix: lqxvmdct
+handle: substitutes
+instructions: 'Comma separated product MC numbers for substitute products'
+name: Substitutes
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

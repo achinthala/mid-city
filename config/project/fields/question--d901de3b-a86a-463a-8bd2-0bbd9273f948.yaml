@@ -1,0 +1,16 @@
+columnSuffix: eclrxcvc
+handle: question
+instructions: null
+name: 'Questions - Question - Question'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

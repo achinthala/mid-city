@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  edc24852-fa0a-48b7-b8c5-192f0b1d054f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e1e688af-e607-4ab3-8802-2af83be63b2c # Blocks - Table Lookup - Tables - Headline
+            handle: headline
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 09c6df8e-3daa-4d30-9994-bc50b79d5f59
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: dee3081b-1d9b-4503-9b4e-f6f3584ed34e # Blocks - Table Lookup - Tables - Table
+            handle: null
+            instructions: null
+            label: Table
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 234c4425-e869-40da-bb37-157712038cb0
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: ed3cc717-70a8-478f-9ae5-94f0712be0e8
+        userCondition: null
+    thumbFieldKey: null
+handle: tablesBlock
+hasTitleField: false
+icon: null
+name: 'Blocks - Table Lookup - Tables Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

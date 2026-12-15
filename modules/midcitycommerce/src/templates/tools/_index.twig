@@ -1,0 +1,18 @@
+{% set permissionsToView = permissionsToView ?? {
+    'commerce/tools/product-bulk-edit': 'mcc:product-bulk-edit',
+    'commerce/tools/product-bulk-edit-history': 'mcc:product-bulk-edit',
+} %}
+{# {% set permission = permissionsToView[craft.commerce.settings.defaultView] ?? null %}
+{% if craft.commerce.settings.defaultView and permission and currentUser.can(permission) %}
+    {% redirect craft.commerce.settings.defaultView %}
+{% endif %} #}
+
+{% for view, permission in permissionsToView %}
+
+    {% if currentUser.can(permission) %}
+        {% redirect view %}
+    {% endif %}
+    
+{% endfor %}
+
+{% exit 403 %}

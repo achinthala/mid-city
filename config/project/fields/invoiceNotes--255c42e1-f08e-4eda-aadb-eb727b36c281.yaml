@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: invoiceNotes
+instructions: null
+name: 'Invoice Notes'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - f5934878-c2ff-4f1b-930e-a1dc5ca21213 # Invoice Notes Block
+  includeTableView: false
+  maxEntries: 1
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

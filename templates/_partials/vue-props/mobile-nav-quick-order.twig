@@ -1,0 +1,10 @@
+{% set quickOrderLinkField = header.getFieldValue('quickOrderLink') %}
+{% if quickOrderLinkField and not quickOrderLinkField.isEmpty() %}
+<div data-vue-props>{{ {
+	quickOrderLink: {
+		url: quickOrderLinkField.getUrl(),
+		text: quickOrderLinkField.getText(),
+		target: quickOrderLinkField.getTarget(),
+	}
+}|json_encode|raw }}</div>
+{% endif %}

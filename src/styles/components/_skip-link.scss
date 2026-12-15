@@ -1,0 +1,27 @@
+// ==========================================================================
+// COMPONENTS/SKIP-LINK
+// ==========================================================================
+
+// Keyboard "skip to main content" link. Hidden off-screen until it receives
+// focus, then slides into view so keyboard/screen-reader users can bypass the
+// header and navigation (WCAG 2.4.1 Bypass Blocks).
+
+.c-skip-link {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: z-index(popup);
+	padding: 12px 20px;
+	background-color: color(white);
+	color: color(red);
+	font-weight: 700;
+	text-decoration: underline;
+	transform: translateY(-120%);
+	transition: transform 0.2s ease-in-out;
+
+	&:focus {
+		transform: translateY(0);
+		outline: 2px solid color(red);
+		outline-offset: 2px;
+	}
+}

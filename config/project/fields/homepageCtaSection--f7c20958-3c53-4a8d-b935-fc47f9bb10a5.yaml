@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: homepageCtaSection
+instructions: null
+name: 'Homepage CTA Section'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - cd805479-0b6d-4293-9c0f-5b442efa2b7f # Homepage CTA Section Block
+  includeTableView: false
+  maxEntries: 1
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

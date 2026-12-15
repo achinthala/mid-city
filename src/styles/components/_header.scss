@@ -1,0 +1,181 @@
+.c-header {
+    --header-section-padding: 22px;
+    --header-logo-width: 130px;
+
+    border-bottom: 3px solid color(red);
+    box-shadow: var(--box-shadow);
+    z-index: z-index(main-nav);
+
+    // ----- SET WITH JS ----- //
+    // position: sticky;
+    // top: -131px; // calculated from total header height minus all sticky elements
+    // ----------------------- //
+
+    @include mq($until: tablet-lg) {
+        --header-section-padding: 16px;
+    }
+
+    @include mq($until: mobile-nav) {
+        --header-logo-width: 100px;
+    }
+
+    @include mq($until: mobile) {
+        --header-logo-width: 85px;
+    }
+
+    &__preNav,
+    &__main {
+        padding: var(--header-section-padding, 0px) 0px;
+    }
+
+    &__main {
+        border-bottom: 1px solid var(--border-color);
+
+        // ----- SET WITH JS ----- //
+        // position: sticky;
+        // top: 0;
+        // ----------------------- //
+    }
+
+    &__nav {
+        --nav-padding: var(--header-section-padding, 0px);
+        position: relative;
+        z-index: -1;
+    }
+
+
+    &__banner {
+        padding: 5px 0px;
+        text-align: center;
+        font-weight: 500;
+
+        // ----- SET WITH JS ----- //
+        // position: sticky;
+        // top: 0;
+        // ----------------------- //
+    }
+}
+
+.c-header-main {
+
+    display: flex;
+    align-items: center;
+
+    @include mq($until: mobile-nav) {
+        flex-wrap: wrap;
+    }
+
+    &__logo {
+        @include buttonReset();
+        flex: 0 1 var(--header-logo-width);
+        margin-right: 60px;
+
+        @include mq($until: tablet-lg) {
+            margin-right: 30px;
+        }
+
+        svg, img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    &__search {
+        max-width: 600px;
+        margin-right: auto;
+        flex: 1 1 auto;
+        
+        @include mq($until: mobile-nav) {
+            order: 99;
+            flex: 0 0 100%;
+            max-width: 100%;
+            margin-top: 20px;
+        }
+    }
+
+    &__user-controls {
+        --flex-row-gap: 4px;
+        --flex-col-gap: 8px;
+        --flex-margin-y: calc(0.5 * var(--flex-row-gap));
+        --flex-margin-x: calc(0.5 * var(--flex-col-gap));
+        display: flex;
+        align-items: center;
+        margin-top: calc(-1 * var(--flex-margin-y));
+        margin-bottom: calc(-1 * var(--flex-margin-y));
+        margin-left: calc(30px - var(--flex-margin-x));
+        margin-right: calc(-1 * var(--flex-margin-x));
+
+        @include mq($until: tablet-lg) {
+            margin-left: calc(16px - var(--flex-margin-x));
+
+            .o-btn--simple {
+                --btn-pad-x: 10px;
+                --btn-pad-y: 8px;
+            }
+        }
+
+        @include mq($until: mobile-nav) {
+            margin-left: auto;
+            // fix icon spacing
+            .o-btn {
+                svg {
+                    margin-right: 0px;
+                    + span {
+                        margin-left: 10px;
+                    }
+                }
+            }
+        }
+
+        > * {
+            margin: var(--flex-margin-y) var(--flex-margin-x);
+        }
+    }
+
+    &__user-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    &__user-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: var(--flex-col-gap, 8px);
+    }
+
+    &__quick-order {
+        @include buttonReset();
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 120px;
+        padding: 7px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+        color: color(red);
+        background-color: color(white);
+        border: 1px solid color(red);
+        border-radius: 4px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background-color: color(red, light);
+            color: color(red);
+        }
+
+        @include mq($until: mobile-nav) {
+            min-width: 0;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+    }
+
+}

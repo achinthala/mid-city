@@ -1,0 +1,39 @@
+.o-link {
+    color: var(--color-2, currentColor);
+    text-decoration: underline;
+
+    &:is(&--danger) {
+        color: color(red);
+    }
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:disabled {
+        opacity: 0.7;
+    }
+
+
+    &:is(&--export) {
+        text-decoration: none;
+
+        svg {
+            margin-left: 10px;
+            path {
+                fill: currentColor;
+            }
+        }
+    }
+
+}
+
+button.o-link {
+    @include buttonReset();
+    
+    text-decoration: underline;
+
+    &:hover {
+        text-decoration: none;
+    }
+}

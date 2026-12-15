@@ -1,0 +1,11 @@
+.o-eyebrow {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: color(red);
+
+    @include mq($until: tablet) {
+        margin-bottom: 14px;
+    }
+}

@@ -1,0 +1,59 @@
+.c-footer-nav {
+    --nav-col-gap: 60px;
+    display: flex;
+
+    @include mq($until: mobile-lg) {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+
+    &__column {
+        min-width: 100px;
+        flex: 1 1 max-content;
+
+
+        &:not(:last-child) {
+            margin-right: var(--nav-col-gap);
+
+            @include mq($until: mobile-lg) {
+                margin-right: 0px;
+                margin-bottom: 30px;
+            }
+        }
+
+    }
+
+    &__category {
+        margin-bottom: 16px;
+        font-weight: 700;
+        font-size: 16px;
+    }
+
+    &__links {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+
+        li {
+            font-size: 14px;
+
+            &:not(:last-of-type) {
+                margin-bottom: 0.5em;
+            }
+        }
+
+        a {
+            @include buttonReset();
+            padding: 0.5em 0;
+            transition: all 0.2s;
+
+            @include mq($until: mobile-lg) {
+                display: inline-block;
+                margin: auto;
+                position: relative;
+            }
+        }
+
+    }
+}

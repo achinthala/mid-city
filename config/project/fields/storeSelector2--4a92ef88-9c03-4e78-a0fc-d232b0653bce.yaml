@@ -1,0 +1,25 @@
+columnSuffix: null
+handle: storeSelector2
+instructions: null
+name: 'Blocks - Location Slider - Locations - Store Selector'
+searchable: true
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: 1
+  selectionLabel: 'Select a Store'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedEntries: true
+  showUnpermittedSections: true
+  sources:
+    - 'section:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  targetSiteId: null
+  validateRelatedElements: true
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Entries

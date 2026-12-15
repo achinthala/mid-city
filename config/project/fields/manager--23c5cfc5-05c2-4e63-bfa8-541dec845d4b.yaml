@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: manager
+instructions: null
+name: Manager
+searchable: false
+settings:
+  createButtonLabel: 'Add Manager'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 0a3a40d9-bf1c-437a-a70c-5dd74e36b554 # Manager Block
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 1
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

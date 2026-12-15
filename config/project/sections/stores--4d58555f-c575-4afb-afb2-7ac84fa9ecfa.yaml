@@ -1,0 +1,18 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    handle: default
+    uid: 2916c7d7-e087-4fa6-8dea-ef55d944054d # Default
+handle: stores
+maxAuthors: 1
+minAuthors: 0
+name: Stores
+propagationMethod: all
+siteSettings:
+  f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22: # Mid City Supply Co
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: channel

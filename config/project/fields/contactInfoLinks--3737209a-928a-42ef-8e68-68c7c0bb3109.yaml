@@ -1,0 +1,33 @@
+columnSuffix: fvlzmtdg
+handle: contactInfoLinks
+instructions: null
+name: 'Contact Links - Contact Info Links'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Phone
+        -
+          - value
+          - phone
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Email
+        -
+          - value
+          - email
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Checkboxes

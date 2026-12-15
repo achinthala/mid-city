@@ -1,0 +1,17 @@
+#product-group-details {
+
+    .c-search-bar {
+        --search-results-padding: 20px;
+
+        &__input {
+            border-radius: 0px;
+            border: 1px solid var(--border-color);
+            border-top: 0px;
+            padding: 15px var(--search-results-padding);
+        }
+
+        &__submit {
+            right: 18px;
+        }
+    }
+}

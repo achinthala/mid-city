@@ -1,0 +1,13 @@
+columnSuffix: jzqaqfjj
+handle: overrideUserShipBranch
+instructions: 'When turned on, the location assigned to this ship-via will override the shipBranch field on new orders that use this ship-via.'
+name: 'Override User Ship Branch'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

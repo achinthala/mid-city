@@ -1,0 +1,44 @@
+{% import "_macros/_helpers" as helpers %}
+
+<ul class="o-breadcrumbs">
+
+    {# Homepage #}
+    <li>
+        <a href="{{ siteUrl() }}">Mid City Supply</a>
+    </li>
+
+    {# set page #}
+    {% set page = entry ?? category ?? null %}
+    {% if page %}
+
+        {% if customCrumbs is defined %}
+            {# Custom crumbs override #}
+            {% for crumb in customCrumbs %}
+                <li><a href="{{ crumb.url }}">{{ crumb.text }}</a></li>
+            {% endfor %}
+
+        {% else %}
+            {# Default Functionality #}
+            {% set crumbs = [] %}
+            {% if entry is defined and page.section|lower == 'products' %}
+                {% set crumbs = page.productType.all() %}
+            {% elseif page.level > 1 %}
+                {% set crumbs = page.getAncestors() %}
+            {% endif %}
+
+            {% for crumb in crumbs %}
+                <li>{{ crumb.getLink() }}</li>
+            {% endfor %}
+
+        {% endif %}
+
+        {# Current Page #}
+        <li>{{ helpers.shortString( page.titleOverride ?? page.title ) }}</li>
+
+    {% else %}
+
+        {# Page is not an entry or category - just display the current title #}
+        <li>{{ title }}</li>
+
+    {% endif %}
+</ul>

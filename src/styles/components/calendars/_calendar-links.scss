@@ -1,0 +1,31 @@
+.c-calendar-links {
+    --clink-rad: 4px;
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+
+    > a {
+        border: 1px solid color(gray, border);
+        padding: 16px;
+        text-decoration: none;
+        transition: background-color 0.2s;
+
+        &:first-child {
+            border-top-left-radius: var(--clink-rad);
+            border-top-right-radius: var(--clink-rad);
+        }
+
+        &:not(:last-child) {
+            border-bottom: none;
+        }
+
+        &:last-child {
+            border-bottom-left-radius: var(--clink-rad);
+            border-bottom-right-radius: var(--clink-rad);
+        }
+
+        &:hover {
+            background-color: color(gray, extra-light);
+        }
+    }
+}

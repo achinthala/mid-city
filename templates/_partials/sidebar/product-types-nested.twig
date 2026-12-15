@@ -1,0 +1,23 @@
+{% for cat in category.children %}
+
+    {% if cat.children|length > 0 %}
+        <div class="o-dropdown" data-title="{{ cat.title }}">
+            <ul class="c-sidebar__links">
+                {%
+                    for subCat in [{
+                        url: cat.url,
+                        title: "All " ~ cat.title
+                    }]|merge(
+                        cat.children|sort((a, b) => a.title <=> b.title)
+                    )
+                %}
+                    <li style="margin: 0px;">
+                        <a href="{{ subCat.url }}">{{ subCat.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <a href="{{ cat.url }}" class="c-sidebar__navLink">{{ cat.title }}</a>
+    {% endif %}
+{% endfor %}

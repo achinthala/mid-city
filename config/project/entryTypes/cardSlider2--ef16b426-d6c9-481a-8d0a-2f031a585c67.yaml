@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  4d3747b8-85c8-476a-92b7-016c1fc41a40:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:70131f66-b98a-4c4f-9e91-12d77e20b9d0'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c3e85d13-61ff-4bc2-a251-75fd9e4e3526 # Blocks - Card Slider - Cards
+            handle: cards
+            instructions: null
+            label: Cards
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a12aea84-9e4e-4a03-8721-1e931f07137d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7d81c3c1-db62-4e33-a664-6c7e9be4a1b9 # Blocks - Card Slider - Headline
+            handle: null
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 70131f66-b98a-4c4f-9e91-12d77e20b9d0
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4458a98e-29c2-472f-9003-5ab152fafc23
+        userCondition: null
+    thumbFieldKey: null
+handle: cardSlider2
+hasTitleField: false
+icon: null
+name: 'Card Slider'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

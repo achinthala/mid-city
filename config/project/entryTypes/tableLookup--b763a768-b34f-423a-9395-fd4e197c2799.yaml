@@ -1,0 +1,76 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  a60466fc-75aa-4aef-8689-7c4f83f1528f:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:75adca52-9150-4591-bd9f-bbc419b71086'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 22885f91-1f75-4ed7-bd9a-edb4ec8000b6 # Blocks - Table Lookup - Headline
+            handle: headline
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 75adca52-9150-4591-bd9f-bbc419b71086
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 04ec4c99-49ac-4e18-ae61-397bd0aaf3cd # Blocks - Table Lookup - Settings
+            handle: null
+            instructions: null
+            label: Settings
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a9b8ee41-c66b-43b1-a803-04ef8a5f45fd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8d80b458-84c1-4782-b88f-9bfb8d08d7a4 # Blocks - Table Lookup - Tables
+            handle: null
+            instructions: null
+            label: Tables
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 59e642e5-0ccf-49e7-9655-14f85b5f4048
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: a068ce63-4b07-46e6-bf3c-23059c978a09
+        userCondition: null
+    thumbFieldKey: null
+handle: tableLookup
+hasTitleField: false
+icon: null
+name: 'Table Lookup'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,102 @@
+.c-shipping-info-form {
+    --shipping-info-main-color: #{color(gray, extra-light)};
+    --shipping-info-border-color: #{color(gray)};
+    --form-el-gap: 15px;
+
+    .o-grid {
+        --grid-col-gap: 18px;
+        --grid-row-gap: var(--form-el-gap);
+
+        &:not(:last-child) {
+            margin-bottom: var(--grid-row-gap);
+        }
+    }
+
+    .required {
+        &::after {
+            content: "*";
+            display: inline-block;
+            color: color(red);
+            margin-left: 0.25em;
+        }
+    }
+
+    &__input {
+        span {
+            display: block;
+            font-weight: 800;
+            font-size: 14px;
+            min-width: 150px;
+            margin-bottom: 10px;
+        }
+
+        input,
+        textarea,
+        .o-select {
+            transition: border-color 0.2s;
+        }
+
+        input,
+        textarea {
+            border: 1px solid transparent;
+            display: block;
+            width: 100%;
+            background-color: var(--shipping-info-main-color);
+            font-size: 14px;
+            padding: 15px;
+            border-radius: 2px;
+
+            &:hover {
+                border-color: var(--shipping-info-border-color);
+            }
+
+
+            &:invalid {
+                border-color: color(red);
+
+                &:focus {
+                    outline-color: color(red);
+                }
+
+            }
+        }
+
+        // used for locked info
+        p {
+            line-height: 1;
+        }
+
+        .o-select {
+            --select-bg: var(--shipping-info-main-color);
+            --select-color: #{color(black)};
+            --select-border-color: transparent;
+            --select-focus-color: var(--shipping-info-border-color);
+            --select-border-radius: 2px;
+            --select-box-padding: 15px;
+            width: 100%;
+            min-width: unset !important;
+
+            @include mq($from: 905px, $until: 1040px) {
+                &__short-label {
+                    display: block;
+
+                    + .o-select__label {
+                        display: none;
+                    }
+                }
+            }
+
+            &:hover {
+                --select-border-color: var(--shipping-info-border-color);
+            }
+        }
+    }
+
+    &__input &__calendar-input {
+        padding-left: 35px;
+
+        ~ .dp__clear_icon {
+            --dp-icon-color: #{color(red)};
+        }
+    }
+}

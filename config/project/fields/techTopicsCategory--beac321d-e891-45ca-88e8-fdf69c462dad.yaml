@@ -1,0 +1,22 @@
+columnSuffix: null
+handle: techTopicsCategory
+instructions: null
+name: 'Tech Topics Category'
+searchable: true
+settings:
+  allowSelfRelations: false
+  branchLimit: 1
+  defaultPlacement: end
+  maintainHierarchy: true
+  maxRelations: null
+  minRelations: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: true
+  source: 'group:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Categories

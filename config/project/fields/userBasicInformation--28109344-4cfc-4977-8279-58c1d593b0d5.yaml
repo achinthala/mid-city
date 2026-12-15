@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: userBasicInformation
+instructions: null
+name: 'User Basic Information'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 8ec5a6dc-a4de-4df1-bba2-2cccd2748c7d # User Basic Information Block
+  includeTableView: false
+  maxEntries: 1
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

@@ -1,0 +1,32 @@
+{% extends "_layouts/cp.twig" %}
+
+{% set navItems = {
+    'suppli-sso-sync': { title: "Suppli SSO Sync", permission: 'mcc:suppli-sso-sync' },
+    'product-bulk-edit': { title: "Product Bulk Edit", permission: 'mcc:product-bulk-edit' },
+    'product-bulk-edit-history': { title: "Product Bulk Edit History", permission: 'mcc:product-bulk-edit' },
+    'product-group-replacement': { title: "Product Group Replacement", permission: 'mcc:product-group-replacement' },
+    'product-group-replacement-history': { title: "Product Group Replacement History", permission: 'mcc:product-group-replacement' },
+} %}
+
+{% if selectedItem is not defined %}
+    {% set selectedItem = craft.app.request.getSegment(3) %}
+{% endif %}
+
+{% set docTitle = (navItems[selectedItem].title ?? title)~' - '~title %}
+
+
+{% block sidebar %}
+    <nav>
+        <ul>
+            {% for handle, item in navItems %}
+                {% if item.heading is defined %}
+                    <li class="heading"><span>{{ item.heading }}</span></li>
+                {% elseif item.permission is not defined or currentUser.can(item.permission) %}
+                    <li>
+                        <a href="{{ url('commerce/tools/'~handle) }}"{% if handle == selectedItem %} class="sel"{% endif %}>{{ item.title }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </nav>
+{% endblock %}

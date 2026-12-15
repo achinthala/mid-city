@@ -1,0 +1,45 @@
+#product-status-field {
+    // background-color: red;
+    margin-top: calc(-1 * var(--spacing, 10px) + 1px) !important;
+
+    .lightswitch {
+        --bg-enabled: var(--red-600);
+        --enabled-color: var(--red-600);
+    }
+}
+
+.lightswitch.lightswitch-reverse {
+    --bg-enabled: var(--red-600);
+    --enabled-color: var(--red-600);
+
+    background-image: linear-gradient( var(--teal-550) );
+}
+
+
+#fields-isNonStock-field {
+    display: none;
+}
+
+// [data-field="isNonStock"] {
+//     // --spacing: 10px;
+//     color: var(--red-600);
+
+//     > legend {
+//         color: inherit !important;
+//     }
+// }
+
+.nonstock-status-label {
+    padding: 10px 0px;
+
+    [data-status="nonstock"] {
+        color: var(--red-600);
+    }
+}
+
+table td[data-title="Non Stock"] {
+    .checkbox-icon {
+        --bg-enabled: var(--red-600);
+        --enabled-color: var(--red-600);
+    }
+}

@@ -1,0 +1,162 @@
+.swiper {
+    width: 100%;
+    position: relative;
+
+    &-wrapper {
+        height: auto !important;
+        position: relative;
+    }
+
+    // & &-slide {
+    //     height: unset; //override to fix flex sizing
+    // }
+
+    &-slide {
+        align-self: stretch;
+
+        > a {
+            display: block;
+        }
+
+
+        >img,
+        >a >img {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            // min-height: 160px;
+        }
+
+        // >.c-card {
+        //     height: 100%;
+        // }
+    }
+
+
+    &-navigation {
+        --nav-btn-size: var(--swiper-nav-btn-size, 60px);
+
+        @include mq($until: tablet) {
+            --nav-btn-size: var(--swiper-nav-btn-size, 40px);
+        }
+    }
+
+
+    &[data-slider-type="simple"] {
+        --swiper-pagination-height: 50px;
+
+    }
+
+    //============================================================//
+    //======================== NAVIGATION ========================//
+    //============================================================//
+    &-btn-prev,
+    &-btn-next {
+        --nav-btn-arrow-size: 25%;
+        --nav-btn-background: #{color(white)};
+
+        color: color(red);
+        background: var(--nav-btn-background, transparent);
+        width: var(--nav-btn-size, 50px);
+        height: var(--nav-btn-size, 50px);
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: opacity 0.3s;
+
+        &--border {
+            border: 1px solid color(gray, border-product);
+        }
+
+        &:hover {
+            opacity: 1;
+        }
+
+        &.swiper-button-disabled {
+            opacity: 0.4;
+        }
+
+        svg {
+            width: var(--nav-btn-arrow-size, 16px);
+            height: var(--nav-btn-arrow-size, 16px);
+            outline: none;
+
+            path {
+                fill: currentColor;
+            }
+        }
+    }
+
+    //----------------------- NAV variations -----------------------//
+
+    &[data-slider-type="simple"] &-navigation {
+        @include mq($until: mobile) {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+    }
+
+    &[data-slider-type="simple"] &-btn-prev,
+    &[data-slider-type="simple"] &-btn-next {
+        --tY: -50%;
+        position: absolute;
+        z-index: z-index(swiper-nav);
+        top: 50%;
+        transform: translate(var(--tX, 0px), calc(var(--tY, 0px) - 0.5 * var(--swiper-pagination-height, 0px)));
+
+        @include mq($until: mobile) {
+            transform: none;
+            position: static;
+            opacity: 1;
+            margin: 10px;
+            border: 1px solid color(gray, border);
+        }
+    }
+    
+    &[data-slider-type="simple"] &-btn-prev {
+        --tX: 50%;
+        left: 0px;
+    }
+
+    &[data-slider-type="simple"] &-btn-next {
+        --tX: -50%;
+        right: 0px;
+    }
+
+
+
+
+    //============================================================//
+    //======================== PAGINATION ========================//
+    //============================================================//
+    &-pagination {
+        --swiper-theme-color: #{color(red)};
+        --swiper-pagination-bullet-size: 6px;
+        --swiper-pagination-bullet-horizontal-gap: 4px;
+        --swiper-pagination-bullet-inactive-color: #{color(gray, light)};
+        --swiper-pagination-bullet-inactive-opacity: 1;
+    }
+
+    //----------------------- PAG variations -----------------------//
+    &[data-slider-type="simple"] &-pagination {
+        position: relative;
+        bottom: unset;
+        margin-top: 0px;
+        line-height: 1;
+        font-size: var(--swiper-pagination-bullet-size);
+        height: var(--swiper-pagination-height);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        @include mq($until: mobile) {
+            display: none;
+        }
+    }
+
+}

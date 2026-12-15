@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  9fafd993-0ab7-4ba6-a2a2-4f15d9cf70b8:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:0c7ab0e2-4a46-4d4e-8c48-401cb2412d0e'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:10:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7d81c3c1-db62-4e33-a664-6c7e9be4a1b9 # Blocks - Card Slider - Headline
+            handle: null
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0c7ab0e2-4a46-4d4e-8c48-401cb2412d0e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:10:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c07a11f9-6ae0-416e-99c2-950250a05b5a # Blocks - Organizations - Organizations
+            handle: null
+            instructions: null
+            label: Organizations
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 92902956-4699-43b1-8f97-73ac00516fdb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: f60a9e04-a238-4421-844f-4a05cb3613e0
+        userCondition: null
+    thumbFieldKey: null
+handle: organizations
+hasTitleField: false
+icon: buildings
+name: Organizations
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

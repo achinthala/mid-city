@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: alternateShippingAddresses
+instructions: null
+name: 'Alternate Shipping Addresses'
+searchable: false
+settings:
+  createButtonLabel: 'New Address'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - a6f585ff-d955-42ba-b482-8ec4caa18bae # Alternate Shipping Addresses Block
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

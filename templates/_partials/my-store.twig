@@ -1,0 +1,23 @@
+
+{% set myStore = craft.customerAccounts.myStore %}
+{% set storeLabel = craft.customerAccounts.myStoreLabel %}
+
+{% set showDirections = showDirections ?? false %}
+{% set showIcon = showIcon ?? false %}
+
+<span data-my-store-label class="o-my-store{% if not myStore %} u-hide{% endif %}" >
+    {% if showIcon %}
+        {{ svg('@webroot/assets/images/icons/pin-red-simple.svg' )}}
+    {% endif %}
+    <span class="u-theme-color-2">My Store:&nbsp;</span>
+    <strong data-my-store-name>{{ storeLabel }}</strong>
+    {% if showDirections %}
+        <span style="display: inline-block;" class="u-mx-xxs">|</span>
+        <a
+            class="o-link"
+            {% if myStore %} href="https://www.google.com/maps/dir/?api=1&destination={{ myStore.address.multiline(1) }}" {% endif %}
+            target="_blank"
+            data-my-store-directions
+        >Directions</a>
+    {% endif %}
+</span>

@@ -1,0 +1,71 @@
+.c-hamburger {
+    --lineHeight: 2px;
+    --lineDelay: 0.1s;
+    --lineDuration: 0.4s;
+    --hamburger-size: 36px;
+    --hamburger-pad: 19.444%;
+
+    // calculated
+    --hamburger-line-width: calc(100% - 2 * var(--hamburger-pad));
+
+    @include buttonReset;
+    width: var(--hamburger-size);
+    padding-bottom: var(--hamburger-size);
+    position: relative;
+    cursor: pointer;
+    border-radius: var(--hamburger-pad);
+
+    transition: all 0.2s;
+
+    &__top,
+    &__middle,
+    &__bottom {
+        --tY: 0px;
+        position: absolute;
+        left: var(--hamburger-pad);
+        top: 50%;
+        width: var(--hamburger-line-width);
+        height: var(--lineHeight);
+        background-color: currentColor;
+        border-radius: calc(var(--lineHeight) * 0.5);
+        transform: translateY(-50%) translateY(var(--tY)) rotate(var(--rotate, 0deg));
+        transition: width var(--lineDuration) cubic-bezier(.68,0,.22,1), left var(--lineDuration) cubic-bezier(.68,0,.22,1), transform var(--lineDuration);
+    }
+
+    &__top {
+        --tY: calc(-3 * var(--lineHeight));
+    }
+
+    &__bottom {
+        --tY: calc(3 * var(--lineHeight));
+    }
+
+    &:focus {
+        border: none;
+        outline: none;
+    }
+
+    &:hover {
+        background-color: #f4f4f4;
+    }
+
+    &.menu-active {
+        transition-delay: 0.3s;
+
+        .c-hamburger__top {
+            --rotate: 45deg;
+            --tY: 0;
+        }
+    
+        .c-hamburger__middle {
+            width: 0;
+            left: 50%;
+        }
+    
+        .c-hamburger__bottom {
+            --rotate: -45deg;
+            --tY: 0;
+        }
+
+    }
+}

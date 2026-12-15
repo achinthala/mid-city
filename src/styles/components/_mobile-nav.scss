@@ -1,0 +1,264 @@
+.c-mobile-nav {
+    --mnav-pad-x: 20px;
+    position: relative;
+    z-index: 1000;
+
+    &__hamburger {
+        position: relative;
+        z-index: 1000;
+    }
+
+    &__dropdown {
+        z-index: 50;
+        height: 100vh;
+        height: 100dvh; //dynamic view height for safari mobile
+        width: 94vw;
+        max-width: 500px;
+        position: fixed;
+        right: 0;
+        top: 0;
+        z-index: 500;
+        overflow: hidden;    
+
+        transform: translateX(101%);
+        transition: transform 0.4s ease-out;
+    
+        &.active {
+            transform: translateX(0%);
+        }    
+    }
+
+    &__inner {
+        width: 100%;
+        height: 100%;
+        padding: 0px var(--mnav-pad-x);
+        padding-top: var(--mobile-nav-padding-top, 20px);
+        overflow-y: scroll;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__header {
+        flex: 0 0 auto;
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 20px calc(var(--wrapper-margin) + 80px);
+
+        @include mq($until: mobile) {
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            padding-left: 32px;
+            padding-right: 32px;
+            padding-top: 0px;
+        }
+
+        // backdrop
+        &::before {
+            content: "";
+            display: block;
+            background-color: var(--theme-bg, #{color(white)});
+            position: absolute;
+            bottom: 0;
+            height: calc(100% + var(--mobile-nav-padding-top, 20px));
+            left: calc(-1 * var(--mnav-pad-x));
+            right: calc(-1 * var(--mnav-pad-x));
+            z-index: -1;
+        }
+
+        &::after {
+            // bottom border
+            content: "";
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: calc(-1 * var(--mnav-pad-x));
+            height: 1px;
+            width: calc(100% + 2 * var(--mnav-pad-x));
+            background-color: color(gray, border-product);
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 20px;
+            white-space: nowrap;
+
+            flex: 1 1 auto;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+
+            @include mq($until: mobile) {
+                flex: 0 0 100%;
+                margin-top: 10px;
+            }
+        }
+    }
+
+    &__back-btn {
+        $btn-content-size: 100px;
+        $btn-pad: 5px;
+        $btn-size: #{$btn-content-size + 2 * $btn-pad};
+        @include buttonReset();
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translate(0, -50%);
+        width: auto;
+        max-width: $btn-size;
+        padding: $btn-pad;
+        margin-left: #{-1 * $btn-pad};
+        margin-right: 0px;
+        opacity: 0;
+        flex: 0 0 auto;
+        pointer-events: none;
+        border-radius: 10px;
+        justify-content: flex-start; //button defaults to center
+        font-size: 12px;
+        color: color(red);
+
+        transition: all 0.2s;
+
+        @include mq($until: mobile) {
+            position: static;
+            transform: none;
+            height: 24px;
+            max-width: 100%;
+            margin-left: -32px;
+        }
+
+        &.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        &:focus {
+            outline: none;
+            background-color: color(gray, hover);
+        }
+
+        svg {
+            flex: 0 0 10px;
+            width: 10px;
+            height: auto;
+            transform: rotate(90deg);
+            outline: none;
+            margin-right: 6px;
+        }
+
+        span {
+            flex: 1 0 0px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: left;
+        }
+
+    }
+
+    &__nav-view-container {
+        flex: 1 1 auto;
+        margin: 0 calc(-1 * var(--mnav-pad-x));
+    }
+
+    &__nav-view-slider {
+        display: flex;
+        height: 100%;
+    }
+
+    &__nav-view {
+        flex: 1 1 100%;
+        padding: 0 var(--mnav-pad-x);
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        
+        transition: opacity 0.5s;
+
+        &.active {
+            opacity: 1;
+        }
+    }
+
+
+    &__nav {
+        list-style: none;
+    }
+
+    &__nav-link {
+        font-size: 14px;
+        font-weight: 500;
+
+        &:not(:last-child) {
+            border-bottom: 1px solid color(gray, border-product);
+        }
+
+        > a {
+            padding: 20px;
+            margin: 0px calc(-1 * var(--mnav-pad-x));
+            color: inherit;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.2s;
+            cursor: pointer;
+
+            &:hover {
+                background-color: color(gray, hover);
+            }
+
+
+            span {
+                display: inline-block;
+                &:not(:last-child) {
+                    margin-right: 20px;
+                }
+
+                + svg {
+                    width: 12px;
+                    height: auto;
+                    transform: rotate(-90deg);
+                    margin-left: auto;
+                }
+            }
+
+            svg:first-child {
+                width: 20px;
+                height: 20px;
+                margin: -4px 0px;
+                margin-right: 10px;
+            }
+        }
+    }
+
+    &__main-nav-link {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    &__nav-link--quick-order {
+        > a {
+            color: color(red);
+        }
+    }
+
+
+    &__footer {
+        margin-top: auto;
+        border-top: 1px solid color(gray, border-md);
+    }
+
+
+
+
+    &__page-blur {
+        @include pageFilter(1);
+    }
+
+}

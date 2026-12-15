@@ -1,0 +1,68 @@
+{% import '_includes/forms.twig' as forms %}
+
+
+
+<div class="flex-fields">
+
+    <div class="width-50" style="padding-top:20px;">
+        {# fields #}
+        {{
+            forms.lightswitchField({
+                label: "List Is Restrictive",
+                instructions: "Turn this setting on to change this list from allowed buy lines to restricted buy lines",
+                id: handle ~ "[listIsRestrictive]",
+                containerAttributes: {
+                    class: ['lightswitch-reverse']
+                },
+                name: handle ~ "[listIsRestrictive]",
+                on: value.listIsRestrictive ?? false,
+                onLabel: "Restricted List",
+                offLabel: "Allow List",
+            })
+        }}
+
+
+        <div class="field">
+            <div class="heading">
+                <label for="{{ (handle ~ "[groups]")|namespaceInputId }}">Buy Line Groups</label>
+            </div>
+            {% include '_includes/forms/elementSelect.twig' with {
+                name: handle ~ "[groups]",
+                selectionLabel: "Add a Buy Line Group",
+                elements: value.groups ?? [],
+                limit: groupFieldSettings.max
+            } %}
+        </div>
+
+        {% if includeIndividualBuyLines %}
+
+            {{
+                forms.textField({
+                    label: 'Additional Buy Line IDs'|t,
+                    instructions: 'Enter comma-separated buy line IDs',
+                    id: handle ~ "[buyLines]",
+                    name: handle ~ "[buyLines]",
+                    value: value.buyLines,
+                    required: false,
+                })
+            }}
+
+        {% endif %}
+    </div>
+    <div class="width-50" style="padding-top:20px;">
+        {# effective list #}
+
+        <div class="field">
+            <div class="heading">
+                <label>Results</label>
+            </div>
+
+            <ul>
+                {% for buyline in value.all|sort %}
+                    <li>{{ buyline }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+</div>

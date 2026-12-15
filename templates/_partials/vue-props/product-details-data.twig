@@ -1,0 +1,35 @@
+{% set data = {
+    product: craft.products.productsResource([product])[0],
+    substitutes: craft.products.productsResource( productSubstitutes ?? craft.products.getSubstitutes(product) ),
+    images: product.productFeaturedImage.all()|merge(product.productImages.all())|map(
+        img => {
+            url: craft.imagerx.transformImage(img, {width: 600}).url,
+            alt: (img.alt ?? product.titleOverride ?? product.title)|striptags|trim|purify
+        }
+    ),
+    productData: null,
+    branches: craft.entries({
+        section: "stores"
+    })
+        .all()
+        |map(store => {
+            title: store.title,
+            warehouseId: store.warehouseId
+        })
+        |sort((a, b) => a.title <=> b.title)
+        |values
+} %}
+
+{% if currentUser %}
+
+    {% set productData = craft.eclipseProducts.loadProducts([product.productId])[0] %}
+    {% set productGroups = craft.productGroups.getGroups() %}
+    {% set lastOrdered = craft.orderGenerations.getLastOrdered(product.id) %}
+    {% set data = data|merge({
+        productData: productData,
+        productGroups: productGroups|filter(g => g.editable)|values(),
+        lastOrdered: lastOrdered,
+    }) %}
+{% endif %}
+
+<div data-vue-props>{{ data|json_encode|raw}}</div>

@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: quickLinks
+instructions: 'These will display in addition to phone and email quick links'
+name: 'Homepage CTA Section - Quick Links'
+searchable: true
+settings:
+  createButtonLabel: 'Add Quick Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 37dfa199-51b1-4fca-96e0-b81a8fcdd21e # Link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 2
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

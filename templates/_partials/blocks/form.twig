@@ -1,0 +1,6 @@
+{% set form = block.formSelector.one() %}
+{% if form %}
+    <div class="o-formie">
+        {{ craft.formie.renderForm(form.handle) }}
+    </div>
+{% endif %}

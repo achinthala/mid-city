@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: siteNav
+instructions: null
+name: 'Site Nav'
+searchable: false
+settings:
+  createButtonLabel: 'Add Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 3aa8fcd0-f6be-4491-ab66-90563a94e32b # Site Nav Link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

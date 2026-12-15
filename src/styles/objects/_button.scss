@@ -1,0 +1,91 @@
+.o-btn {
+    --btn-bg: #{color(red)};
+    --btn-color: #{color(white)};
+    --btn-pad-y: 14px;
+    --btn-pad-x: 16px;
+    --btn-tDuration: 0.2s;
+    --icon-color: currentColor;
+
+    @include buttonReset();
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    text-align: center;
+    background-color: var(--btn-bg);
+    color: var(--btn-color);
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    border-radius: 4px;
+
+    transition-duration: var(--btn-tDuration);
+    transition-property: all;
+
+    &.disabled {
+        background-color: #A9A9A9;
+        color: color(white);
+        // font-weight: 500;
+        // font-size: 12px;
+    }
+
+    svg {
+        outline: none;
+
+        &:not(:last-child) {
+            margin-right: 10px;
+        }
+        &:not(:first-child) {
+            margin-left: 10px;
+        }
+        path {
+            fill: var(--icon-color);
+        }
+    }
+
+    &:hover {
+        --btn-bg: #{darken(color(red), 7%)};
+    }
+
+    &--simple {
+        --btn-bg: transparent;
+        --btn-color: inherit;
+        --icon-color: #{color(red)};
+        font-weight: 500;
+        border-radius: 10px;
+
+        &:hover {
+            --btn-bg: #f4f4f4;
+        }
+
+        &.highlight {
+            --btn-bg: #{color(red)};
+            --btn-color: #{color(red)};
+            --icon-color: #{color(white)};
+        }
+        &.fading {
+            transition: color 1.7s linear 1s, background-color 1s ease-out;
+            svg path {
+                transition: fill 1s ease-out;
+            }
+        }
+    }
+
+    &--edit {
+        --btn-pad-y: 3px;
+        font-size: 12px;
+
+        svg {
+            width: 1.2em;
+            height: 1.2em;
+
+            path {
+                stroke: currentColor;
+                stroke-width: 2px;
+                fill: none;
+            }
+        }
+    }
+
+    &--corners {
+        border-radius: 0px;
+    }
+}

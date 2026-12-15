@@ -1,0 +1,82 @@
+defaultPlacement: end
+fieldLayouts:
+  fccfd03f-c90d-4ebe-9616-696a02245bb8:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\TitleField
+            uid: 0f22045e-e78b-4534-97a3-e1f7c5aaec2a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4b81f420-66ad-43ce-848b-90fb75439662 # Topic Icon
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0722286e-1a97-41f9-acf6-a768f31d9751
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f37ae7d8-dff1-4b75-8571-f9cc80101cb5 # Category Description
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1e883a67-c44a-4bc9-b569-822bd85820c4
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: bd854b41-c19c-4ec8-b113-21948a00599b
+        userCondition: null
+    thumbFieldKey: null
+handle: techTopics
+name: 'Tech Topics'
+siteSettings:
+  f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22: # Mid City Supply Co
+    hasUrls: true
+    template: tech-topics/_archive.twig
+    uriFormat: 'tech-topics/{slug}'
+structure:
+  maxLevels: 1
+  uid: b31477b6-2e6a-46ae-bca0-bae19554e076

@@ -1,0 +1,14 @@
+columnSuffix: ielcrobu
+handle: instagram
+instructions: null
+name: 'Social Media - Instagram'
+searchable: false
+settings:
+  fullGraphqlData: false
+  maxLength: 255
+  showLabelField: false
+  types:
+    - url
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Link

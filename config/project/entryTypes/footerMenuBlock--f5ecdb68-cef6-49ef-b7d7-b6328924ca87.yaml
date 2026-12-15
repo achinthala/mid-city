@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: blue
+description: null
+fieldLayouts:
+  3578accc-2742-4c49-8db1-c70be1245196:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T19:36:17+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 69995711-ba0d-4ea3-888c-a65e639227aa # Footer Menu - Category
+            handle: null
+            instructions: null
+            label: Category
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f91feec7-1a40-4b0c-8436-c118fa29cdd1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T19:36:17+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 675e1f01-635c-46f0-be71-14b53408f99e # Footer Menu - Links
+            handle: null
+            instructions: null
+            label: Links
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f8fa6d29-9d9e-49fe-8a96-67854b957de9
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: d21cec89-fcb8-4007-ba35-c59444b6fa7c
+        userCondition: null
+    thumbFieldKey: null
+handle: footerMenuBlock
+hasTitleField: false
+icon: square-list
+name: 'Footer Menu Column'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

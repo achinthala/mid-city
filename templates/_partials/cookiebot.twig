@@ -1,0 +1,90 @@
+<script data-cookieconsent="ignore">
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_personalization: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'denied',
+    personalization_storage: 'denied',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', false);
+</script>
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="e6276e89-9e8d-4552-aa18-ac6ab64e2eec" data-blockingmode="auto" type="text/javascript"></script>
+
+{#
+  MC-82: Google Consent Mode v2.
+  SEOmatic's gtag.js template lives in the database (per environment), so we override
+  its body script here at render time to add data-cookieconsent="ignore". This stops
+  Cookiebot auto-blocking from holding back gtag.js; Consent Mode (defaults above)
+  controls what Google may do until the visitor consents.
+#}
+{% if seomatic is defined %}
+  {% set gtagScript = seomatic.script.get('gtag') %}
+  {% if gtagScript %}
+    {% set gtagBody %}{% verbatim %}
+{% set gtagProperty = googleAnalyticsId.value ??? googleAdWordsId.value ??? dcFloodlightId.value ??? null %}
+{% if gtagProperty %}
+<script async data-cookieconsent="ignore" src="{{ gtagScriptUrl.value }}?id={{ gtagProperty }}"></script>
+{% endif %}
+    {% endverbatim %}{% endset %}
+    {% do gtagScript.bodyTemplateString(gtagBody) %}
+  {% endif %}
+{% endif %}
+
+<style>
+  /* Hide Cookiebot branding on dialog and widget */
+  a#CybotCookiebotDialogPoweredbyCybot,
+  div#CybotCookiebotDialogPoweredByText {
+    display: none;
+  }
+
+  #CookiebotWidget .CookiebotWidget-body .CookiebotWidget-main-logo {
+    display: none;
+  }
+
+  div#CybotCookiebotDialog {
+    scale: 100%;
+  }
+
+  .CybotEdge.CybotCookiebotDialogActive .CybotCookiebotDialogBodyInternalAlias {
+    display: none;
+  }
+
+  #CybotCookiebotDialog.CybotEdge #CybotCookiebotDialogHeaderLogosWrapper {
+    flex-direction: unset !important;
+  }
+
+  #CybotCookiebotDialog .CybotCookiebotDialogBodyInternalAlias {
+    display: none;
+  }
+
+  #CybotCookiebotDialogDetailFooter {
+    display: none;
+  }
+
+  @media screen and (min-width: 1280px) {
+    #CybotCookiebotDialog[data-template="slideup"] {
+      padding: 12px !important;
+    }
+  }
+  #CybotCookiebotDialog * {
+    font-size: 12px !important;
+  }
+  @media screen and (min-width: 1510px) {
+    #CybotCookiebotDialog.CybotEdge:not([lang="ta"]):not([lang="bg"]):not([lang="is"]):not([lang="el"]) .CybotCookiebotDialogBodyBottomWrapper, #CybotCookiebotDialog.CybotEdge:not([lang="ta"]):not([lang="bg"]):not([lang="is"]):not([lang="el"]) .CybotCookiebotDialogGpcContainer {
+      margin-top: 4px;
+    }
+  }
+  @media screen and (min-width: 1280px) {
+    #CybotCookiebotDialog.CybotEdge #CybotCookiebotDialogFooter .CybotCookiebotDialogBodyButton, #CybotCookiebotDialog.CybotEdge #CybotCookiebotDialogFooter .CybotCookiebotDialogBodyButton:not(:last-of-type) {
+      font-size: 12px !important;
+      height: auto !important;
+      padding: 10px !important;
+    }
+  }
+</style>

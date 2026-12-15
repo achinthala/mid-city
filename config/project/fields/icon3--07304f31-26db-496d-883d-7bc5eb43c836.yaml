@@ -1,0 +1,88 @@
+columnSuffix: dobysgaq
+handle: icon3
+instructions: null
+name: 'FAQs - Icon'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Clipboard
+        -
+          - value
+          - clipboard
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - Clock
+        -
+          - value
+          - clock
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Geo Pin'
+        -
+          - value
+          - geo-pin
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Return
+        -
+          - value
+          - return
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Shopping Bag'
+        -
+          - value
+          - shopping-bag
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - User
+        -
+          - value
+          - user-2
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Valve
+        -
+          - value
+          - valve
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: questions
+instructions: null
+name: 'FAQs - Questions'
+searchable: true
+settings:
+  createButtonLabel: 'New Question'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 67d8c5f1-fa16-4d75-bd37-50ed1e43d56c # Question
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

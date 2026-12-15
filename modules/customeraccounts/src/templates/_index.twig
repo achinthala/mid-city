@@ -1,0 +1,35 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Customer Accounts" %}
+{# {% set selectedSubnavItem = 'customer-accounts' %} #}
+{% set elementType = 'modules\\customeraccounts\\elements\\CustomerAccount' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Customer Accounts',
+    url: cpUrl('customer-accounts'),
+  },
+] %}
+
+{# {% set tabs = {
+  content: {
+    label: 'Accounts'|t,
+    url: cpUrl('customer-accounts'),
+  },
+} %} #}
+
+{# {% if craft.app.config.general.allowAdminChanges %}
+  {% set tabs = tabs|merge({
+    settings: {
+      label: 'Settings'|t,
+      url: 'customer-accounts/fields',
+    },
+  }) %}
+{% endif %} #}
+
+{% block actionButton %}
+    {% if currentUser.can('create-customer-accounts') %}
+        <a class="btn submit add icon" href="{{ url('customer-accounts/new') }}">{{ "New Account"|t }}</a>
+    {% endif %}
+{% endblock %}

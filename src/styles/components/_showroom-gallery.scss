@@ -1,0 +1,22 @@
+.c-showroom-gallery {
+    border: 1px solid transparent;
+
+    &__sticky {
+        position: sticky;
+        top: calc(var(--mc-header-height) + var(--module-gap, 40px));
+    }
+
+    &__galleryCol {
+        flex: 1 1 67%;
+    }
+
+    &__image {
+        position: relative;
+        padding-bottom: 100%;
+
+        img {
+            @include fill();
+            object-fit: cover;
+        }
+    }
+}

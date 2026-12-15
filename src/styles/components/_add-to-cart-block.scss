@@ -1,0 +1,86 @@
+.c-add-to-cart-block {
+    display: flex;
+    flex-direction: column;
+
+    &__row {
+        display: flex;
+        align-items: center;
+        justify-content: stretch;
+
+        >.o-btn {
+            flex: 1 1 auto;
+        }
+
+
+        @include mq($until: 400px) {
+            flex-wrap: wrap;
+            > * {
+                flex: 1 0 100%;
+            }
+        }
+    }
+
+    &__qty {
+        margin-right: 20px;
+        display: flex;
+        align-items: center;
+
+        @include mq($from: 400px, $until: mobile) {
+            margin-right: 10px;
+        }
+
+        @include mq($until: 400px) {
+            font-size: 14px;
+            margin-right: 0px;
+            margin-bottom: 7px;
+        }
+
+        span {
+            display: block;
+            margin-right: 10px;
+            font-weight: 500;
+        }
+
+        input {
+
+            border: 1px solid color(gray, border);
+            border-radius: $border-radius;
+            font-size: 14px;
+            padding: 8px 3px;
+            width: 50px;
+            text-align: center;
+            height: 100%;
+
+                
+            @include mq($from: 400px, $until: mobile) {
+                width: 40px;
+                font-size: 12px;
+            }
+
+
+            //=== Hide Arrows ===//
+            @include hideInputArrows;
+
+
+            @include mq($until: mobile) {
+                padding: 5px 3px;
+            }
+
+        }
+    }
+
+    &__price {
+        align-self: center;
+    }
+
+    &__loadingPrice {
+        font-size: 12px;
+        font-style: italic;
+        font-weight: 500;
+    }
+
+    .o-tag--sm {
+        font-size: 10px;
+        font-weight: 700;
+    }
+}

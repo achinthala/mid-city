@@ -1,0 +1,37 @@
+{% import "_macros/_images" as images %}
+
+{% set image = block.image.one() %}
+{% set settings = [
+    'align-' ~ block.columnAlignment
+] %}
+
+{% if block.imagePosition == 'left' %}
+	{% set settings = settings|merge(['image-left']) %}
+{% endif %}
+
+{% set classes = settings|map(str => 'o-split-view--' ~ str) %}
+
+<div class="o-split-view {{ classes|join(" ") }}">
+	<div class="o-split-view__col">
+		{% if block.text|length %}
+			<div class="c-rte">
+				{{ block.text|raw }}
+			</div>
+		{% endif %}
+		{% if block.buttons.count() > 0 %}
+			{% if block.text|length %}
+				<div class="u-mb-md"></div>
+			{% endif %}
+			{% include "_partials/blocks/buttonGroup" %}
+		{% endif %}
+	</div>
+	<div class="o-split-view__col o-split-view__col--image">
+		{% if image %}
+			{{
+                images.foreground(image, "SplitViewImage", {
+                    sizes: "(max-width: 740px) 94vw, (max-width: 850px) 47vw, (max-width: 1200px) 42vw, 500px"
+                })
+            }}
+		{% endif %}
+	</div>
+</div>

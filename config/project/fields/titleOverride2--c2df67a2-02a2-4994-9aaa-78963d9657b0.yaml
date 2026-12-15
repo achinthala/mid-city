@@ -1,0 +1,16 @@
+columnSuffix: yuftmnrl
+handle: titleOverride2
+instructions: 'If blank, the page title will be used'
+name: 'Hero - Title Override'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

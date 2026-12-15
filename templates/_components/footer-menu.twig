@@ -1,0 +1,26 @@
+{% import "_macros/_links" as linkProps %}
+
+{% set navLinks = navLinks ?? [] %}
+
+<div class="c-footer-nav">
+    {% cache globally using key "footer-nav" %}
+        {% for col in navLinks %}
+            <div class="c-footer-nav__column">
+                <div class="c-footer-nav__category">
+                    {{col.category}}
+                </div>
+                <ul class="c-footer-nav__links">
+                    {% for item in col.links %}
+                        <li>
+                            {% set link = item.linkField %}
+                            {% if not link.isEmpty() %}
+                                <a href="{{ link.getUrl() }}">{{ link.getText() }}</a>
+                            {% endif %}
+                        </li>
+                        
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    {% endcache %}
+</div>

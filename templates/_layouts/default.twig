@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include '_partials/cookiebot' %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="csrf-token-name" content="{{ craft.app.config.general.csrfTokenName }}">
+  <meta name="csrf-token" content="{{ craft.app.request.csrfToken() }}">
+  {# {% include '_partials/fonts/' ~ sitePath ~ '.twig' %} #}
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" type="text/css" href="/assets/css/main.css?v={% include '_partials/cache-smash' %}">
+  {% include '_partials/docsearch-head' %}
+</head>
+<body id="page-{{ pageType|default('default') }}" class="o-theme--white {{ pageTheme|default('') }}">
+  <a href="#main-content" class="c-skip-link">Skip to main content</a>
+  {% include '_partials/header' %}
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include '_partials/footer' %}
+
+  {# location names #}
+  {% cache globally using key "global--data-branch-names" %}
+    <div id="data-branch-names" data-vue-props>
+      {% set stores = craft.entries({
+        section: 'stores',
+      }).all() %}
+
+      {{ stores|map(store => {
+        title: store.title,
+        id: store.warehouseId,
+      })|json_encode|raw }}
+    </div>
+  {% endcache %}
+  {# admin url - only if current user is signed in as an admin #}
+  {% if currentUser and currentUser.admin %}
+    <div id="data-admin-panel" data-admin-url="{{ cpUrl() }}" class="u-hide"></div>
+  {% endif %}
+
+  <script type="text/javascript" src="/assets/js/vendor.min.js?v={% include '_partials/cache-smash' %}"></script>
+  <script type="text/javascript" src="/assets/js/main.min.js?v={% include '_partials/cache-smash' %}"></script>
+  {% include "_partials/header-voice-search" %}
+  {% block extraJs %}{% endblock %}
+  {# DocSearch v4 (CDN JS only): set DOCSEARCH_APP_ID, DOCSEARCH_INDEX_NAME, DOCSEARCH_API_KEY in .env — https://docsearch.algolia.com/docs/docsearch/ #}
+  {# {% include '_partials/docsearch-body' %} #}
+  {% include "_partials/live-chat" %}
+</body>
+</html>

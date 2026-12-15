@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="csrf-token-name" content="{{ craft.app.config.general.csrfTokenName }}">
+  <meta name="csrf-token" content="{{ craft.app.request.csrfToken() }}">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  {# {% include '_partials/fonts/' ~ sitePath ~ '.twig' %} #}
+  <link rel="stylesheet" type="text/css" href="/assets/css/main.css?v={% include '_partials/cache-smash' %}">
+</head>
+<body class="o-theme--white {{ pageTheme|default('') }}">
+  <main>
+    <div class="u-hide-print u-text-right u-py-xs" style="margin-bottom: -18px">
+      <div class="o-wrapper">
+        <button class="o-link u-text-red" onclick="window.print()"><strong>Print</strong></button>
+      </div>
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script type="text/javascript" src="/assets/js/vendor.min.js?v={% include '_partials/cache-smash' %}"></script>
+  <script type="text/javascript" src="/assets/js/main.min.js?v={% include '_partials/cache-smash' %}"></script>
+</body>
+</html>

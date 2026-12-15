@@ -1,0 +1,159 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Product Bulk Edit" %}
+{% set fullPageForm = true %}
+{% set submitButtonLabel = "Update Products" %}
+
+{# {% block submitButton %}{% endblock %} #}
+
+{% set crumbs = [
+    {
+        label: 'Product Bulk Edit',
+        url: url('commerce/tools/product-bulk-edit'),
+    },
+] %}
+
+{% set formActions = [
+  {
+    label: 'Update',
+    retainScroll: true,
+    shortcut: false,
+  },
+] %}
+
+{% block content %}
+    <style>
+        .update-field-container {
+            display: flex;
+            gap: 20px;
+        }
+        .update-field-toggle {
+            padding-top: 18px;
+        }
+    </style>
+
+    {# Have the form submit to tools/save controller action #}
+    {{ actionInput('commerce/admin/tools/bulk-update-products') }}
+
+
+
+    {{ forms.textAreaField({
+        label: 'Products'|t,
+        instructions: 'List products by MC#, separated by commas',
+        rows: 4,
+        id: 'productIds',
+        name: 'productIds',
+        value: data.productIds ?? "",
+        required: true,
+        errors: errors.productIds ?? null
+    }) }}
+  
+
+    <h3 style="font-size:18px;margin:35px 0px 8px;">Fields to Update</h3>
+
+    {% if errors.message ?? false %}
+        <ul id="message-errors" class="errors">
+            {% for error in errors.message %}
+                <li>
+                    <span class="visually-hidden">Error:</span>
+                    {{ error }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="update-field-container" style="margin-top:20px">
+
+            {# label: 'Update Notice',
+            instructions: 'Update the notice field?', #}
+        <div class="update-field-toggle">
+            {{ forms.lightswitchField({
+                id: 'updateFields-notice-',
+                name: 'updateFields[notice]',
+                on: updateFields.notice ?? false,
+            }) }}
+        </div>
+
+        <div style="flex: 1 1 auto;">
+            {{ forms.textareaField({
+                label: 'Notice'|t,
+                rows: 3,
+                id: 'notice',
+                name: 'notice',
+                value: data.notice ?? "",
+                required: false,
+                errors: errors.notice ?? null
+            }) }}
+        </div>
+
+    </div>
+
+    <div class="update-field-container">
+
+            {# label: 'Update Permission Tags',
+            instructions: 'Update the permission tags field?', #}
+        <div class="update-field-toggle">
+            {{ forms.lightswitchField({
+                id: 'updateFields[permissionTags]',
+                name: 'updateFields[permissionTags]',
+                on: updateFields.permissionTags ?? false,
+            }) }}
+        </div>
+
+        {% set permissionTags = [] %}
+        {% if (data.permissionTags ?? [])|length %}
+            {% set permissionTags = craft.mcCommerce.getPermissionTags({
+                id: data.permissionTags ?? []
+            }) %}
+        {% endif %}
+
+        {{ forms.elementSelectField({
+            label: "Permission Tags"|t,
+            id: "permissionTags",
+            name: "permissionTags",
+            elements: permissionTags,
+            elementType: "modules\\midcitycommerce\\elements\\ProductPermissionTag",
+            storageKey: "id",
+            selectionLabel: "Select Permission Tag(s)",
+            errors: errors.permissionTags ?? null,
+        }) }}
+
+
+        {{ forms.selectField({
+            label: "Apply Method"|t('app'),
+            id: 'permissionTagsMethod',
+            name: 'permissionTagsMethod',
+            options: [{label: "Override", value: "override"},{label: "Add", value: "add"}],
+            value: data.permissionTagsMethod ?? "override",
+            errors: errors.permissionTagsMethod ?? null,
+        }) }}
+
+    </div>
+
+
+    <div style="margin-bottom: 25px"></div>
+
+    {% set linkAttributes = {
+        class: [
+            'formsubmit btn submit',
+        ],
+        data: {
+            action: 'commerce/admin/tools/bulk-update-products',
+            confirm: 'Do you want to update the notice field on all selected products? This cannot be undone.',
+        },
+    } %}
+    
+
+    <a {{ attr(linkAttributes) }}>Update Products</a>
+  
+<script>
+    // always clear query on load
+    (function() {
+        const url = new URL(window.location.href);
+        url.search = ''; // Clear the query string
+        window.history.replaceState(null, '', url.toString());
+    })();
+</script>
+  
+{% endblock %}

@@ -1,0 +1,17 @@
+
+{% if filters is defined and filters|length %}
+
+    <div class="o-modules o-modules--xs o-modules--withBorders">
+        {% for type in filters %}
+            <div class="o-modules__block">
+                <div class="o-dropdown" data-title="{{ type.label }}">
+                    <label class="o-checkbox" for="query">
+                        <input type="checkbox" name="Manufacturer" value="Lowe's">
+                        Lowe's
+                    </label>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endif %}

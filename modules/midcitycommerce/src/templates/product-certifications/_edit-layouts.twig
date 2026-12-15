@@ -1,0 +1,25 @@
+{% extends "commerce/_layouts/settings.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Permission Tag Field Layout" %}
+{% set fullPageForm = true %}
+
+{% if not craft.app.config.general.allowAdminChanges %}
+    {% redirect "commerce/product-certifications" %}
+{% endif %}
+
+{% block content %}
+    {# Have the form submit to product-certifications-field-layout/save controller action #}
+    {{ actionInput('commerce/admin/product-certifications-field-layout/save') }}
+    
+    {# Have the save action redirect to index view afterward #}
+    {{ redirectInput('commerce/settings/product-certification-fields') }}
+
+    {{ forms.fieldLayoutDesignerField({
+        fieldLayout: craft.app.fields.getLayoutByType(
+            'modules\\midcitycommerce\\elements\\ProductPermissionTag'
+        ),
+    }) }}
+  
+  
+{% endblock %}

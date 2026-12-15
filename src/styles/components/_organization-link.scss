@@ -1,0 +1,25 @@
+.c-organization-link {
+    --logo-padding: 20%;
+
+    background-color: color(white);
+    width: 100%;
+    padding-bottom: 100%;
+    position: relative;
+
+    // @include mq($until: tablet-lg) {
+    //     --logo-padding: 30px;
+    // }
+    // @include mq($until: mobile-lg) {
+    //     --logo-padding: 20px;
+    // }
+
+    img {
+        position: absolute;
+        display: block;
+        top: var(--logo-padding);
+        left: var(--logo-padding);
+        width: calc(100% - 2 * var(--logo-padding));
+        height: calc(100% - 2 * var(--logo-padding));
+        object-fit: contain;
+    }
+}

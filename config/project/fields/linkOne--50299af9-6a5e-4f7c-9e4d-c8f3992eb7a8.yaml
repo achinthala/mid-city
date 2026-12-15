@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: linkOne
+instructions: null
+name: 'Advertisements - Two-Ad Row - Link One'
+searchable: true
+settings:
+  createButtonLabel: 'Add Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - f09be87c-a9d4-4084-a152-52416a00bd17 # Image Link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 1
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

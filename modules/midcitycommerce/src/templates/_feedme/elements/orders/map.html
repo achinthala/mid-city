@@ -1,0 +1,114 @@
+{% import '_includes/forms' as forms %}
+{% import 'feed-me/_macros' as feedMeMacro %}
+
+{% set fieldLayout = craft.app.fields.getLayoutByType(feed.elementType) %}
+
+{% set fields = [
+    {
+        name: 'Eclipse Order ID',
+        handle: 'eclipseOid',
+        instructions: 'The Order ID from Eclipse',
+        required: true,
+        default: {
+            type: 'text',
+        },
+    },
+    {
+        name: 'Customer PO Number',
+        handle: 'customerPONumber',
+        required: false,
+        default: {
+            type: 'text',
+        },
+    },
+    {
+        name: 'Ship Via',
+        handle: 'shipVia',
+        required: false,
+        default: {
+            type: 'text',
+        },
+    },
+    {
+        name: 'Phone',
+        handle: 'phone',
+        required: false,
+        default: {
+            type: 'text',
+        },
+    },
+    {
+        name: 'Email',
+        handle: 'email',
+        required: false,
+        default: {
+            type: 'text',
+        },
+    },
+] %}
+
+<h2>{{ 'OrderFields' }}</h2>
+
+<table class="feedme-mapping data fullwidth collapsible">
+    <thead>
+    <th>{{ 'Field' | t('feed-me') }}</th>
+    <th>{{ 'Feed Element' | t('feed-me') }}</th>
+    <th>{{ 'Default Value' | t('feed-me') }}</th>
+    </thead>
+    <tbody>
+    {% for field in fields %}
+        {% set template = field.type ?? 'default' %}
+        {% set variables = field | merge({ feed: feed, feedData: feedData, attribute: true }) %}
+
+        {% include 'feed-me/_includes/fields/' ~ template ignore missing with variables only %}
+    {% endfor %}
+    </tbody>
+</table>
+
+
+{% if fieldLayout and fieldLayout.id %}
+    {% set tabs = craft.app.fields.getLayoutById(fieldLayout.id).getTabs() %}
+
+    {% for tab in tabs %}
+        <hr>
+
+        <h2>{{ tab.name }} Fields</h2>
+
+        <table class="feedme-mapping data fullwidth collapsible">
+            <thead>
+                <th>{{ 'Field'|t('feed-me') }}</th>
+                <th>{{ 'Feed Element'|t('feed-me') }}</th>
+                <th>{{ 'Default Value'|t('feed-me') }}</th>
+            </thead>
+            <tbody>
+                {% for layoutField in tab.getElements()|filter(e => e is instance of('craft\\fieldlayoutelements\\CustomField')) %}
+                    {% set field = layoutField.getField() %}
+                    {% set fieldClass = craft.feedme.fields.getRegisteredField(className(field)) %}
+                    {% set template = fieldClass.getMappingTemplate() %}
+
+                    {% set variables = { name: field.name, handle: field.handle, feed: feed, feedData: feedData, field: field, fieldClass: fieldClass } %}
+
+                    {% include template ignore missing with variables only %}
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+{% endif %}
+
+<hr>
+
+<h2>{{ "Set a unique identifier to match against existing elements" | t('feed-me') }}</h2>
+
+<p>{{ "Select the fields you want to use to check for existing elements. When selected, Feed Me will look for existing elements that match the fields provided below and either update, or skip depending on your choice of Import Strategy." | t('feed-me') }}</p>
+
+<div class="feedme-uniques">
+    {% for field in fields %}
+        {% if field and craft.feedme.fieldCanBeUniqueId(field) %}
+            {{ forms.checkboxField({
+                name: 'fieldUnique[' ~ field.handle ~ ']',
+                label: field.name,
+                checked: feed.fieldUnique[field.handle] ?? '',
+            }) }}
+        {% endif %}
+    {% endfor %}
+</div>

@@ -1,0 +1,13 @@
+{% if block.videoUrl.valid %}
+    <div class="o-video">
+        {{ block.videoUrl.render({
+            params: {
+
+            },
+            attributes: {
+                width: 640,
+                height: 480
+            }
+        }) }}
+    </div>
+{% endif %}

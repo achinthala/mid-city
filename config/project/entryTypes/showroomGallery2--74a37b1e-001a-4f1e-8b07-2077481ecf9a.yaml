@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  9efbeb3d-f184-4a18-bb6f-9bdf723ecf1e:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:c6bcfe24-b897-44b1-8c15-43b3d27f8328'
+      - 'layoutElement:6268e198-a6e1-4158-9891-f6afc9503aec'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:30:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3dfd36c9-5640-4f4e-b4e3-a903dde79bea # Blocks - Showroom Gallery - Text Content
+            handle: null
+            instructions: null
+            label: 'Text Content'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c6bcfe24-b897-44b1-8c15-43b3d27f8328
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:30:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5e7d069d-3dc6-4fb1-86dc-a9414d343fc8 # Blocks - Showroom Gallery - Button
+            handle: null
+            instructions: null
+            label: Button
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 39f45ff7-f4a1-47ef-b9a4-24bd5868f8ee
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:30:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 41170e7b-b955-40a2-a0b7-f472719f295d # Blocks - Showroom Gallery - Gallery
+            handle: null
+            instructions: null
+            label: Gallery
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6268e198-a6e1-4158-9891-f6afc9503aec
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4d9190ca-23c9-4f18-b845-bdc4924d0773
+        userCondition: null
+    thumbFieldKey: 'layoutElement:39f45ff7-f4a1-47ef-b9a4-24bd5868f8ee'
+handle: showroomGallery2
+hasTitleField: false
+icon: images
+name: 'Showroom Gallery'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

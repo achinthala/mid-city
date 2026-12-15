@@ -1,0 +1,25 @@
+columnSuffix: njwaiweh
+handle: posts
+instructions: null
+name: 'Blocks - Tech Topics - Posts'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 3
+  minRelations: 1
+  selectionLabel: 'Add a post'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedEntries: true
+  showUnpermittedSections: true
+  sources:
+    - 'section:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Entries

@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: violet
+description: null
+fieldLayouts:
+  44a0824d-7e01-4e88-9005-6b04b96054f1:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:52a8a474-1cd6-4c88-8143-ee8dd9dd478e'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:41:20+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c9a8c361-91b5-4396-acc3-8506ac452ab4 # Videos - Video - Label
+            handle: label
+            instructions: null
+            label: Label
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 52a8a474-1cd6-4c88-8143-ee8dd9dd478e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:41:20+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7024eab6-fa4e-4408-a723-8f13f85b0db0 # Videos - Video - Video URL
+            handle: null
+            instructions: null
+            label: 'Video URL'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8fb3ab5c-a151-494e-ba4f-9573e4652b79
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: b6b5eca2-67e1-48c2-8aa8-c5ebe91360f5
+        userCondition: null
+    thumbFieldKey: null
+handle: video
+hasTitleField: false
+icon: circle-play
+name: Video
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

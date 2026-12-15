@@ -1,0 +1,27 @@
+{% import "_macros/_images" as images %}
+
+{% set transforms = {
+    split: 'SplitAd',
+    full: 'WrapperImage'
+} %}
+{% set sizes = {
+    split: '50vw',
+    full: '100vw'
+} %}
+{% set adType = adType ?? 'split' %}
+{% if adType not in transforms|keys %}
+    {% set adType = 'split' %}
+{% endif %}
+
+<a
+    href="{{ link.getUrl() }}"
+    class="o-mid-city-ad {% if adType == 'full' %}o-mid-city-ad--full{% endif %}"
+    aria-label="{{ link.first() ? link.first().getAriaLabel() : '' }}"
+    target="{{ link.getTarget() }}"
+>
+    {{
+        images.foreground(image, transforms[adType], {
+            sizes: sizes[adType]
+        })
+    }}
+</a>

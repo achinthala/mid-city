@@ -1,0 +1,187 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Product Group Replacement Details" %}
+{% set fullPageForm = true %}
+
+{% set formActions = data.reverted ? [] : [
+  {
+    label: "Revert",
+    confirm: 'Are you sure you want to revert this product group replacement?',
+    action: 'commerce/admin/tools/revert-replacement',
+    destructive: true,
+  }
+] %}
+
+{% block submitButton %}
+    {% if formActions|length %}
+        <span class="btn submit">Actions</span>
+    {% endif %}
+{% endblock %}
+
+{% set crumbs = [
+    {
+        label: 'Product Group Replacement',
+        url: url('commerce/tools/product-group-replacement'),
+    },
+    {
+        label: 'History',
+        url: url('commerce/tools/product-group-replacement-history'),
+    },
+    {
+        label: 'Details',
+        url: url('commerce/tools/product-group-replacement-history/' ~ data.id),
+    },
+] %}
+
+{% block content %}
+
+    <style>
+        .product-group-replacement-details td {
+            vertical-align: top;
+        }
+        .product-group-replacement-details label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .product-group-replacement-details h3 {
+            font-size: 18px;
+        }
+        .product-group-replacement-details p + h3 {
+            margin-top: 35px;
+        }
+        .product-group-replacement-details .flex-item-half {
+            flex: 0 0 45%;
+        }
+        .text-red {
+            color: red;
+        }
+        .text-green {
+            color: green;
+        }
+    </style>
+
+    <div class="product-group-replacement-details">
+
+        <div style="display:flex;justify-content:flex-start;align-items:flex-start;gap: 20px;">
+            <div>
+                <label>Run Date:</label>
+                <span>{{ data.dateCreated|date("F j, Y - g:ia") }}</span>
+            </div>
+            <div>
+                <label>Status:</label>
+                {% if data.reverted %}
+                    <span class="text-red">Reverted</span>
+                {% else %}
+                    <span class="text-green">Success</span>
+                {% endif %}
+            </div>
+            <div>
+                <label>Email Sent:</label>
+                {% if data.emailSent %}
+                    <span class="text-green">Yes</span>
+                {% else %}
+                    <span class="text-red">No</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if data.emailSent and data.emailBody %}
+
+            <p></p>
+            <div>
+                <label>Email Body:</label>
+                <div style="white-space: pre-wrap; background-color: #f5f5f5; padding: 15px; border-radius: 4px;">
+                    {{ data.emailBody }}
+                </div>
+            </div>
+        
+        {% endif %}
+
+        <p></p>
+
+        <h3>Products:</h3>
+
+        <div class="flex-fields">
+
+            <div class="field width-25">
+                <label>Original Product:</label>
+                {% if data.originalProduct %}
+                    <a href="{{ data.originalProduct.getCpEditUrl() }}" target="_blank">
+                        {{ data.originalProduct.title }}
+                    </a>
+                    <div style="margin-top: 8px;">MC# {{ data.originalProduct.productId }}</div>
+                {% else %}
+                    <span class="text-red">Not Found (ID: {{ data.originalItemId }})</span>
+                {% endif %}
+            </div>
+
+            <div class="field width-25">
+                <label>Replacement Product:</label>
+                {% if data.newProduct %}
+                    <a href="{{ data.newProduct.getCpEditUrl() }}" target="_blank">
+                        {{ data.newProduct.title }}
+                    </a>
+                    <div style="margin-top: 8px;">MC# {{ data.newProduct.productId }}</div>
+                {% else %}
+                    <span class="text-red">Not Found (ID: {{ data.newItemId }})</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+
+        <p></p>
+
+        <h3>Groups:</h3>       
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div class="flex-item-half">
+                {# <p> #}
+                    <label>Updated Product Group Lines ({{ data.itemsUpdated }}):</label>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Group</th>
+                                <th>Owner</th>
+                                <th>Original unit</th>
+                                <th>New Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in data.replacementItems %}
+                                {% set group = item.productGroupLine.group ?? null %}
+                                {% set groupOwner = group ? group.owner : null %}
+                                <tr>
+                                    <td>
+                                        {% if group %}
+                                            <a href="{{ group.getCpEditUrl() }}" target="_blank">
+                                                {{ group.name }}
+                                            </a>
+                                        {% else %}
+                                            <span class="text-red">Not Found</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if groupOwner %}
+                                            <a href="{{ groupOwner.getCpEditUrl() }}" target="_blank">
+                                                {{ groupOwner.fullName }}
+                                            </a>
+                                        {% else %}
+                                            <span class="text-red">Not Found</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.originalUom }}</td>
+                                    <td>{{ item.newUom }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {# </p> #}
+            </div>
+        </div>
+    </div>
+
+    {{ hiddenInput('replacementId', data.id) }}
+
+{% endblock %}

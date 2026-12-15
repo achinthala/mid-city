@@ -1,0 +1,12 @@
+{
+  "Attr.AllowedFrameTargets": [
+    "_blank"
+  ],
+  "Attr.EnableID": true,
+  "HTML.AllowedComments": [
+    "pagebreak"
+  ],
+  "HTML.SafeIframe": true,
+  "HTML.SafeScripting": ["https://platform.twitter.com/widgets.js"],
+  "URI.SafeIframeRegexp": "%^(https?:)?//(www.youtube.com/embed/|www.youtube.com/watch|www.youtu.be|player.vimeo.com/video/)%"
+}

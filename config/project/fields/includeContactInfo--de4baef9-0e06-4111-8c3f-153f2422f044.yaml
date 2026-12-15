@@ -1,0 +1,33 @@
+columnSuffix: null
+handle: includeContactInfo
+instructions: null
+name: 'CTA Image Callout - Include Contact Info'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Phone
+        -
+          - value
+          - phone
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - Email
+        -
+          - value
+          - email
+        -
+          - default
+          - '1'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Checkboxes

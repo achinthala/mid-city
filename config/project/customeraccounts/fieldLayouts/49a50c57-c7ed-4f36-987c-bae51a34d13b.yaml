@@ -1,0 +1,190 @@
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 29bdd8fc-3f53-4e10-9517-9b45df0913aa # Bill To ID
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 30f16fb7-73d6-4974-9431-b5012c656a14
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: a6977c7d-6888-4cb6-ae1b-9755571b4e7d # Store Selector
+        instructions: null
+        label: 'Home Branch'
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 0f22a1f7-1316-4ed0-aa83-412386c45b0b
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 88098a8f-4b74-4440-bba7-ee8e4bce5a8a # Ship Via Selector
+        instructions: 'Leave blank to default to home branch ship via'
+        label: 'Default Ship Via'
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 60bd8d6c-b523-49f8-90bc-7591b0dc3c98
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 2259d7d4-9df0-40a8-88f3-96d6d0be391f # Super User
+        instructions: "Please select a user from the list of users in this organization.\r\nA super user will be able to edit and delete public groups created by other users in this organization.\r\nThey will also inherit ownership of any public groups created by a deleted user from this organization."
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 48ed6aca-42fc-445c-916d-2a85802bb5ce
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 05c94857-943c-49af-b69f-ba7113d64de2 # Related Accounts
+        instructions: 'Synced from Eclipse - enable additional ship-to IDs from related accounts'
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: d17150e3-fac1-49cc-997d-3abcacc1cab0
+        userCondition: null
+        warning: null
+        width: 100
+    name: Settings
+    uid: ef6fa628-2d34-4cc4-854e-8bfcc77e4b66
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 222c3996-c6e7-433a-8514-0ee42cc2c83e # Is Ship To
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 599bc7ae-1ec6-4b09-a77e-01ed3793554b
+        userCondition: null
+        warning: null
+        width: 50
+      -
+        elementCondition: null
+        fieldUid: 95298c56-26fc-4094-b191-9ce1079a16f9 # Is Consignment
+        instructions: 'Consignment account ship-to addresses will NOT be displayed on the website'
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: e6503de1-ab8f-4ac0-b374-1ccb694c87e5
+        userCondition: null
+        warning: null
+        width: 50
+      -
+        elementCondition: null
+        fieldUid: 3ccb1a11-e567-4a07-bf43-a967d65ab4db # Billing Address
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: f2479204-0be7-45eb-b79c-c1961fb53f0f
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 5d9571d6-2e16-409e-94e6-0293bf8d1854 # Alternate Shipping Addresses
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 0c436516-859e-4b89-baa7-a827c45b6ea2
+        userCondition: null
+        warning: null
+        width: 100
+    name: 'Address Info'
+    uid: 33408121-8d1b-44c2-9fc0-5d74d98eca2e
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 67611f7e-e511-4744-b02b-023e8a93af71 # Order Status Options
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 276a2695-2b5a-497a-9cdf-00bd42e9e80d
+        userCondition: null
+        warning: null
+        width: 100
+    name: 'Order Entry'
+    uid: 82c951e2-0355-4966-be86-57f1d8575a30
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 8bf5a0c4-265a-4f81-8fa1-0f6dc3b049ba # Permission Tags
+        instructions: null
+        label: 'Product Certification Tags'
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: e38a2d9a-5bae-4623-9c7d-0a5a04f66929
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 876a826e-f8c2-47c4-bc71-352f75ad1b13 # Restrict Product Access
+        instructions: "Turn this setting on to customize accessible products by buy line ID.\r\nRequires saving the account after changing this field to show/hide the access customizer."
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 277644ab-9091-4175-8e1b-c102dca85cf0
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition:
+          class: craft\elements\conditions\ElementCondition
+          conditionRules:
+            -
+              class: craft\fields\conditions\LightswitchFieldConditionRule
+              fieldUid: 876a826e-f8c2-47c4-bc71-352f75ad1b13 # Restrict Product Access
+              uid: 1b92202f-2852-4262-9d9b-bcab959e34da
+              value: true
+          elementType: modules\customeraccounts\elements\CustomerAccount
+          fieldContext: global
+        fieldUid: 42486e90-aacb-44ac-bb33-015dd818ca5e # Buy Line Access
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 80149124-aee4-466b-9095-eea18827e9d8
+        userCondition: null
+        warning: null
+        width: 100
+    name: 'Product Access'
+    uid: ef1b9e44-0875-4104-99ff-6de21f7a2675
+    userCondition: null

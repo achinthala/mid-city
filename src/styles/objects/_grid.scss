@@ -1,0 +1,105 @@
+/* ==========================================================================
+   OBJECTS/GRID
+   ========================================================================== */
+
+
+   .o-grid {
+    //grid settings
+	--grid-repeat: auto-fill;
+
+    //user input
+    --grid-columns: 1;
+    --grid-col-gap: 24px;
+    --grid-row-gap: 35px;
+    --grid-item-min-width: 120px;
+    --grid-collapse-col-max-width: 280px;
+
+    //calculations
+    --grid-total-gap: calc(var(--grid-col-gap, var(--grid-gap)) * (var(--grid-columns) - 1));
+    --grid-item-max-width: calc((100% - var(--grid-total-gap)) / var(--grid-columns, 1));
+
+    display: grid;
+    grid-template-columns: repeat(var(--grid-repeat), minmax(max(min(var(--grid-item-min-width), 100%), var(--grid-item-max-width)), 1fr));
+    column-gap: var(--grid-col-gap, var(--grid-gap));
+    row-gap: var(--grid-row-gap, var(--grid-gap));
+
+    @for $i from 1 through 6 {
+        &[data-cols="#{$i}"] {
+            --grid-columns: #{$i};
+        }
+    }
+
+    @include mq($until: tablet-lg) {
+        --grid-row-gap: 20px;
+        --grid-gap: 15px;
+    }
+
+    @include mq($until: tablet) {
+        --grid-gap: 10px;
+    }
+
+    @mixin collapse {
+        --grid-row-gap: 25px;
+        --grid-collapse-col-max-width: 600px;
+        &[data-cols] {
+            --grid-columns: 1;
+        }
+    }
+
+    &:not(&--no-collapse) {
+        @include mq($until: mobile) {
+            @include collapse;
+        }
+    }
+
+    &--collapse-tablet {
+        @include mq($until: tablet) {
+            @include collapse;
+        }
+    }
+
+    &--collapse-tablet-lg {
+        @include mq($until: tablet-lg) {
+            @include collapse;
+        }
+    }
+
+
+	// SIZE VARIATIONS
+	&--sm {
+        --grid-col-gap: 15px;
+        --grid-row-gap: 30px;
+        --grid-item-min-width: 100px;
+
+        @include mq($until: mobile) {
+            --grid-row-gap: 15px;
+        }
+	}
+
+    &--lg {
+        --grid-col-gap: 60px;
+        --grid-row-gap: 60px;
+
+        @include mq($until: tablet-lg) {
+            --grid-col-gap: 30px;
+            --grid-row-gap: 30px;
+        }
+
+        @include mq($until: tablet) {
+            --grid-col-gap: 20px;
+            --grid-row-gap: 20px;
+        }
+    }
+
+
+	// Collapse and center when columns aren't filled
+
+    &[data-collapse] {
+		--grid-repeat: auto-fit;
+
+        width: calc(var(--grid-columns) * var(--grid-collapse-col-max-width) + var(--grid-total-gap));
+        max-width: 100%;
+        margin: auto;
+    }
+
+}

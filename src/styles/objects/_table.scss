@@ -1,0 +1,682 @@
+.o-table {
+    --table-main-color: #{color(gray, border-product)};
+    --table-row-highlight-color: #{color(gray, extra-light)};
+    // --table-row-highlight-color: #FDFDFD;
+    --table-checkbox-border-color: #B3B3B3;
+    --table-row-pad-x: 30px;
+    --table-row-pad-y: 30px;
+    --table-col-gap: 10px;
+
+    --table-col-width-id: 90px;
+    --table-col-width-id-long: 120px;
+    --table-col-width-checkbox: 60px;
+    --table-col-width-id-input: 140px;
+    --table-col-width-mc: 290px;
+    --table-col-width-product: 420px;
+    --table-col-width-note: 300px;
+    --table-col-width-stock: 75px;
+    --table-col-width-qty: 60px;
+    --table-col-width-unit: 70px;
+    --table-col-width-unitSelect: 110px;
+    --table-col-width-unitPrice: 90px;
+    --table-col-width-status: 350px;
+    --table-col-width-totalPrice: 75px;
+    --table-col-width-invoice: 50px;
+    --table-col-width-date: 110px;
+    --table-col-width-delete: 28px;
+    --table-col-width-age: 60px;
+    --table-col-width-grab: 30px;
+    --table-font-size: 14px;
+    --thead-font-size: 12px;
+    --table-product-font-size: 16px;
+    --table-input-padding: 8px 3px;
+
+    border: 2px solid var(--table-main-color);
+    background-color: var(--table-main-color);
+
+    // column widths
+    [data-col="half"] {
+        flex: 1 1 50%;
+    }
+
+    [data-col="id"] {
+        flex: 0 0 var(--table-col-width-id);
+    }
+
+    [data-col="id-long"] {
+        flex: 0 0 var(--table-col-width-id-long);
+    }
+
+    [data-col="checkbox"] {
+        flex: 0 0 var(--table-col-width-checkbox);
+    }
+
+    [data-col="mc"] {
+        flex: 1 1 var(--table-col-width-mc);
+    }
+
+    [data-col="product"] {
+        flex: 2 1 var(--table-col-width-product);
+    }
+
+    [data-col="id-input"] {
+        flex: 2 0 var(--table-col-width-id-input);
+    }
+
+    [data-col="note"] {
+        flex: 2 2 var(--table-col-width-note);
+    }
+
+    [data-col="stock"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-stock);
+    }
+
+    [data-col="qty"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-qty);
+    }
+
+    [data-col="unit"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-unit);
+    }
+
+    [data-col="unitSelect"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-unitSelect);
+    }
+
+    // PRICES
+    [data-col="unitPrice"],
+    [data-col="totalPrice"] {
+        text-align: right;
+        justify-content: flex-end;
+
+        &:not(:last-of-type) {
+            padding-right: calc(var(--table-col-gap) + 7px);
+        }
+
+    }
+
+    [data-col="unitPrice"] {
+        flex: 1 0 var(--table-col-width-unitPrice);
+    }
+
+    [data-col="totalPrice"] {
+        flex: 1 0 var(--table-col-width-totalPrice);
+    }
+
+    // END PRICES
+
+    [data-col="status"] {
+        text-align: center;
+        justify-content: center;
+        flex: 1 1 var(--table-col-width-status);
+    }
+
+    [data-col="invoice"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-invoice);
+    }
+
+    [data-col="date"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-date);
+    }
+
+    [data-col="delete"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-delete);
+    }
+
+    [data-col="age"] {
+        text-align: center;
+        justify-content: center;
+        flex: 0 0 var(--table-col-width-age);
+    }
+
+    [data-col="sortGrab"] {
+        flex: 0 0 var(--table-col-width-grab);
+
+        &:last-of-type {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            margin-right: calc(-1 * var(--table-row-pad-x));
+            min-width: var(--table-row-pad-x);
+        }
+    }
+
+    .o-checkbox {
+        --checkbox-border-color: var(--table-checkbox-border-color);
+    }
+
+    .o-input {
+        width: 100%;
+        padding: 10px 5px;
+    }
+
+    &__tHead,
+    &__row {
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    &__tHead {
+        background-color: var(--table-main-color);
+        padding: 10px var(--table-row-pad-x);
+        font-size: var(--thead-font-size);
+        font-weight: 600;
+
+        @media print {
+            border-bottom: 2px solid var(--table-main-color);
+        }
+
+        [data-col="totalPrice"],
+        [data-col="unitPrice"] {
+            padding-right: 10px;
+
+            &:not(:last-of-type) {
+                padding-right: calc(var(--table-col-gap) + 10px);
+            }
+        }
+
+
+        [data-col="sortGrab"] {
+            justify-content: center;
+
+            &:last-of-type {
+                margin-right: 0px;
+            }
+        }
+    }
+
+    &__tBody {
+        background-color: color(white);
+    }
+
+    &__row {
+        padding: var(--table-row-pad-y) 0px;
+        margin: 0px var(--table-row-pad-x);
+        opacity: 1;
+        transition: opacity 0.5s;
+        font-size: var(--table-font-size);
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--table-main-color);
+        }
+
+        &--delete {
+            transition: opacity 1s;
+            opacity: 0;
+        }
+
+        &--btn {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin: 0;
+            padding: var(--table-row-pad-y) var(--table-row-pad-x);
+            background-color: inherit;
+            transition: background-color 0.25s;
+            text-align: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: color(red);
+
+
+            &:hover {
+                background-color: color(gray, light);
+            }
+        }
+    }
+
+    &--alternate &__row {
+
+        // backgrounds will be hidden on print view, so undo these changes
+        @media not print {
+            margin: 0;
+            padding: var(--table-row-pad-y) var(--table-row-pad-x);
+            border-bottom: none;
+
+            &:nth-child(2n) {
+                background-color: var(--table-row-highlight-color)
+            }
+        }
+    }
+
+    &__col {
+        // position: relative;
+        display: flex;
+        align-items: center;
+
+        &:not(:last-of-type) {
+            padding-right: var(--table-col-gap);
+        }
+
+        &--sortable {
+            cursor: pointer;
+        }
+
+        &--cutoff {
+            @include mq($until: wide) {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        a {
+            color: color(red);
+        }
+    }
+
+    &__col-icon {
+        svg {
+            width: 1.25em;
+            height: 1.25em;
+        }
+    }
+
+    &__sort-arrow {
+        // position: absolute;
+        // top: 50%;
+        // right: var(--table-col-gap);
+        // transform: translate(120%, -50%);
+        display: inline-block;
+        margin-right: -10px;
+        margin-left: 2px;
+        width: 8px;
+        height: 8px;
+
+        &.up {
+            transform: rotate(180deg);
+        }
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            path {
+                fill: currentColor;
+            }
+        }
+    }
+
+    &__grab {
+        cursor: grab;
+        padding: 3px;
+        width: 100%;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        svg {
+            display: block;
+            width: 20px;
+            max-width: 100%;
+            height: auto;
+            pointer-events: none;
+        }
+    }
+
+    .o-product-image {
+        width: 70px;
+    }
+
+    &__productTitle {
+        h3 {
+            font-size: var(--table-product-font-size);
+            font-weight: 800;
+            margin-bottom: 10px;
+
+            a {
+                color: inherit;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &--error h3 {
+            color: color(red);
+        }
+
+        p {
+            font-size: var(--table-font-size);
+            font-weight: 400;
+
+            .divider {
+                display: inline-block;
+                margin: 0px 2ch;
+            }
+        }
+    }
+
+    &__input {
+        border: 1px solid var(--table-main-color);
+        font-size: 14px;
+        padding: var(--table-input-padding);
+        width: 100%;
+        height: 100%;
+
+        &[type=number] {
+            text-align: center;
+        }
+
+
+        //=== Hide Arrows ===//
+        @include hideInputArrows;
+
+
+        &.error {
+            border-color: color(red);
+        }
+    }
+
+    &__deleteButton {
+        --btn-size: 22px;
+        --btn-x-size: 12px;
+        --btn-bg: #{color(black)};
+        --btn-color: #{color(white)};
+        display: block;
+        border: none;
+        outline: none;
+        background-color: var(--btn-bg);
+        border-radius: 50%;
+
+        width: var(--btn-size);
+        height: var(--btn-size);
+        position: relative;
+
+        cursor: pointer;
+
+        &:focus {
+            outline: 2px solid color(red);
+        }
+
+
+        &::before,
+        &::after {
+            content: "";
+            display: block;
+            background-color: var(--btn-color);
+            width: var(--btn-x-size);
+            height: 2px;
+            border-radius: 1px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(var(--tRotate));
+        }
+
+        &::before {
+            --tRotate: 45deg;
+        }
+
+        &::after {
+            --tRotate: -45deg;
+        }
+
+    }
+
+    &__link {
+        @include buttonReset;
+
+        color: color(red);
+        text-decoration: underline;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &__drag-handle {
+        user-select: none;
+
+        &:hover {
+            background-color: color(gray, light);
+        }
+    }
+
+
+    //===== SPECIAL TABLE STYLES: =====//
+
+    // PRODUCT GROUPS TABLE
+    &--product-groups &__row {
+        
+        @include mq($until: mobile-lg) {
+            --table-font-size: 12px;
+            display: grid;
+            grid-template-columns: 30px 1fr 1fr;
+            gap: 8px;
+            grid-template-areas:
+                "checkbox   product product"
+                "empty      stock   unitPrice"
+                "empty      qty     unitSelect"
+            ;
+        }
+
+        @include mq($until: mobile) {
+            grid-template-areas:
+                "checkbox   product     product"
+                "empty      unitPrice   unitPrice"
+                "empty      stock       stock"
+                "empty      qty         unitSelect"
+            ;
+        }
+
+        @include mq($until: 350px) {
+            grid-template-columns: 30px 1fr;
+            grid-template-areas:
+                "checkbox   product"
+                "empty      unitPrice"
+                "empty      stock"
+                "empty      qty"
+                "empty      unitSelect"
+            ;
+        }
+    }
+
+    &--product-groups &__row &__col {
+        @include mq($until: mobile-lg) {
+
+            strong {
+                display: inline-block;
+                margin-right: 5px;
+            }
+
+            &[data-col="checkbox"] {
+                // grid-column: 1;
+                // grid-row-start: 1;
+                // grid-row-end: 4;
+                grid-area: checkbox;
+                align-self: start;
+            }
+
+            &[data-col="product"] {
+                align-items: start;
+                // grid-row: 1;
+                // grid-column: 2 / -1;
+                grid-area: product;
+
+                h3 {
+                    font-size: 14px;
+                }
+            }
+
+            &[data-col="stock"] {
+                grid-area: stock;
+                justify-content: flex-start;
+            }
+
+            &[data-col="unitPrice"] {
+                // grid-row: 2;
+                grid-area: unitPrice;
+                justify-content: flex-start;
+            }
+
+            &[data-col="qty"] {
+                grid-area: qty;
+            }
+
+            &[data-col="unitSelect"] {
+                grid-area: unitSelect;
+                justify-content: flex-start;
+            }
+        }
+
+        @include mq($until: mobile) {
+            &[data-col="product"] {
+                flex-direction: column;
+
+                .o-product-image {
+                    width: 70px;
+                    margin-bottom: 10px;
+                    margin-right: -10px;
+                }
+            }
+        }
+
+        @include mq($until: 350px) {
+            &[data-col="product"] {
+                .o-product-image {
+                    width: 50px;
+                }
+            }
+
+            &[data-col="unitSelect"] {
+                justify-content: flex-end;
+            }
+        }
+    }
+
+    // QUICK ORDER TABLE
+    &--quick-order {
+        @include mq($until: 1100px) {
+            --table-col-width-id-input: 90px;
+            --table-row-pad-x: 10px;
+        }
+
+        .qo-hide-mobile-up {
+            @include mq($from: 670px) {
+                display: none;
+            }
+        }
+        .qo-hide-mobile-down {
+            @include mq($until: 670px) {
+                display: none;
+            }
+        }
+
+        [data-col="product"] h3 {
+            font-size: 14px;
+        }
+
+        [data-col="stock"],
+        [data-col="unitPrice"] {
+            white-space: nowrap;
+        }
+
+
+        .o-product-image-container {
+            margin-right: 20px;
+
+            @include mq($until: 1100px) {
+                margin-right: 8px;
+            }
+
+            @include mq($from: tablet-lg, $until: 915px) {
+                display: none;
+            }
+        }
+    }
+
+    &--quick-order &__tHead {
+        @include mq($until: 670px) {
+            display: none;
+        }
+    }
+
+    &--quick-order &__row {
+        @include mq($until: 670px) {
+            --table-font-size: 12px;
+            --table-row-pad-y: 20px;
+            flex-wrap: wrap;
+        }
+    }
+
+    &--quick-order &__row &__col {
+        @include mq($until: 670px) {
+
+            strong {
+                display: inline-block;
+                margin-right: 5px;
+            }
+
+            &[data-col="id-input"] {
+                order: 0;
+                flex: 1 1 min-content;
+            }
+
+            &[data-col="delete"] {
+                order: 1;
+            }
+
+            &[data-col="product"] {
+                order: 2;
+                flex: 0 0 100%;
+                margin: 15px 0px;
+            }
+
+            &[data-col="qty"] {
+                order: 3;
+                justify-content: flex-start;
+                flex: 1 0 min-content;
+
+                input {
+                    flex: 0 1 80px;
+                }
+            }
+
+            &[data-col="stock"] {
+                order: 4;
+
+                border-right: 2px solid color(gray, border);
+                padding-right: 10px;
+            }
+
+            &[data-col="unitPrice"] {
+                order: 5;
+                margin-left: 10px;
+                justify-content: flex-start;
+            }
+        }
+
+        @include mq($until: mobile) {
+
+            &[data-col="qty"] {
+                order: 10;
+                flex: 0 0 100%;
+                margin-top: 15px;
+            }
+        }
+
+    }
+}

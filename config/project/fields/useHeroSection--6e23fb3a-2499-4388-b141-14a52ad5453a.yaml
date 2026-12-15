@@ -1,0 +1,13 @@
+columnSuffix: rtqehklj
+handle: useHeroSection
+instructions: null
+name: 'Use Hero Section'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

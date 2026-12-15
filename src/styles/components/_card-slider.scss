@@ -1,0 +1,50 @@
+.c-card-slider {
+    @include mq($from: 380px) {
+        margin-right: calc(-1 * var(--wrapper-margin));
+        max-width: 1300px;
+    }
+
+    .o-callout {
+        --callout-padding: 60px;
+
+        @include mq($until: desktop) {
+            --callout-padding: 40px;
+        }
+        @include mq($until: mobile-lg) {
+            --callout-padding: 25px;
+        }
+
+        h3 {
+            font-size: 28px;
+        }
+    }
+
+    .swiper {
+        overflow: visible;
+    }
+
+    .swiper-slide {
+        align-self: stretch;
+        height: unset;
+        display: flex;
+    }
+
+    .swiper-navigation {
+        --nav-btn-background: transparent;
+
+        margin-top: 40px;
+        display: flex;
+        align-items: center;
+    }
+
+    .swiper-btn-next {
+        margin-left: 10px;
+    }
+
+    .swiper-btn-next,
+    .swiper-btn-prev {
+        background-color: transparent;
+        color: var(--theme-color);
+        border: 1px solid currentColor;
+    }
+}

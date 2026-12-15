@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  b23e3ad8-1078-403a-ae9d-5813ff9b219d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 92c2c542-c87a-4d7f-9b3a-a7b0d4cc72ba # Advertisements - Two-Ad Row - Link Two - Image
+            handle: image
+            instructions: null
+            label: Image
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 07378e36-57fb-4570-9bd9-fe30bcee8f83
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 32ab9cfa-47c9-4236-9d31-6b124c8a75a5
+        userCondition: null
+    thumbFieldKey: 'layoutElement:07378e36-57fb-4570-9bd9-fe30bcee8f83'
+handle: image
+hasTitleField: false
+icon: null
+name: Image
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

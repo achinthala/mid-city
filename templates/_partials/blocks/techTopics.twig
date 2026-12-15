@@ -1,0 +1,14 @@
+
+{% if block.headline %}
+    <h2 class="u-mb-md u-text-center">{{ block.headline }}</h2>
+{% endif %}
+
+{# Related Pages #}
+{% set posts = block.posts.all() %}
+{% if posts|length %}
+    <div class="o-grid o-grid--collapse-tablet" data-cols="3" style="--grid-col-gap: 45px">
+        {% for post in posts %}
+            {% include "_components/postLink" %}
+        {% endfor %}
+    </div>
+{% endif %}

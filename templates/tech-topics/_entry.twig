@@ -1,0 +1,75 @@
+{% import "_macros/_images" as images %}
+{% extends "_layouts/page.twig" %}
+
+{% block main %}
+    <section class="o-section o-section--no-pad o-theme--gray">
+        <div class="o-wrapper u-mb-sm">
+            {% include "_partials/breadcrumbs" with {
+                customCrumbs: [{
+                    url: siteUrl('tech-topics'),
+                    text: 'Tech Topics',
+                }]
+            } %}
+        </div>
+    </section>
+
+    <section class="o-section o-theme--white">
+        <div class="o-wrapper o-wrapper--article">
+            <span class="o-eyebrow">{{ entry.postDate|date("F j, Y") }}</span>
+            <h1 class="u-mb-md">{{ entry.title }}</h1>
+
+            {% if entry.featuredImage.one() %}
+                <div class="u-mb-md">
+                    {{
+                        images.foreground(entry.featuredImage.one(), 'ArticleImage', {
+                            sizes: "(max-width: 800px) 94vw, 740px"
+                        })
+                    }}                    
+                </div>
+            {% endif %}
+
+            {% if entry.postContent|length %}
+                <div class="c-rte">
+                    {{ entry.postContent|raw }}
+                </div>
+            {% endif %}
+            
+        </div>
+        
+        <div class="o-wrapper u-mt-lg">
+
+            {# Related Products #}
+            {% set products = entry.relatedProducts.all() %}
+            {% if products|length %}
+                <div class="c-related-products o-theme--gray u-mt-lg">
+                    <h2 class="u-mb-md u-text-center">Mentioned & Related Products</h2>
+
+                    <div class="u-pb-sm">
+                        {% include "_components/vue-product-grid" with {
+                            tagTheme: 'white',
+                        } %}
+                    </div>
+                </div>            
+            {% endif %}
+            
+            {# Related Articles #}
+            {% set articles = entry.relatedArticles.all() %}
+            {% if articles|length %}
+                <div class="u-mt-md u-pb-sm" style="border-bottom: 1px solid var(--border-color)">
+                    <h2 class="u-mb-md">You May Also Like</h2>
+                    <div class="o-grid o-grid--collapse-tablet" data-cols="3" style="--grid-col-gap: 45px">
+                        {% for post in articles %}
+                            {% include "_components/postLink" %}
+                        {% endfor %}
+                    </div>
+                </div>            
+            {% endif %}
+
+            {# See All Articles Button #}
+            <div class="u-text-center u-mt-md">
+                <a class="o-btn" href="{{ siteUrl('tech-topics') }}">See All Articles</a>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

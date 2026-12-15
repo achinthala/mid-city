@@ -1,0 +1,155 @@
+allowRepeatingEvents: true
+color: '#C32C33'
+description: 'The default calendar'
+descriptionFieldHandle: '0'
+fieldLayout:
+  cardThumbAlignment: end
+  tabs:
+    -
+      elementCondition: null
+      elements:
+        -
+          dateAdded: null
+          elementCondition: null
+          heading: Details
+          type: craft\fieldlayoutelements\Heading
+          uid: ce4aa517-4a91-4537-84c7-b842928df56e
+          userCondition: null
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: 8c821c7c-f4df-4501-88ee-862ab95a651b # Event Description
+          handle: null
+          instructions: null
+          label: null
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: 043d6342-0d75-4068-8b75-2c1d450fd379
+          userCondition: null
+          warning: null
+          width: 100
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: 0092b554-02cb-418e-8aef-a9b8073385b5 # Registration Link
+          handle: null
+          instructions: null
+          label: null
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: 7c0f4cf3-33ba-432b-9ad9-1047d9f77249
+          userCondition: null
+          warning: null
+          width: 100
+        -
+          dateAdded: null
+          elementCondition: null
+          heading: Location
+          type: craft\fieldlayoutelements\Heading
+          uid: 901c9c42-226e-4c84-9bb8-d482926a475a
+          userCondition: null
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: a6977c7d-6888-4cb6-ae1b-9755571b4e7d # Store Selector
+          handle: null
+          instructions: null
+          label: null
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: 6a5e6304-beca-48e2-84bf-5e8e1243bf56
+          userCondition: null
+          warning: null
+          width: 100
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: 0c81f63d-b946-4cc6-b22e-4faa428a96a3 # Address
+          handle: null
+          instructions: 'Event Location (only used when Store Selector is empty)'
+          label: null
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: fddd6a44-a701-44c9-a190-7abe85b9da6e
+          userCondition: null
+          warning: null
+          width: 100
+      name: Settings
+      uid: d5134725-0f98-4974-8c3c-cfd0f05f4fab
+      userCondition: null
+    -
+      elementCondition: null
+      elements:
+        -
+          dateAdded: null
+          elementCondition: null
+          heading: Registration
+          type: craft\fieldlayoutelements\Heading
+          uid: 6b166c61-6373-4f0d-b73f-07718e7b28a8
+          userCondition: null
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: 68794aff-cfde-4eec-bcad-a3c7740fe240 # Registration Limit
+          handle: null
+          instructions: null
+          label: null
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: 497ea1dd-8a4d-4c47-b123-fdc89b2b48a1
+          userCondition: null
+          warning: null
+          width: 100
+        -
+          dateAdded: null
+          editCondition: null
+          elementCondition: null
+          elementEditCondition: null
+          fieldUid: 6fef8d03-3175-42b3-a56c-76b58d5beed6 # User Selector
+          handle: null
+          instructions: null
+          label: 'Registered Users'
+          required: false
+          tip: null
+          type: craft\fieldlayoutelements\CustomField
+          uid: 8f1d2898-9c12-4dfc-8688-aafcc15155e5
+          userCondition: null
+          warning: null
+          width: 100
+      name: Registration
+      uid: e2528b49-fb95-4d0b-be44-4d8ffddace00
+      userCondition: null
+  thumbFieldKey: null
+  uid: ac81aebf-6b9a-476d-a7ab-4817e196b606
+handle: events
+hasTitleField: true
+icsHash: null
+icsTimezone: floating
+locationFieldHandle: '0'
+name: Events
+siteSettings:
+  74abf055-975a-4b2d-9e83-a0f6fea5ab41:
+    enabledByDefault: true
+    hasUrls: true
+    siteId: f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22 # Mid City Supply Co
+    template: events/_entry.twig
+    uriFormat: 'events/{slug}'
+titleFormat: ''
+titleLabel: Title
+titleTranslationKeyFormat: ''
+titleTranslationMethod: none

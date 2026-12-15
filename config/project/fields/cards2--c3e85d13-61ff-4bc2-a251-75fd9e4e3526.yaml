@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: cards2
+instructions: null
+name: 'Blocks - Card Slider - Cards'
+searchable: true
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 18ac3974-7610-4824-b561-fb0ffe54e53e # Blocks - Card Slider - Cards Block 2
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

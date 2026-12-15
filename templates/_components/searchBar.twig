@@ -1,0 +1,22 @@
+<form
+    action="/search"
+    class="c-search-bar"
+>
+    <label for="q" id="searchLabel" class="u-visually-hidden">Search</label>
+    <input
+        type="search" class="c-search-bar__input o-input"
+        autocomplete="off"
+        placeholder="Search"
+        name="q"
+        id="q"
+    >
+    <button
+        type="submit"
+        aria-label="Search"
+        class="c-search-bar__submit"
+    >
+        {% cache %}
+            {{ svg("@webroot/assets/images/icons/search.svg") }}
+        {% endcache %}
+    </button>
+</form>

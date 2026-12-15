@@ -1,0 +1,106 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f406ddce-c8d8-44cc-83a5-9dae22a7227f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 70b1fcee-91ec-47bd-b8ec-08f877c71142 # Homepage CTA Section - Background Image
+            handle: null
+            instructions: null
+            label: 'Background Image'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a1ac6776-b412-4f8b-a180-cb539344cdce
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2331ea82-3784-4465-b95c-6e7df461121f # Homepage CTA Section - Headline
+            handle: headline
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e6c83627-1cac-4a4c-8c3f-7d0f336742aa
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 691788a7-bbb1-4f13-ac8d-8170067852c1 # Homepage CTA Section - Subtitle
+            handle: null
+            instructions: null
+            label: Subtitle
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b48caaa2-8ddc-4afd-a954-34070b17a23f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5b6e44b0-738d-48a7-b431-7b1c02b5568f # Homepage CTA Section - Quick Links
+            handle: null
+            instructions: null
+            label: 'Quick Links'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4c40dca8-b7e4-4696-b836-c5d67da787c8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0a186279-42fa-42bb-acf2-6ac726edadf5 # Homepage CTA Section - Callouts
+            handle: null
+            instructions: null
+            label: Callouts
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ed66851c-91ec-407e-9ecb-c56b4cbe65f3
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: c44eb411-d47c-4662-a7a8-252e523e44b0
+        userCondition: null
+    thumbFieldKey: null
+handle: homepageCtaSectionBlock
+hasTitleField: false
+icon: null
+name: 'Homepage CTA Section Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

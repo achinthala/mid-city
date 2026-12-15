@@ -1,0 +1,22 @@
+// ==========================================================================
+// UTILITIES/SPACING
+// ==========================================================================
+
+
+@include spacing();
+
+
+// Create classes that take effect only at specific breakpoints
+// (e.g. '.u-margin-top-xl@md').
+//
+// Here we’re just looping through our Sass MQ array and generating classes to
+// suit each of the breakpoints we find.
+
+@each $alias, $bp in $mq-breakpoints {
+  @include mq($until: $bp) {
+    @include spacing(-until-#{$alias});
+  }
+  @include mq($from: $bp) {
+    @include spacing(-from-#{$alias});
+  }
+}

@@ -1,0 +1,33 @@
+{% set component = {
+    headline: headline ?? null,
+    activeCategory: activeCategory ?? null,
+    categories: categories ?? [],
+    anchorLinks: anchorLinks ?? false,
+} %}
+
+
+{% if component.headline %}
+	<h3 class="u-mb-sm" style="font-size: 16px; font-weight: 600;">{{ component.headline }}</h3>
+{% endif %}
+
+<div class="c-sidebar" {% if component.anchorLinks %} data-sidebar-js {% endif %}>
+	<div class="o-callout o-callout--xs o-callout--rad o-theme--gray u-hide-tablet-down">
+		{% for cat in categories %}
+			<a href="{{ cat.url }}" class="o-sidebar-button{% if cat.slug is defined and cat.slug == component.activeCategory %} active{% endif %}">
+				{{ svg("@webroot/assets/images/icons/#{cat.icon}.svg") }}
+				<h4>{{ cat.title }}</h4>
+				<p>{{ cat.description }}</p>
+			</a>
+		{% endfor %}
+	</div>
+	<div class="o-callout o-callout--xs o-callout--rad o-theme--gray u-hide-tablet-up">
+		<div class="c-mobile-filters" style="width: auto; max-width: 100%; margin: auto; padding: 0px;">
+			{% for cat in categories %}
+				<a href="{{ cat.url }}" class="o-sidebar-button{% if cat.slug is defined and cat.slug == component.activeCategory %} active{% endif %}">
+					{{ svg("@webroot/assets/images/icons/#{cat.icon}.svg") }}
+					<h4>{{ cat.title }}</h4>
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+</div>

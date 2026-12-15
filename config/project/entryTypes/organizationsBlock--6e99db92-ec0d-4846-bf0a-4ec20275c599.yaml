@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: purple
+description: null
+fieldLayouts:
+  af06f98b-a7d6-41e3-b693-a8d644ec46d5:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-02T21:42:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: db0a302a-9e28-45fc-8f52-cb1a8e79d235 # Blocks - Organizations - Organizations - Logo
+            handle: null
+            instructions: null
+            label: Logo
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 40dfb88b-6fe8-4f9c-abd6-4313bd293c25
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-02T21:42:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6dd627d3-d4d5-4066-a830-ebfc1eeb8e19 # Blocks - Organizations - Organizations - URL
+            handle: linkField
+            instructions: null
+            label: URL
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c6578557-bef9-4fa6-928e-f3a71add7a47
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: c644378f-4cec-484b-8bde-e83342f1c42a
+        userCondition: null
+    thumbFieldKey: null
+handle: organizationsBlock
+hasTitleField: false
+icon: building
+name: Organization
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

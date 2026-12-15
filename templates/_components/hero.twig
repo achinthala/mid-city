@@ -1,0 +1,33 @@
+{% import "_macros/_images" as images %}
+
+{% set hero = hero ?? {} %}
+
+{% set hero = hero|merge({
+    title: title ?? (hero.title ?? null),
+    image: image ?? (hero.image is defined ? hero.image.one() : null),
+    breadcrumbs: breadcrumbs ?? true,
+}) %}
+
+<div class="c-hero o-theme--image">
+    {% if hero.image %}
+        {{
+            images.foreground(hero.image, "FullImage", {
+                classes: "c-hero__image"
+            })
+        }}
+    {% endif %}
+
+    <div class="o-wrapper">
+        <div class="c-hero__content">
+            {% if hero.breadcrumbs %}
+                <div class="c-hero__breadcrumbs">
+                    {% include "_partials/breadcrumbs" %}
+                </div>
+            {% endif %}
+            
+            {% if hero.title %}
+                <h1 class="c-hero__title">{{ hero.title }}</h1>
+            {% endif %}
+        </div>
+    </div>
+</div>

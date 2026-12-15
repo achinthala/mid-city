@@ -1,0 +1,223 @@
+.c-product-listing {
+    display: flex;
+    flex-direction: column;
+    width: var(--product-listing-width, 100%);
+
+    @include mq($until: mobile) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    &--no-collapse {
+        @include mq($until: mobile) {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+
+    &--details {
+        @include mq($until: mobile) {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+            > * {
+                grid-column: 2;
+            }
+        }
+
+        // InstantSearch / vertical cards: --no-collapse must win over the mobile image|content grid
+        &.c-product-listing--no-collapse {
+            @include mq($until: mobile) {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+
+                > * {
+                    grid-column: auto;
+                }
+            }
+        }
+
+        &-collapse-tablet {
+            @include mq($until: tablet) {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+                > * {
+                    grid-column: 2;
+                }
+            }
+        }
+    }
+    &--details &__image {
+        @include mq($until: mobile) {
+            grid-column: 1;
+            grid-row: 1 / span 10;
+        }
+    }
+    &--details.c-product-listing--no-collapse &__image {
+        @include mq($until: mobile) {
+            grid-column: auto;
+            grid-row: auto;
+        }
+    }
+    &--details-collapse-tablet &__image {
+        @include mq($until: tablet) {
+            grid-column: 1;
+            grid-row: 1 / span 10;
+            padding-right: 20px;
+            margin-bottom: 0px;
+        }
+    }
+
+    &__image {
+        margin-bottom: 20px;
+
+        @include mq($until: mobile) {
+            flex: 0 0 50%;
+            padding-right: 20px;
+            margin-bottom: 0px;
+        }
+    }
+
+    &--no-collapse &__image {
+        @include mq($until: mobile) {
+            flex: unset;
+            padding-right: unset;
+            margin-bottom: 15px;
+        }
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 500;
+        word-wrap: break-word;
+
+        &,
+        &-link {
+            &:not(:last-child) {
+                margin-bottom: 20px;
+            }
+        }
+
+        &-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__image:hover ~ &__title-link {
+        text-decoration: underline;
+    }
+
+
+    &--details &__title {
+        font-size: 18px;
+        font-weight: 700;
+
+        @include mq($until: mobile) {
+            font-size: 15px;
+        }
+
+        &,
+        &-link {
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
+        }
+    }
+
+    &__details {
+
+        &, p {
+            color: var(--color-2);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: 30px;
+
+            @include mq($until: mobile) {
+                margin-bottom: 7px;;
+            }
+        }
+    }
+
+    &__id {
+        display: block;
+        margin-bottom: 20px;
+
+        @include mq($until: mobile) {
+            margin-bottom: 7px;
+        }
+    }
+
+    &__description {
+        text-transform: lowercase;
+    }
+
+    .c-add-to-cart-block {
+        margin-top: auto;
+
+        .o-tag-group {
+            --tag-gap: 6px;
+            .o-tag {
+                --tag-pad-x: 5px;
+                flex: 1 0 110px;
+
+                &--stock {
+                    svg {
+                        margin: -3px;
+                        margin-right: 2px;
+                        flex: 1 0 16px;
+                        max-width: 20px;
+                    }
+                }
+            }
+        }
+    }
+
+    &__price {
+        font-size: 18px;
+        font-weight: 700;
+        margin-top: auto;
+    }
+
+    &__loadingPrice {
+        font-size: 12px;
+        font-style: italic;
+        font-weight: 500;
+        margin-top: auto;
+
+        > h4 {
+            font-size: inherit;
+            font-weight: inherit;
+        }
+    }
+
+    // out of stock (optional style, not always used)
+    &__oos {
+        text-decoration: line-through;
+        color: color(gray);
+    }
+
+
+
+    // SIMPLE
+
+    &--simple {
+    }
+
+    &--simple:not(&--no-collapse) &__title {
+        @include mq($until: mobile) {
+            text-align: left !important;
+        }
+    }
+}

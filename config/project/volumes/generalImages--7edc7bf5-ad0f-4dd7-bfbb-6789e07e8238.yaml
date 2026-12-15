@@ -1,0 +1,91 @@
+altTranslationKeyFormat: null
+altTranslationMethod: site
+fieldLayouts:
+  1f6b7964-c945-4f67-b763-1888278d0d3d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: 5457e9a2-ddb8-48e1-a0bd-dc6ca12ab3b9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            attribute: alt
+            class: null
+            cols: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            instructions: null
+            label: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: true
+            required: false
+            rows: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AltField
+            uid: 473f2480-a45e-48a9-8b3c-dc2fb91d0d8a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 74e52ce9-5fb0-4aef-9c75-a55f38dc469a # Short Link
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9a76b4ad-5b0f-41e8-9807-1e620452029f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 93cc0b31-3dee-4b12-b63d-b4c02b77a41a
+        userCondition: null
+    thumbFieldKey: null
+fs: aws
+handle: generalImages
+name: 'General Images'
+propagationMethod: custom
+sortOrder: 1
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: ''
+transformSubpath: ''

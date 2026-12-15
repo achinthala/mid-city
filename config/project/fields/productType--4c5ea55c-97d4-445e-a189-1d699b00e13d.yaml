@@ -1,0 +1,22 @@
+columnSuffix: null
+handle: productType
+instructions: null
+name: 'Product Type'
+searchable: true
+settings:
+  allowSelfRelations: false
+  branchLimit: 3
+  defaultPlacement: end
+  maintainHierarchy: true
+  maxRelations: null
+  minRelations: null
+  selectionLabel: 'Select a Product Type'
+  showSearchInput: true
+  showSiteMenu: true
+  source: 'group:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  targetSiteId: null
+  validateRelatedElements: true
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Categories

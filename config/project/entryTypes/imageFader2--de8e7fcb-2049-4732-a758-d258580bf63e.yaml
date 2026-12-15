@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  03c49134-9a21-407c-8282-787b4aa0eac9:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e8589645-e30a-41e7-ac94-2d6bffa6550e # Blocks - Image Fader - Images
+            handle: null
+            instructions: null
+            label: Images
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9ad641e6-0461-46b4-b572-ca0473378362
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4db52efc-0821-47cd-a9a8-01cc073504b1
+        userCondition: null
+    thumbFieldKey: 'layoutElement:9ad641e6-0461-46b4-b572-ca0473378362'
+handle: imageFader2
+hasTitleField: false
+icon: null
+name: 'Image Fader'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

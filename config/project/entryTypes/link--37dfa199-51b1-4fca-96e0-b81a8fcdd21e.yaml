@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: red
+description: null
+fieldLayouts:
+  add102e4-73e5-41c0-982e-0e934d258459:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:94fb372c-142e-48d3-8e26-e24f65d1a7e6'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-02T21:37:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 81463340-6d1c-42e8-80c1-26757fe0a227 # Quick Links - Link - Icon
+            handle: null
+            instructions: null
+            label: Icon
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 94fb372c-142e-48d3-8e26-e24f65d1a7e6
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-02T21:37:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c3a9f815-2a5c-4410-9ffc-c7c2ce53f7fa # Callouts - Callout - Link
+            handle: linkField
+            instructions: null
+            label: Link
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a4102206-0177-4018-a8d5-b43b7c80985e
+            userCondition: null
+            warning: null
+            width: 75
+        name: Content
+        uid: d870ccf6-725c-4e6f-8cd0-ab8a1efe94fc
+        userCondition: null
+    thumbFieldKey: 'layoutElement:a4102206-0177-4018-a8d5-b43b7c80985e'
+handle: link
+hasTitleField: false
+icon: link-simple
+name: Link
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

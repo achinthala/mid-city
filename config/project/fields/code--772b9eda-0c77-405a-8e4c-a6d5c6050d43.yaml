@@ -1,0 +1,16 @@
+columnSuffix: lhjmslbb
+handle: code
+instructions: null
+name: 'Blocks - Embed - Code'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 5
+  multiline: true
+  placeholder: 'copy/paste embed code here'
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

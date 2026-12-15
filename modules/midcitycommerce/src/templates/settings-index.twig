@@ -1,0 +1,20 @@
+{% set permissionsToView = {
+    'commerce/settings/general': 'admin',
+    'commerce/settings/order-status-fields': 'mcc:manage-order-statuses',
+    'commerce/settings/product-certification-fields': 'mcc:view-product-permission-tags',
+    'commerce/settings/ship-via-fields': 'mcc:manage-ship-vias',
+} %}
+{# {% set permission = permissionsToView[craft.commerce.settings.defaultView] ?? null %}
+{% if craft.commerce.settings.defaultView and permission and currentUser.can(permission) %}
+    {% redirect craft.commerce.settings.defaultView %}
+{% endif %} #}
+
+{% for view, permission in permissionsToView %}
+
+    {% if currentUser.can(permission) %}
+        {% redirect view %}
+    {% endif %}
+    
+{% endfor %}
+
+{% exit 403 %}

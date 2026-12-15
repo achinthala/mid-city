@@ -1,0 +1,110 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% paginate pendingQuery.limit(50) as pageInfo, pendingUsers %}
+
+{% set title = "Suppli SSO Sync" %}
+{% set fullPageForm = true %}
+{% set submitButtonLabel = "Run sync now" %}
+
+{% block submitButton %}
+    {% if group %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% set crumbs = [
+    {
+        label: 'Suppli SSO Sync',
+        url: url('commerce/tools/suppli-sso-sync'),
+    },
+] %}
+
+{% block content %}
+    {{ actionInput('commerce/admin/tools/run-suppli-sso-sync') }}
+
+    <p>
+        Customers with the <strong>View Account Inquiry</strong> permission who are not in the
+        <strong>Suppli SSO</strong> group. Assigning them here runs the same job as the nightly cron.
+    </p>
+
+    {% if not group %}
+        <p class="error">The Suppli SSO user group was not found. Sync cannot run until that group exists.</p>
+    {% endif %}
+
+    <h2>Customers to assign ({{ pendingCount }})</h2>
+
+    {% if pendingUsers|length %}
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Customer Account</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in pendingUsers %}
+                    {% set account = user.customerAccount.one() %}
+                    <tr>
+                        <td><a href="{{ cpUrl('users/' ~ user.id) }}">{{ user.username }}</a></td>
+                        <td>{{ user.fullName }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ account ? account.title : '—' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if pageInfo.total > pageInfo.limit %}
+            <div class="light" style="margin-top: 12px;">
+                {% include '_includes/pagination' with {
+                    'pageInfo': pageInfo,
+                    'itemLabel': 'Customer',
+                    'itemsLabel': 'Customers'
+                } %}
+            </div>
+        {% endif %}
+    {% else %}
+        <p>All customers with View Account Inquiry are already in the Suppli SSO group.</p>
+    {% endif %}
+
+    <div class="field" style="margin-top: 24px;">
+        {{ forms.lightswitchField({
+            label: 'Also remove users in the Suppli SSO group who no longer have View Account Inquiry',
+            id: 'removeExtras',
+            name: 'removeExtras',
+            on: true,
+            value: '1',
+        }) }}
+    </div>
+
+    {% if extraCount %}
+        <h2>Users to remove ({{ extraCount }})</h2>
+        <p>These users are in the Suppli SSO group but do not have the View Account Inquiry permission (or are no longer an eligible customer).</p>
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Customer Account</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in extraUsers|slice(0, 50) %}
+                    {% set account = user.customerAccount.one() %}
+                    <tr>
+                        <td><a href="{{ cpUrl('users/' ~ user.id) }}">{{ user.username }}</a></td>
+                        <td>{{ user.fullName }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ account ? account.title : '—' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if extraCount > 50 %}
+            <p>Showing the first 50. The rest will still be removed when sync runs.</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

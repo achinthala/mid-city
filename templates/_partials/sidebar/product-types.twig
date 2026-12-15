@@ -1,0 +1,9 @@
+
+<h3 class="c-sidebar__subheader">{{ category.title }}</h3>
+<ul class="c-sidebar__links">
+    {% for cat in category.children|sort((a, b) => a.title <=> b.title) %}
+        <li>
+            <a href="{{ cat.url }}">{{ cat.title }}</a>
+        </li>
+    {% endfor %}
+</ul>

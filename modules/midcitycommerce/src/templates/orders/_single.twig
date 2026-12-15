@@ -1,0 +1,314 @@
+{% extends "_layouts/cp.twig" %}
+{# {% import "_macros/_images" as images %} #}
+
+{% set title = "Order #" ~ order.eclipseOid %}
+
+
+{% set crumbs = [
+  {
+    label: 'Orders',
+    url: cpUrl('commerce/orders'),
+  },
+  {
+    label: "Order " ~ order.id,
+    url: cpUrl('commerce/orders/' ~ orderId),
+  },
+] %}
+
+{% block header %}
+    <h1 class="screen-title">{{ title }}</h1>
+    {% if order.user %}
+        <p>Submitted By: <a href="{{ cpUrl('users/' ~ order.user.ID) }}">{{ order.user.username }}</a></p>
+    {% endif %}
+{% endblock %}
+
+{% block details %}
+    {% set invoices = order.generations
+        |map(gen => {
+            label: gen.refNumber,
+            url: gen.invoiceURL
+        })
+        |filter(x => x.url is not empty)
+        |values
+    %}
+
+    {% if invoices|length %}
+        <div class="meta" style="padding-top: 20px">
+            <h3>View Invoices</h3>
+            <div style="padding-bottom: 10px">
+                {% for invoice in invoices %}
+                    <div style="margin-bottom: 10px;">
+                        <a href="{{ invoice.url }}" target="_blank">{{invoice.label}}</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+    {% for generation in order.generations %}
+
+        {% set shipBranch = craft.entries({
+            section: "stores",
+            warehouseId: generation.shipBranch
+        }).one() %}
+
+        <div class="cp-order">
+            <div class="cp-order__header">
+                <strong>Invoice #: {{ generation.refNumber }}</strong>
+                <span class="cp-order-status cp-order-status--{{ generation.orderStatusStyle }}">{{ generation.orderStatusName }}</span>
+                <span><strong>Date: </strong>{{ generation.orderDate|date("F j, Y") }}</span>
+            </div>
+            <div class="cp-order__body">
+                <h3 class="cp-order__total">TOTAL: ${{ generation.total|number_format(2) }}</h3>
+
+                <div class="cp-order__lines">
+                    {% for line in generation.lineItems %}
+                        <div
+                            class="cp-order-line"
+                        >
+                            <div class="cp-order-line__row">
+                                {% if line.product.image.src is defined %}
+                                    <img
+                                        style="display: block; margin-right: 20px; height: 70px; object-fit: cover;"
+                                        width="70px";
+                                        height="70px";
+                                        src="{{ line.product.image.src }}"
+                                        alt="{{ line.product.image.alt }}"
+                                    >
+                                {% else %}
+                                    <div style="width: 70px; margin-right: 20px;"></div>
+                                {% endif %}
+                                <div class="cp-order-line__content">
+                                    <h3 class="cp-order-line__title">
+                                        {% if line.product and line.product.id %}
+                                            <a href="{{ cpUrl('entries/products/' ~ line.product.id) }}">{{line.description}}</a>
+                                        {% else %}
+                                            {{ line.description }}
+                                        {% endif %}
+                                    </h3>
+                                    <div class="cp-order-line__details">
+                                        <div><strong>MC#: </strong>{{line.productId}}</div>
+                                        <div><strong>Qty: </strong>{{line.qty}}</div>
+                                        <div><strong>Unit Price: </strong>${{ line.price|number_format(2)}} / {{line.unit}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if line.note and line.note|length %}
+                                <p class="cp-order-line__note">
+                                    <strong>Note: </strong>
+                                    <em>{{line.note}}</em>
+                                </p>
+                            {% endif %}
+                            {% if line.serialNumbers|length %}
+                                <p class="cp-order-line__note">
+                                    <strong>Serial #{{ line.serialNumbers|length > 1 ? 's' : '' }}: </strong>
+                                    {{ line.serialNumbers|join(', ') }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="cp-order__details">
+                    <div>
+                        <h4>Shipping Address:</h4>
+                        <p>
+                            {% for addrLine in generation.shippingAddress.multiline %}
+                                {{addrLine}} <br>
+                            {% endfor %}
+                        </p>
+
+                        <h4>Shipping Instructions:</h4>
+                        <p>{{ generation.shippingInstructions|striptags('<br><p>')|raw }}</p>
+
+                        <h4>Required Date:</h4>
+                        <p>
+                            {{ generation.requiredDate|date("F j, Y") }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if order.customerAccount %}
+                            <h4>Bill To:</h4>
+                            <p>
+                                <a href="{{ cpUrl('customer-accounts/' ~ order.customerAccount.id) }}">{{ order.customerAccount.title }}</a>
+                            </p>
+                        {% endif %}
+                        <h4>Company Address:</h4>
+                        <p>
+                            {% set customerAccount = generation.getCustomerAccount() %}
+                            {% if customerAccount %}
+                                {{customerAccount.billingAddress.multiline}}
+                            {% endif %}
+                        </p>
+                        <h4>Order Details:</h4>
+                        <table class="cp-order__table-unstyled">
+                            <tbody>
+                                <tr>
+                                    {# TODO where is this now?? also copy to order confirmation #}
+                                    <td>Shipping Method:</td>
+                                    <td>{{ (order.shippingMethod ?? '')|title }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Ship Via:</td>
+                                    <td>{{ generation.shipVia }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Ship Branch:</td>
+                                    <td>{{ shipBranch ? shipBranch.title : generation.shipBranch }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Ordered By:</td>
+                                    {#  also copy to order confirmation #}
+                                    <td>{{ generation.orderedBy }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Email:</td>
+                                    <td>{{ generation.emailAddress }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Phone #:</td>
+                                    <td>{{ generation.phoneNumber }}</td>
+                                </tr>
+                                <tr>
+                                    <td>PO #:</td>
+                                    <td>{{ generation.poNumber }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    {% endfor %}
+
+    <style>
+
+        #header {
+            align-items: center;
+        }
+
+        .content-pane {
+            background: var(--gray-100);
+            border-radius: 0px;
+            padding: 0px;
+            box-shadow: none;
+        }
+
+        .cp-order-status {
+            display: block;
+            margin-right: auto;
+            margin-left: 20px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid currentColor;
+        }
+        .cp-order-status--pending {
+            background-color: #F7E0A7;
+        }
+        .cp-order-status--success {
+            background-color: #8BD18E;
+        }
+        .cp-order-status--error {
+            background-color: #D18B8E;
+        }
+        .cp-order-status--bid {
+            background-color: #015A78;
+            color: #ffffff;
+        }
+
+
+
+        .cp-order {
+            --border-color: #A7A7A7;
+            font-size: 18px;
+            padding-bottom: 30px;
+            border-radius: var(--large-border-radius);
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 0 0 1px #cdd8e4, 0 2px 12px rgba(205,216,228,.5);
+        }
+
+        .cp-order:not(:last-child) {
+            margin-bottom: 40px;
+        }
+
+        .cp-order__header {
+            background-color: #DDDDDD;
+            /* padding: var(--xl) calc(var(--xl) + 10px); */
+            /* margin: calc(-1 * var(--xl)); */
+            padding: var(--xl) 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cp-order__body {
+            padding: 25px;
+        }
+
+        .cp-order__total {
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .cp-order__lines {
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .cp-order__details {
+            margin-top: 40px;
+            padding: 0px 25px;
+            display: flex;
+        }
+
+        .cp-order__details > div:not(:last-child) {
+            margin-right: 70px;
+            min-width: calc(min(350px, 28%));
+        }
+
+        .cp-order__details h4 {
+            margin-bottom: 6px;
+        }
+        .cp-order__details p {
+            margin: 0px 0px 20px;
+        }
+
+        table.cp-order__table-unstyled td {
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+
+
+
+        .cp-order-line {
+            padding: 15px 0px;
+        }
+
+        .cp-order-line__row {
+            display: flex;
+            align-items: center;
+        }
+
+        .cp-order-line:not(:last-child) {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cp-order-line__details {
+            display: flex;
+            align-items: center;
+        }
+        .cp-order-line__details > *:not(:first-child)::before {
+            display: inline-block;
+            content: "|";
+            margin: 0 1.5ch;
+        }
+
+    </style>
+{% endblock %}

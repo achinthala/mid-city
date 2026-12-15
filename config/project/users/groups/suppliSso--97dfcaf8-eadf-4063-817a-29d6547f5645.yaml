@@ -1,0 +1,5 @@
+description: 'Suppli SSO'
+handle: suppliSso
+name: 'Suppli SSO'
+permissions:
+  - 'mcc:view-account-inquiry'

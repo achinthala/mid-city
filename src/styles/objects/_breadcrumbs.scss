@@ -1,0 +1,30 @@
+.o-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    font-size: 12px;
+    margin-top: 20px;
+    @include mq($until: mobile) {
+        display: none;
+    }
+
+    li {
+        // white-space: nowrap;
+        margin-top: 5px;
+        
+        &:not(:last-child) {
+            &::after {
+                content: "/";
+                display: inline-block;
+                margin: 0 0.7ch;
+                font-weight: 700;
+            }
+        }
+    }
+
+    a {
+        font-weight: 700;
+        color: inherit;
+        white-space: nowrap;
+    }
+}

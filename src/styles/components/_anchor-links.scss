@@ -1,0 +1,25 @@
+.c-anchor-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    li {
+
+        &:not(:first-child)::before {
+            content: "";
+            display: inline-block;
+            height: 1.2em;
+            width: 1px;
+            background-color: currentColor;
+            vertical-align: middle;
+        }
+    }
+
+    a {
+        color: color(red);
+        display: inline-block;
+        padding: 3px 8px;
+        font-weight: 500;
+    }
+}

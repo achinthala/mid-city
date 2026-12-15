@@ -1,0 +1,152 @@
+columnSuffix: null
+handle: blocks2
+instructions: null
+name: 'Page Builder - Blocks'
+searchable: true
+settings:
+  createButtonLabel: 'New Block'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 5d2ed037-60f9-4653-815d-379d72b4b8b6 # Rich Text
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 23c3a001-fff2-4a30-80e0-d86f2b55b282 # Button Group
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - bdf6eb35-210f-44da-a001-32e9fe529448 # Card Slider
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - c7499b27-aa19-4180-9ab7-edd4b0764740 # Embed
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 7f732579-c25a-4b6e-8087-62b6a4256944 # Form
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - acbc23f9-ad41-4287-b56b-45a9ea7dc024 # Image
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - dc70c256-c6e8-4fb4-a991-44cb62bf5fc7 # Image Fader
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - c15a0c78-501f-4b8a-8410-abc7be3ea291 # Location Slider
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 55cf1428-d324-4860-b8d4-cba56228351e # Organizations
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 4615a1cd-ce44-4a9f-ad9c-9eb50dc294c7 # Product List
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 859a7390-56ff-460c-bb85-9c7c3236bf4c # Product Slider
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - cce0ebb0-f645-4e63-a1fd-acc5272f8919 # Showroom Gallery
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 78bb5275-c22e-4b5a-b873-4161a283cc11 # Split View
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - b763a768-b34f-423a-9395-fd4e197c2799 # Table Lookup
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 3a25e045-4024-4b7d-aaa5-4d8857ab0b70 # Tech Topics
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 737a478e-9245-409c-a89f-3efd1cfa732c # Video
+        -
+          - handle
+          - video
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

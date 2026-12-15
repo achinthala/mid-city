@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  7e430d9d-d6ab-4ace-8625-35c79f5a378f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:03:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 586514a0-36ad-412e-9a62-43f20102618f # Blocks - Button Group - Buttons
+            handle: null
+            instructions: null
+            label: Buttons
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 21d2721c-ebf3-480d-a16c-b0631607995f
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: fb37c60a-21ba-40c0-b0f3-8fee7b8eb7d4
+        userCondition: null
+    thumbFieldKey: null
+handle: buttonGroup
+hasTitleField: false
+icon: ellipsis-stroke
+name: 'Button Group'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

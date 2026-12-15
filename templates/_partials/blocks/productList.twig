@@ -1,0 +1,64 @@
+{% if block.products.count() %}
+
+    {% set ids = block.products.ids() %}
+
+    {% set productQuery = craft.products.find({
+        id: ids
+    }) %}
+
+    {% if block.sort == 'mc' %}
+        {% set productQuery = productQuery.orderBy('productId') %}
+    {% elseif block.sort == 'title' %}
+        {% set productQuery = productQuery.sortByDisplayTitle() %}
+    {% else %}
+        {% set productQuery = productQuery.fixedOrder(true) %}
+    {% endif %}
+
+    {% set products = productQuery.all() %}
+
+{% else %}
+    {# standardize numeric list, keep array in case we need it later #}
+    {% set productIds = block.mcNumbers|replace(" ", "") %}
+    {% set productIdArray = productIds|split(",")|filter(id => id is numeric) %}
+    {% set productIds = productIdArray|join(", ") %}
+
+    {% set productQuery = craft.products.find({
+        productId: productIds,
+    }) %}
+    {% if block.sort == 'mc' %}
+        {% set productQuery = productQuery.orderBy('productId') %}
+    {% elseif block.sort == 'title' %}
+        {% set productQuery = productQuery.sortByDisplayTitle() %}
+    {% endif %}
+    {% set products = productQuery.all() %}
+
+
+    {% if block.sort == 'manual' %}
+        {% set keyedProducts = {} %}
+        {% for product in products %}
+            {% set keyedProducts = keyedProducts|merge({
+                ('_' ~ product.productId|string): product
+            }) %}
+        {% endfor %}
+        {% set products = productIdArray|map(id => keyedProducts["_" ~ id|string] ?? null)|filter(x => x)|values %}
+    {% endif %}
+
+{% endif %}
+
+<div>
+    <div data-product-list-vue>
+        {% set data = {
+            allowOutOfStock: block.allowOutOfStock,
+            products: products|map(p => {
+                id: p.id,
+                title: p.displayTitle,
+                product_id: p.productId,
+                model_number: p.modelNumber,
+                url: p.url,
+                permission_tags: p.permissionTags.all()|map(tag => tag.asResource),
+                quantity: 1,
+            })
+        } %}
+        <div data-vue-props>{{ data|json_encode|raw|striptags('<br><p>') }}</div>
+    </div>
+</div>

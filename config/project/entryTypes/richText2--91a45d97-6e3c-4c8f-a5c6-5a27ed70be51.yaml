@@ -1,0 +1,44 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  d8235bba-4a9e-442d-952d-070ace20c416:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:08c7b67f-495f-4e6c-99b0-38b918ea0559'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:26:04+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 059ea8cb-09d6-449e-b0c0-cf985ade5735 # Blocks - Rich Text - Text
+            handle: null
+            instructions: null
+            label: Text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 08c7b67f-495f-4e6c-99b0-38b918ea0559
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 416c2523-26df-4a60-97e9-83348255c805
+        userCondition: null
+    thumbFieldKey: null
+handle: richText2
+hasTitleField: false
+icon: align-left
+name: 'Rich Text'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

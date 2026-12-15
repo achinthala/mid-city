@@ -1,0 +1,31 @@
+{% set customerAccount = craft.customerAccounts.myCustomerAccount %}
+{% set myStore = craft.customerAccounts.myStore %}
+{% set shippingAddresses = craft.customerAccounts.myShippingAddresses %}
+
+
+{# addresses #}
+{% set accountName = customerAccount ? customerAccount.title : '' %}
+
+{% set basicInformation = currentUser.userBasicInformation.one() %}
+
+{% set data = {
+    userData: {
+        accountName: accountName,
+        shippingAddress: shippingAddresses[0] ?? null,
+        shippingAddresses: shippingAddresses,
+        phone: basicInformation ? basicInformation.phone : null,
+        email: currentUser.email,
+        store: myStore ? {
+            title: myStore.title,
+            warehouseId: myStore.warehouseId,
+            address: myStore.address.formatted
+        } : null,
+        canEditShippingInfo: currentUser.can('mcc:edit-shipping-info')    
+    },
+    orderStatusOptions: craft.orders.statusOptions,
+    shippingMethods: craft.orders.shippingMethods,
+    requireEquipmentCompatibilityVerification: (checkoutSettings.equipmentCompatibilityVerificationMessage and cart) ? cart.requireEquipmentCompatibilityVerification : false,
+    equipmentCompatibilityVerificationMessage: checkoutSettings.equipmentCompatibilityVerificationMessage,
+} %}
+
+<div data-vue-props>{{ data|json_encode|raw|striptags('<br><p>') }}</div>

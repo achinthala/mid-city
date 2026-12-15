@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  67637f5f-5cbe-4d51-941a-967a8befdcdc:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f2541f59-8fb7-420e-9cb2-e6153072b0a8 # Hero - Image
+            handle: image
+            instructions: null
+            label: Image
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: af8e1f89-58ad-44c8-93d4-1091dc2d5e8b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c2df67a2-02a2-4994-9aaa-78963d9657b0 # Hero - Title Override
+            handle: titleOverride
+            instructions: null
+            label: 'Title Override'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7b8aae2c-d658-4ce7-9394-cf0ecadd4e48
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: a16a815a-127b-41c9-97b1-e634a611090b
+        userCondition: null
+    thumbFieldKey: null
+handle: heroBlock
+hasTitleField: false
+icon: null
+name: 'Hero Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,28 @@
+.o-input {
+    --theme-color: #{color(black)};
+    --theme-bg: #{color(gray, extra-light)};
+    --color-2: #{color(gray, text-light)};
+    --border-radius: 8px;
+
+    color: var(--theme-color);
+    background-color: var(--theme-bg);
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    font-size: inherit;
+    font-weight: 500;
+    border: none;
+
+    &::placeholder {
+        color: color(gray, medium);
+        font-weight: 500;
+    }
+
+    &:disabled {
+        --theme-bg: #{color(gray, light)};
+        color: var(--color-2);
+    }
+
+    &--with-border {
+        border: 1px solid var(--border-color, var(--theme-color));
+    }
+}

@@ -1,0 +1,34 @@
+{% import "_macros/_images" as images %}
+
+<div class="c-showroom-gallery">
+    <div class="o-split-view">
+        <div class="o-split-view__col">
+            <div class="c-showroom-gallery__sticky">
+                {% if block.textContent %}
+                    <div class="c-rte">
+                        {{ block.textContent|raw }}
+                    </div>
+                {% endif %}
+                {% if not block.button.isEmpty() %}
+                    <div class="u-mt-sm">
+                        <a href="{{ block.button.getUrl() }}" target="{{ block.button.getTarget() }}" class="o-btn">{{ block.button.getText() }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="o-split-view__col c-showroom-gallery__galleryCol">
+            <div class="o-grid o-grid--sm" data-cols="2">
+                {% for image in block.gallery.all() %}
+                    <div class="c-showroom-gallery__image">
+                        {{
+                            images.foreground(image, 'GalleryImage', {
+                                sizes: "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 350px",
+                                classes: ""
+                            })
+                        }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

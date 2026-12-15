@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  2f1c6869-e39b-4a7e-b039-dff1e343491f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 50299af9-6a5e-4f7c-9e4d-c8f3992eb7a8 # Advertisements - Two-Ad Row - Link One
+            handle: null
+            instructions: null
+            label: 'Link One'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6c657c65-0af8-4664-9ffe-01a37a7895c5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3edcd4e1-7ccb-45c9-8c6e-b89da29d9262 # Advertisements - Two-Ad Row - Link Two
+            handle: null
+            instructions: null
+            label: 'Link Two'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c495bf67-8e9f-46d5-a54b-dc4efdbec4ee
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 8e992d3a-9464-44ca-81e4-3ad4703fef9b
+        userCondition: null
+    thumbFieldKey: null
+handle: twoAds
+hasTitleField: false
+icon: null
+name: 'Two-Ad Row'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  d01b0b3b-33cf-4584-aa32-0c326cfcb878:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4a92ef88-9c03-4e78-a0fc-d232b0653bce # Blocks - Location Slider - Locations - Store Selector
+            handle: storeSelector
+            instructions: null
+            label: 'Store Selector'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: da9419e5-5f7d-47e2-8d2f-4db24520a259
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 76db0c25-a0e9-4c98-88a8-c8280947b93d # Blocks - Location Slider - Locations - Image
+            handle: image
+            instructions: null
+            label: Image
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 364796a0-3a1c-4cdd-b0f7-edf7897e4dc9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5b5e0ea4-96ef-46d6-9f74-d8288f82a413 # Blocks - Location Slider - Locations - Book Showroom Appointment Link
+            handle: null
+            instructions: null
+            label: 'Book Showroom Appointment Link'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b3807999-ff58-4e33-9a7e-87c95eee2807
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 590b90f7-a47d-49f1-9e05-f41b7c1a81a6
+        userCondition: null
+    thumbFieldKey: null
+handle: locationsBlock
+hasTitleField: false
+icon: null
+name: 'Blocks - Location Slider - Locations Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

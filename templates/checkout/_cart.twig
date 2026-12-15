@@ -1,0 +1,35 @@
+{% import "_macros/_images" as images %}
+{% extends "_layouts/page.twig" %}
+
+{% if not currentUser %}
+	{% redirect '/' %}
+{% endif %}
+
+{% block main %}
+
+	<section class="o-section o-section--no-pad o-theme--white">
+		<div class="o-wrapper">
+			<ul class="o-breadcrumbs u-mt-sm">
+				<li>
+					<a href="/my-account">Back to Account</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<section class="o-section o-theme--white">
+		<div class="o-wrapper">
+			<div id="my-cart">
+				{% include "_partials/vue-props/cart-view" %}
+			</div>
+		</div>
+	</section>
+
+
+	<section class="o-section o-theme--white">
+		<div class="o-wrapper">
+			{% include "_components/imageCta" %}
+		</div>
+	</section>
+
+
+{% endblock %}

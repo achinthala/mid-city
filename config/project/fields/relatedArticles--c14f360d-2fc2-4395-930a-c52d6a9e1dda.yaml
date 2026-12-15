@@ -1,0 +1,25 @@
+columnSuffix: null
+handle: relatedArticles
+instructions: 'Three posts will display. If fewer than three are selected, the remaining spots will be populated with 1) other posts in the same tech-topics category, then 2) any other tech-topics posts, starting with the most recent.'
+name: 'Related Articles'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 3
+  minRelations: null
+  selectionLabel: 'Add an Article'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedEntries: true
+  showUnpermittedSections: true
+  sources:
+    - 'section:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Entries

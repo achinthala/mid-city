@@ -1,0 +1,35 @@
+columnSuffix: null
+handle: buttons3
+instructions: null
+name: Button
+searchable: true
+settings:
+  createButtonLabel: 'New Button'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 860497d8-d560-4b7d-83c2-1e35127b7ca8 # Button
+        -
+          - name
+          - 'Blocks - Button Group - Buttons Block 2'
+        -
+          - handle
+          - buttons3Block
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

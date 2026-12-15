@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  e730eefe-2610-4dc2-9f69-bcae5f0da4fe:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T19:40:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8cb89228-db21-4bfd-a9e4-9945f6453243 # Policy Links - Link
+            handle: linkField
+            instructions: null
+            label: Link
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: be368f95-a778-4d47-8cdd-13dbc3847f76
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: b8d8c555-6943-4326-9266-448bac046370
+        userCondition: null
+    thumbFieldKey: null
+handle: policyLinksBlock
+hasTitleField: false
+icon: link-simple
+name: 'Policy Link'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

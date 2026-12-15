@@ -1,0 +1,50 @@
+{% import "_macros/_images" as images %}
+
+{% set slider = {
+    slides: slides ?? [],
+    autoplay: autoplay ?? false,
+} %}
+
+<div
+    class="swiper"
+    data-slider-type="simple"
+    {% if slider.autoplay %}data-autoplay="1"{% endif %}
+>
+    <div class="swiper-wrapper">
+        {% for slide in slides %}
+            {% if slide.imageLink %}
+                <div class="swiper-slide">
+                    <a {% if not slide.imageLink.isEmpty() %}href="{{ slide.imageLink.getUrl() }}" aria-label="{{ slide.imageLink.first().getAriaLabel() ?? slide.image.one().alt ?? "" }}" target="{{ slide.imageLink.getTarget() }}"{% endif %}>
+                        {{
+                            images.foreground(slide.image.one(), 'ImageFader', {
+                                sizes: "(max-width: 1440px) 94vw, 1440px",
+                            })
+                        }}
+                    </a>
+                </div>
+            {% else %}
+                {# slide is the image #}
+                <div class="swiper-slide">
+                    {{
+                        images.foreground(slide, 'ImageFader', {
+                            sizes: "(max-width: 1440px) 94vw, 1440px",
+                        })
+                    }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    {# NAVIGATION #}
+    <div class="swiper-navigation">
+        <div class="swiper-btn-prev">
+            {{ svg('@webroot/assets/images/icons/left-arrow.svg') }}
+        </div>
+        <div class="swiper-btn-next">
+            {{ svg('@webroot/assets/images/icons/right-arrow.svg') }}
+        </div>
+    </div>
+
+    {# PAGINATION #}
+    <div class="swiper-pagination"></div>
+</div>

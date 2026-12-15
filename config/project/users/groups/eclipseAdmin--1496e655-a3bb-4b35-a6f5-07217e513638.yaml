@@ -1,0 +1,36 @@
+description: null
+handle: eclipseAdmin
+name: 'Eclipse Admin'
+permissions:
+  - accesscp
+  - accessplugin-feed-me
+  - administrateusers
+  - 'assignusergroup:1496e655-a3bb-4b35-a6f5-07217e513638' # Eclipse Admin
+  - 'assignusergroup:fcaa7bb7-f897-431b-ab58-e04cdbfbcc8a' # Content Admin
+  - assignuserpermissions
+  - create-customer-accounts
+  - delete-customer-accounts
+  - deleteusers
+  - editusers
+  - impersonateusers
+  - 'mcc:create-customer-orders'
+  - 'mcc:create-product-permission-tags'
+  - 'mcc:customer-orders'
+  - 'mcc:delete-product-permission-tags'
+  - 'mcc:edit-shipping-info'
+  - 'mcc:manage-order-statuses'
+  - 'mcc:manage-ship-vias'
+  - 'mcc:save-product-permission-tags'
+  - 'mcc:submit-orders'
+  - 'mcc:view-account-inquiry'
+  - 'mcc:view-customer-orders'
+  - 'mcc:view-order-history'
+  - 'mcc:view-order-statuses'
+  - 'mcc:view-product-permission-tags'
+  - 'mcc:view-product-prices'
+  - 'mcc:view-ship-vias'
+  - moderateusers
+  - registerusers
+  - save-customer-accounts
+  - view-customer-accounts
+  - viewusers

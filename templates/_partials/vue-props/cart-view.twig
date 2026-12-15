@@ -1,0 +1,15 @@
+{% if cart is not defined %}
+    {% set cart = craft.mcCommerce.getCart() %}
+{% endif %}
+
+{% set flashError = craft.app.session.getFlash('error') %}
+
+{% set data = {
+    initialCart: cart.rows,
+    productErrors: cart.productErrors,
+    taxRate: cart.taxRate,
+    taxExempt: cart.isTaxExempt,
+    userCanSubmitOrders: currentUser ? currentUser.can('mcc:submit-orders') : false,
+    flashError: flashError ? flashError|striptags('<br>')|raw
+} %}
+<div data-vue-props>{{ data|json_encode|raw|striptags('<br><p>') }}</div>

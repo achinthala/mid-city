@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: imageFader
+instructions: 'Recommended image size: 1700 x 400 px'
+name: 'Image Fader'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - e7cc6e81-ceef-4f3b-81fb-2cc96f03d57b # Image Link
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

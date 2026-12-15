@@ -1,0 +1,30 @@
+{% set productMenu =  header.productCategorySelector.with(['children']).all()|map(cat => {
+    url: cat.url,
+    title: cat.title,
+    children: cat.children|map(child => {
+        url: child.url,
+        title: child.title,
+        children: child.children|map(subchild => {
+            url: subchild.url,
+            title: subchild.title
+        })
+    })
+}) %}
+{% set navItems = header.siteNav.all()|map(link => {
+    url: link.linkField.getUrl() ~ "",
+    title: link.linkField.getText(),
+})|filter(x => x.url) %}
+
+{% set navMenu = [
+    {
+        title: 'Products',
+        children: productMenu
+    },
+]|merge(navItems) %}
+
+{% set data = {
+    navMenu,
+    menuFooter: null,
+    signInRedirectLink: craft.app.security.hashData(craft.app.request.url),
+} %}
+<div data-vue-props>{{ data|json_encode|raw}}</div>

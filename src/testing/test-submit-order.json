@@ -1,0 +1,31 @@
+{
+    "priceBranch": "1",
+    "shipBranch": "1",
+    "billToCustomer": "61966",
+    "shipToCustomer": "61966",
+    "orderStatus": "CallWhenAvailable",
+    "shipDate": "2023-03-20T18:14:19.746Z",
+    "requiredDate": "2023-03-20T18:14:19.746Z",
+    "shipVia": "WC WAR",
+    "orderBy": "Trevor Cuffe",
+    "salesSource": "WOE",
+    "writer": "WOE",
+    "customerPONumber": "Some PO Number",
+    "telephone": "248-709-3145",
+    "email": "trevor@edencreative.co",
+    "street1": "25 Iona Ave SW",
+    "city": "Grand Rapids",
+    "state": "MI",
+    "postalCode": "49503",
+    "shippingInstructions": "This is a test order for development purposes - DO NOT FULFILL",
+    "lines": [
+        {
+            "lineItemProduct": {
+                "productId": 403823,
+                "quantity": 1,
+                "um": "ea",
+                "umQuantity": 1,
+            }
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{% set sortMethod = block.settings.sortMethod %}
+{% set tableHeaders = block.settings.tableHeaders[0] %}
+{% set searchLinks = block.settings.createColumnSearchLinks[0] %}
+{% set tables = block.tables %}
+{% set pageLinks = null %}
+
+
+<div class="c-table-lookup" style="margin: auto; max-width: 900px;">
+    {% if block.headline %}
+        <h2 class="u-mb-sm">{{ block.headline }}</h2>
+    {% endif %}
+
+
+    {% switch sortMethod %}
+
+        {% case "tables" %}
+            {% set tables = tables|sort((a, b) => a.headline <=> b.headline) %}
+        
+        {% case "tablesAndRows" %}
+            {% set tables = tables|map(row => row|merge({
+                table: row.table|sort((a, b) => a.col1 <=> b.col1)
+            })) %}
+            {% set tables = tables|sort((a, b) => a.headline <=> b.headline) %}
+
+        {% case "combineTables" %}
+            {% set combinedTables = [] %}
+            {% for row in tables %}
+                {% set combinedTables = combinedTables|merge(row.table) %}
+            {% endfor %}
+            {% set tables = [{
+                headline: "",
+                table: combinedTables|sort((a, b) => a.col1 <=> b.col1)
+            }] %}
+
+        {% default %}
+        
+
+    {% endswitch %}
+
+    {% if block.settings.enablePageLinks and sortMethod.value in ['tables', 'tablesAndRows'] %}
+        {% set pageLinks = {} %}
+        {% for row in tables %}
+            {% if row.headline %}
+                {% set firstLetter = row.headline|first|capitalize %}
+                {% set pageLinks = pageLinks|merge({
+                    (firstLetter): true
+                }) %}
+            {% endif %}
+        {% endfor %}
+
+
+        {% if pageLinks|keys|length > 1 %}
+            <ul class="c-anchor-links u-mb-sm">
+                {% for key in pageLinks|keys|sort %}
+                    <li><a href="#{{ key }}" class="o-link-simple">{{ key }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+
+
+    <div class="c-rte c-rte__table">
+        {% for section in tables %}
+            {% set tableKey = section.headline ? section.headline|first|capitalize : null %}
+            {% if pageLinks and section.headline and pageLinks[tableKey] is defined and pageLinks[tableKey] %}
+                <div id="{{ tableKey }}"></div>
+                {% set pageLinks = pageLinks|merge({
+                    (tableKey): false
+                }) %}
+            {% endif %}
+
+            {% if section.headline %}
+                <h3>{{ section.headline }}</h3>
+            {% endif %}
+
+            {% if section.table|length %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th width="25%" style="text-align: left;">{{ tableHeaders.col1 }}</th>
+                            <th style="text-align: left;">{{ tableHeaders.col2 }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in section.table %}
+                            <tr>
+                                {% if searchLinks.col1 %}
+                                    <td width="25%" style="text-align: left;"><a href="/search?q={{ row.col1|url_encode }}">{{ row.col1 }}</a></td>
+                                {% else %}
+                                    <td width="25%" style="text-align: left;">{{ row.col1 }}</td>
+                                {% endif %}
+                                {% if searchLinks.col2 %}
+                                    <td style="text-align: left;"><a href="/search?q={{ row.col2|url_encode }}">{{ row.col2 }}</a></td>
+                                {% else %}
+                                    <td style="text-align: left;">{{ row.col2 }}</td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

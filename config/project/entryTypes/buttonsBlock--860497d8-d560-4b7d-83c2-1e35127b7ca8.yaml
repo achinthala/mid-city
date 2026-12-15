@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: red
+description: null
+fieldLayouts:
+  dd77bb7f-a3a0-412e-8572-632ebe59eb45:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:55:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 21cce1a2-5bbe-4b22-9713-008340a21a4e # Blocks - Button Group - Buttons - Link Field
+            handle: linkField
+            instructions: null
+            label: 'Link Field'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 31f7900a-f9d7-4e5f-a09a-258afe8f1ef7
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: b1f3df83-a056-4660-aa61-62f253c5d68f
+        userCondition: null
+    thumbFieldKey: null
+handle: buttonsBlock
+hasTitleField: false
+icon: link-simple
+name: Button
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

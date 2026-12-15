@@ -1,0 +1,22 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 6efe127d-a533-42d2-b67a-4d05770cfa1e # Default
+handle: techTopics
+maxAuthors: 1
+minAuthors: 0
+name: 'Tech Topics'
+previewTargets:
+  -
+    label: 'Primary Entry Page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22: # Mid City Supply Co
+    enabledByDefault: true
+    hasUrls: true
+    template: tech-topics/_entry
+    uriFormat: 'tech-topics/{slug}'
+type: channel

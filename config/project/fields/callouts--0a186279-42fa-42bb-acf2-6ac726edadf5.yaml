@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: callouts
+instructions: null
+name: 'Homepage CTA Section - Callouts'
+searchable: true
+settings:
+  createButtonLabel: 'Add Callout'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 6900e363-28c8-4d13-a4ca-1177b640378b # Callout
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 3
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

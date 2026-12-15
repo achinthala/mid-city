@@ -1,0 +1,16 @@
+{% macro is_current(segment) %}{% apply spaceless %}
+    {% set baseUrl = craft.app.sites.primarySite.baseUrl %}
+    {% set path = craft.app.request.segments | join("/") %}
+    {% if path == segment|replace(baseUrl, "") %}current{% endif %}
+{% endapply %}{% endmacro %}
+
+{# {% macro is_external(segment) %}{% apply spaceless %}
+    {% set baseUrl = craft.app.sites.primarySite.baseUrl %}
+    {% if 
+        not (segment starts with baseUrl or segment starts with '/')
+    %}
+        <span class="o-external-link">
+            {{ svg("@webroot/assets/images/svg/external-link.svg") }}
+        </span>
+    {% endif %}
+{% endapply %}{% endmacro %} #}

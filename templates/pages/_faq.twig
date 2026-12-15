@@ -1,0 +1,56 @@
+{% extends "_layouts/page-with-sidebar.twig" %}
+
+{% block pageTop %}
+	{% include "_components/hero" with {
+        image: techTopics.heroImage.one(),
+        title: entry.title,
+    } %}
+{% endblock %}
+
+{% block sideBar %}
+	{# Set up faq categories #}
+	{% set categories = entry.faqs.all()
+        |map(cat => {
+            url: entry.url ~ "#" ~ cat.category,
+            title: "#{cat.category} (#{cat.questions|length})",
+            description: cat.description,
+            icon: cat.icon
+        })
+    %}
+
+	{% include "_partials/sidebar/categories" with {
+        headline: "Categories",
+        categories: categories,
+        anchorLinks: true,
+    } %}
+{% endblock %}
+
+{% block main %}
+	<div class="o-spacer--sidebarHeadline"></div>
+	<div class="o-modules">
+		{% for cat in entry.faqs.all() %}
+			<div class="o-modules__block" id="{{ cat.category }}">
+				<h2 class="u-mb-md u-text-red">{{ cat.category }}</h2>
+				<div class="o-modules o-modules--sm o-modules--withBorders">
+					{% for q in cat.questions %}
+						<div class="o-modules__block">
+							<h3 class="u-mb-sm">{{ q.question }}</h3>
+							<div class="c-rte c-rte--sm">
+								{{ q.answer|raw }}
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		{% endfor %}
+	</div>
+{% endblock %}
+
+
+{% block pageBottom %}
+	<section class="o-section o-theme--white">
+		<div class="o-wrapper">
+			{% include "_components/imageCta" %}
+		</div>
+	</section>
+{% endblock %}

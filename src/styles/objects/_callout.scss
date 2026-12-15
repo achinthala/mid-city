@@ -1,0 +1,99 @@
+.o-callout {
+    --callout-padding: 30px;
+    --callout-border-color: #{color(red)};
+    --callout-border-size: 3px;
+    --callout-child-spacing: 24px;
+
+    padding: var(--callout-padding);
+    display: flex;
+    flex-direction: column;
+
+    &--border-gray {
+        --callout-border-color: #{color(gray, light)};
+        --callout-border-size: 1px;
+        border: var(--callout-border-size) solid var(--callout-border-color);
+    }
+
+    &--bt {
+        border-top: var(--callout-border-size) solid var(--callout-border-color);
+        padding-top: calc(var(--callout-padding) - var(--callout-border-size));
+    }
+
+    &--rad {
+        border-radius: $border-radius;
+    }
+
+    &--icon {
+        --callout-icon-size: 28px;
+        --callout-icon-spacing: 20px;
+        flex-direction: row;
+
+        > svg {
+            margin-right: var(--callout-icon-spacing);
+            width: var(--callout-icon-size);
+            height: var(--callout-icon-size);
+        }
+    }
+
+    &>*:not(:last-child) {
+        margin-bottom: var(--callout-child-spacing);
+    }
+
+    >a {
+        &:last-child {
+            display: block;
+            margin-top: auto;
+        }
+    }
+
+    // SIZE VARIATIONS
+    @mixin callout-sm() {
+        --callout-padding: 20px;
+        --callout-border-size: 2px;
+        --callout-child-spacing: 18px;
+        --callout-icon-size: 24px;
+        --callout-icon-spacing: 10px;
+
+        > h4 {
+            font-size: 14px;
+        }
+    }
+    &--sm {
+        @include callout-sm;
+    }
+
+    &--mobile-sm {
+        @include mq($until: mobile-lg) {
+            @include callout-sm;
+        }
+    }
+
+    @mixin callout-xs() {
+        --callout-padding: 10px;
+        --callout-border-size: 2px;
+        --callout-child-spacing: 14px;
+
+        > h4 {
+            font-size: 14px;
+        }        
+    }
+    
+    &--xs {
+        @include callout-xs;
+    }
+    
+    &--mobile-xs {
+
+        @include mq($until: mobile-lg) {
+            @include callout-xs;
+        }
+        
+    }
+
+    > &__divider {
+        border: none;
+        height: 1px;
+        background-color: var(--callout-border-color);
+        margin: calc(var(--callout-padding) - var(--callout-child-spacing)) calc(-1 * var(--callout-padding)) var(--callout-padding);
+    }
+}

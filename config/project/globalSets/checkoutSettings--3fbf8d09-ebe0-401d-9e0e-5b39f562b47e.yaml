@@ -1,0 +1,30 @@
+fieldLayouts:
+  3387cd41-652e-422c-af26-71d610b0ea16:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6d1cbfe6-e331-4fd0-b277-51152ba5c63d # Equipment Compatibility Verification Message
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c4751595-aa1a-4e2e-bb70-6d546e80a8bc
+            userCondition: null
+            warning: null
+            width: 100
+        name: Checkout
+        uid: bd159d43-f568-41b5-97a3-b4143546f279
+        userCondition: null
+    thumbFieldKey: null
+handle: checkoutSettings
+name: Checkout
+sortOrder: 4

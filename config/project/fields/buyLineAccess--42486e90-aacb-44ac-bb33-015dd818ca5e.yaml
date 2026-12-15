@@ -1,0 +1,12 @@
+columnSuffix: thpcvdfi
+handle: buyLineAccess
+instructions: 'Select buy line groups and individual values to allow or restrict.'
+name: 'Buy Line Access'
+searchable: false
+settings:
+  includeIndividualBuyLines: true
+  maxBuyLineGroups: null
+  minBuyLineGroups: null
+translationKeyFormat: null
+translationMethod: none
+type: modules\midcitycommerce\fields\BuyLineSelector

@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  5cb25a7f-f370-4bac-af07-ecbb120d0ced:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:27:15+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e39e28d0-6205-4656-ac50-d0fbdbe850b7 # Button
+            handle: buttons
+            instructions: null
+            label: Buttons
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e0f051eb-a91b-41b8-bef8-b9e6ffd1c43e
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 0983bf94-9f67-4610-8781-f97147763aed
+        userCondition: null
+    thumbFieldKey: null
+handle: buttonGroup2
+hasTitleField: false
+icon: ellipsis-stroke
+name: 'Button Group'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

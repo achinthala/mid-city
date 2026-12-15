@@ -1,0 +1,13 @@
+columnSuffix: lsqxjvgm
+handle: restrictProductAccess
+instructions: 'Turn this setting on to customize accessible products by buy line ID'
+name: 'Restrict Product Access'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

@@ -1,0 +1,29 @@
+{% cache globally using key "suggested-search-results" %}
+
+    {% set suggestedProducts = productSettings.featuredProducts.all()|slice(0, 10) %}
+
+    {% set data = {
+        suggestedSearchResults: suggestedProducts|map(p => {
+            id: p.productId,
+            url: p.url,
+            title: p.titleOverride ?: p.title,
+        }),
+        categories: craft.productCategories.getSortedCategories(),
+    } %}
+
+    <div data-vue-props>{{ data|json_encode|raw }}</div>
+    
+{% endcache %}
+
+{# Hide initial query on product category pages #}
+{% if pageType is defined and pageType == 'product-type-results' %}
+    {% set initialQuery = "" %}
+{% else %}
+    {% set initialQuery = craft.app.request.getQueryParam('q') ?? "" %}
+{% endif %}
+{% set algoliaMod = craft.app.getModule('algolia-search') %}
+{% set algoliaSearchBar = (algoliaMod and algoliaMod.search) ? algoliaMod.search.getSearchBarAlgoliaConfig() : null %}
+<div data-vue-props>{{ {
+    initialQuery: initialQuery|purify,
+    algoliaSearchBar: algoliaSearchBar,
+}|json_encode|raw }}</div>

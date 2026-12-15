@@ -1,0 +1,44 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f90522d7-c33f-40dd-8019-959441228f09:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:328e0d56-4392-4397-9017-0ab813bb36c9'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 77a52041-2d6d-4d0d-813b-80f229a34a66 # Product Highlights - Highlight - Highlight
+            handle: null
+            instructions: null
+            label: Highlight
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 328e0d56-4392-4397-9017-0ab813bb36c9
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: c0b6f177-297b-4618-b3fe-ca90896965b4
+        userCondition: null
+    thumbFieldKey: null
+handle: highlight
+hasTitleField: false
+icon: null
+name: Highlight
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

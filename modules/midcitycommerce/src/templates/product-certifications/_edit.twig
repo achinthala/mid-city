@@ -1,0 +1,147 @@
+{% extends "_layouts/cp.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = isNew ? "New Product Certification Tag" : (tag.title|length ? tag.title : "Edit Product Certification Tag" ) %}
+{% set fullPageForm = true %}
+
+
+{% set crumbs = [
+  {
+    label: 'Product Certifications',
+    url: url('commerce/product-certifications'),
+  },
+  {
+    label: title,
+    url: url('commerce/product-certifications/' ~ tag.id ?? "new"),
+  },
+] %}
+
+{% set formActions = [
+  {
+    label: 'Save and continue editing',
+    redirect: 'commerce/product-certifications/{id}'|hash,
+    retainScroll: true,
+    shortcut: true,
+  },
+  {
+    label: 'Save and add another',
+    redirect: 'commerce/product-certifications/new'|hash,
+    shortcut: true,
+    shift: true,
+  },
+  isNew ? {
+    label: 'Discard',
+    confirm: 'Are you sure you want to discard this new permissions tag?',
+    action: 'commerce/admin/product-certifications/index',
+    redirect: 'commerce/product-certifications'|hash,
+    destructive: true,
+  }:{
+    label: 'Delete',
+    confirm: 'Are you sure you want to delete this?',
+    action: 'commerce/admin/product-certifications/delete',
+    redirect: 'commerce/product-certifications'|hash,
+    destructive: true,
+  },
+] %}
+
+{% set fieldLayout = tag.getFieldLayout() %}
+{% set form = fieldLayout.createForm(tag) %}
+{% set tabs = form.getTabMenu() %}
+{% set fieldsHtml = form.render() %}
+{# 
+{% set tabs = form.getTabMenu()|merge({
+  _products: {
+    label: 'Products',
+    url: '#_products',
+  },
+  _users: {
+    label: 'Users',
+    url: '#_users',
+  },
+}) %} #}
+
+{% block pageTitle %}
+
+  <div>
+    <h1>{{ title }}</h1>
+
+    {{ forms.textField({
+        label: 'Title'|t,
+        id: 'title',
+        name: 'title',
+        value: tag.title ?? "",
+        required: true,
+        errors: tag.getErrors('title'),
+      }) }}
+  </div>
+
+{% endblock %}
+
+{% block content %}
+  <style>
+    #page-title {
+      flex: 1 1 auto;
+      margin-right: 30px;
+      display: block;
+    }
+
+    #page-title h1 {
+      margin-bottom: 10px;
+    }
+
+    #title-field {
+      width: 400px;
+      max-width: 100%;
+    }
+  </style>
+
+	{# Have the form submit to a commerce/admin/product-certifications/save controller action #}
+	{{ actionInput('commerce/admin/product-certifications/save') }}
+	{% if tag.id %}
+		{{ hiddenInput('tagId', tag.id) }}
+	{% endif %}
+
+	{# Have the save action redirect to /customer-accounts afterward #}
+	{{ redirectInput('commerce/product-certifications') }}
+
+
+	{{ fieldsHtml|raw }}
+
+
+  {# <div id="_users"  class="hidden">
+
+    <h3>Users</h3>
+
+    <table>
+      <tbody>
+        {% for user in tag.relatedUsers %}
+          <tr>
+            <td style="padding-right: 16px">
+              <a href="{{ cpUrl('users/' ~ user.id) }}">{{ user.username }}</a>
+            </td>
+            <td>{{ user.email }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div id="_products" class="hidden">
+    <h3>Products</h3>
+
+    {% set products = craft.entries
+      .section('products')
+      .permissionTags(tag)
+      .orderBy('title')
+      .all()
+    %}
+    
+    {% for product in products %}
+      <div style="padding: 4px 0px;">
+        <a href="{{ cpUrl('entries/products/' ~ product.id) }}">{{ product.title }}</a>
+      </div>
+    {% endfor %}
+
+  </div> #}
+
+{% endblock %}

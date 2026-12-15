@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: pricingUnits
+instructions: null
+name: 'Pricing Units'
+searchable: false
+settings:
+  createButtonLabel: 'Add a UOM'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - ded2a0ee-d4ea-4071-904d-05c51581862a # Pricing Units Block
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

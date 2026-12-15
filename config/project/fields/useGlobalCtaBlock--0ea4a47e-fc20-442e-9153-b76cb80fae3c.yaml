@@ -1,0 +1,13 @@
+columnSuffix: drhfdsgq
+handle: useGlobalCtaBlock
+instructions: "Will import this global block above the footer.\r\nEdit content at Globals > Global Components > CTA Image Callout"
+name: 'Use Global CTA Block'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

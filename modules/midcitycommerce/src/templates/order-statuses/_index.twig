@@ -1,0 +1,19 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Order Statuses" %}
+{% set elementType = 'modules\\midcitycommerce\\elements\\OrderStatus' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Order Statuses',
+    url: url('commerce/order-statuses'),
+  },
+] %}
+
+
+{% block actionButton %}
+  {% if currentUser.can('mcc:manage-order-statuses') %}
+    <a class="btn submit add icon" href="{{ url('commerce/order-statuses/new') }}"> {{ "New Order Status"|t }}</a>
+	{% endif %}
+{% endblock %}

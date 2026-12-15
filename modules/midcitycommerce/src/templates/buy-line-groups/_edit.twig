@@ -1,0 +1,96 @@
+{% extends "_layouts/cp.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = isNew ? "New Buy Line Group" : (element.title|length ? element.title : "Edit Buy Line Group" ) %}
+{% set fullPageForm = true %}
+
+
+{% set crumbs = [
+  {
+    label: 'Buy Line Groups',
+    url: url('commerce/buy-line-groups'),
+  },
+  {
+    label: title,
+    url: url('commerce/buy-line-groups/' ~ element.id ?? "new"),
+  },
+] %}
+
+{% set formActions = [
+  {
+    label: 'Save and continue editing',
+    redirect: 'commerce/buy-line-groups/{id}'|hash,
+    retainScroll: true,
+    shortcut: true,
+  },
+  {
+    label: 'Save and add another',
+    redirect: 'commerce/buy-line-groups/new'|hash,
+    shortcut: true,
+    shift: true,
+  },
+  isNew ? {
+    label: 'Discard',
+    confirm: 'Are you sure you want to discard this new group?',
+    action: 'commerce/admin/buy-line-groups/index',
+    redirect: 'commerce/buy-line-groups'|hash,
+    destructive: true,
+  }:{
+    label: 'Delete',
+    confirm: 'Are you sure you want to delete this?',
+    action: 'commerce/admin/buy-line-groups/delete',
+    redirect: 'commerce/buy-line-groups'|hash,
+    destructive: true,
+  },
+] %}
+
+
+{% block content %}
+
+	{# Have the form submit to a commerce/admin/buy-line-groups/save controller action #}
+	{{ actionInput('commerce/admin/buy-line-groups/save') }}
+	{% if element.id %}
+		{{ hiddenInput('id', element.id) }}
+	{% endif %}
+
+	{# Have the save action redirect to /customer-accounts afterward #}
+	{{ redirectInput('commerce/buy-line-groups') }}
+
+  {{ forms.textField({
+      label: 'Title'|t,
+      id: 'title',
+      name: 'title',
+      value: element.title ?? "",
+      required: true,
+      errors: element.getErrors('title'),
+    }) }}
+  
+  {{ forms.textAreaField({
+    label: 'Description'|t,
+    rows: 3,
+    id: 'description',
+    name: 'description',
+    value: element.description ?? "",
+    required: true,
+    errors: element.getErrors("description")
+  }) }}
+
+  {{ forms.textField({
+    label: 'Buy Line IDs',
+    class: 'small-text-field',
+    instructions: 'Comma-separated list of Buy Line IDs',
+    id: 'buyLineIds',
+    name: 'buyLineIds',
+    value: element.buyLineIds ?? "",
+    required: true,
+    errors: element.getErrors('buyLineIds'),
+  }) }}
+
+  {% if element.buyLineIds and not isNew %}
+    <p>
+      <label>Total Matching Products:</label>
+      <span>{{ element.productCount }}</span>
+    </p>
+  {% endif %}
+
+{% endblock %}

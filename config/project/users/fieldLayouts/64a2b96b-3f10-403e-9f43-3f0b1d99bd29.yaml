@@ -1,0 +1,187 @@
+cardThumbAlignment: end
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: null
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        requirable: false
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\users\UsernameField
+        uid: a6569fb1-1e72-4db7-b469-4aa660ea0fc5
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        attribute: fullName
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: null
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        requirable: true
+        required: false
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\users\FullNameField
+        uid: 8dce0805-7eab-4dba-aa4f-ab1422b669bb
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        elementCondition: null
+        id: null
+        instructions: null
+        label: null
+        orientation: null
+        requirable: false
+        tip: null
+        type: craft\fieldlayoutelements\users\PhotoField
+        uid: 9346a9d2-0d62-4f3d-a5f0-7864e1ad8408
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        autocapitalize: true
+        autocomplete: false
+        autocorrect: true
+        class: null
+        dateAdded: null
+        disabled: false
+        elementCondition: null
+        id: null
+        inputType: null
+        instructions: null
+        label: null
+        max: null
+        min: null
+        name: null
+        orientation: null
+        placeholder: null
+        readonly: false
+        requirable: false
+        size: null
+        step: null
+        tip: null
+        title: null
+        type: craft\fieldlayoutelements\users\EmailField
+        uid: e53d2005-d06e-4b1c-ba6a-51383bc2676e
+        userCondition: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 28109344-4cfc-4977-8279-58c1d593b0d5 # User Basic Information
+        handle: null
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 9ea62c47-c77c-4a18-9f2a-f5b0d68b7dc5
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: b82009e6-8ec9-41b1-bf8f-4d6198b99749 # Customer Account
+        handle: null
+        instructions: 'This will be used to set eclipse access credentials'
+        label: null
+        required: true
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: b0eb150d-8ff4-41b8-812e-3b8bdd3235cd
+        userCondition: null
+        warning: null
+        width: 100
+    name: 'Basic Info'
+    uid: fdc22d9c-29ad-477d-9fa9-6b0e16bcf887
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 2cda27f5-ac4e-40c5-98f6-b9627b2929a2 # Contact ID
+        handle: null
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: eb924e24-4380-46bb-b807-5f3420930061
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: eb946be2-cd1a-461e-9922-38f28573af48 # Cart Data
+        handle: null
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 4a207433-4814-443f-b8d4-a8c8d05085a6
+        userCondition:
+          class: craft\elements\conditions\users\UserCondition
+          conditionRules:
+            -
+              class: craft\elements\conditions\users\EmailConditionRule
+              operator: '='
+              uid: 2fd82d7c-4863-4cc3-8504-ec3fb56aa3b4
+              value: developers@edencreative.co
+          elementType: craft\elements\User
+          fieldContext: global
+        warning: null
+        width: 100
+    name: Data
+    uid: f14996e7-18be-4a16-ad9e-c743590faff8
+    userCondition: null
+thumbFieldKey: null

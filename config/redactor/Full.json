@@ -1,0 +1,25 @@
+{
+    "buttons": [
+        "html",
+        "formatting",
+        "bold",
+        "italic",
+        "unorderedlist",
+        "orderedlist",
+        "link",
+        "image"
+    ],
+    "plugins": [
+        "alignment",
+        "table",
+        "video"
+    ],
+    "toolbarFixed": true,
+    "formatting": [
+        "p",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+    ]
+}

@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  0a12b161-fb13-4024-aa9b-50659cc64269:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:52:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2a86fb12-d0f6-44b1-b324-d9c4a6e0b965 # Store Details - Phone
+            handle: phone
+            instructions: null
+            label: Phone
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cd726cd7-b860-499e-a567-923d392f3f92
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:52:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8e42e766-92f4-476c-a41e-5b227bae8e88 # Store Details - Hours
+            handle: null
+            instructions: null
+            label: Hours
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 291fefae-3f92-4c26-a3c4-75c7c2702eb1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:52:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 20ce8dd0-75cc-491a-9d56-3b300d521180 # Store Details - Showroom Hours
+            handle: null
+            instructions: null
+            label: 'Showroom Hours'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 784f1076-a9de-4ad9-9f54-0f39bcc1a8f7
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4237a239-6752-4ce5-8ab3-7c40e5400658
+        userCondition: null
+    thumbFieldKey: null
+handle: storeDetailsBlock
+hasTitleField: false
+icon: store
+name: 'Store Details Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

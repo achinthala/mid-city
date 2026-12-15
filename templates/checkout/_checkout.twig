@@ -1,0 +1,42 @@
+{% import "_macros/_images" as images %}
+{% extends "_layouts/page.twig" %}
+
+{% if not currentUser %}
+	{% redirect '/' %}
+{% endif %}
+
+{% set cart = craft.mcCommerce.getCart() %}
+{% if cart.isEmpty or not currentUser.can('mcc:submit-orders') %}
+	{% redirect '/cart' %}
+{% endif %}
+
+{% block main %}
+
+	<section class="o-section o-section--no-pad o-theme--white">
+		<div class="o-wrapper">
+			<ul class="o-breadcrumbs u-mt-sm">
+				<li>
+					<a href="/cart">Back to Cart</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<section class="o-section o-theme--white">
+		<div class="o-wrapper">
+			<div id="checkout-summary">
+				{% if (not cart.loadPreview() ) %}
+					{% do craft.app.session.setFlash('error', cart.flashMessage ?? 'There was an error loading the checkout screen. Please try again, and contact support if the error persists.') %}
+					{% redirect "/cart" %}
+				{% endif %}
+
+				{% include "_partials/vue-props/cart-view" with {
+					cart: cart,
+					preview: true,
+				} %}
+				{% include "_partials/vue-props/checkout-data" %}
+			</div>
+		</div>
+	</section>
+
+
+{% endblock %}

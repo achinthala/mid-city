@@ -1,0 +1,23 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    handle: default
+    uid: f8a09640-d940-4ab7-9b80-0aaac1be017c # Default
+handle: products
+maxAuthors: 1
+minAuthors: 0
+name: Products
+previewTargets:
+  -
+    label: Current
+    refresh: '1'
+    urlFormat: 'products/{categories.first().slug}{slug}'
+propagationMethod: all
+siteSettings:
+  f6cfddfc-fac8-4ed1-acbd-fe95cbf6ba22: # Mid City Supply Co
+    enabledByDefault: true
+    hasUrls: true
+    template: products/_entry
+    uriFormat: 'products/{categories.first().slug}/{slug}'
+type: channel

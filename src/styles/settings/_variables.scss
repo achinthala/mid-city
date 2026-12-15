@@ -1,0 +1,96 @@
+/* ==========================================================================
+   SETTINGS/VARIABLES
+   ========================================================================== */
+
+
+/*
+   Colors
+   ========================================================================== */
+
+   
+$colors: (
+	red: (
+		default: #C32C33,
+		light: #F0CBCD,
+	),
+	green: (
+		default: #237736,
+		light: #E1F0E4,
+	),
+
+	blue: (
+		default: blue,
+		info: #015A78,
+	),
+	yellow: (
+		default: #FACD39,
+		gold: #F9C109,
+		light: #FBDA6A,
+	),
+	black: #000000,
+	white: #ffffff,
+	
+	gray: (
+		default: #676767,
+		extra-light: #F7F7F7,
+		light: #DDDDDD,
+		hover: #E9E9E9,
+		medium: #383A3C,
+		dark: #242627,
+		tag: #F2F2F2,
+		text-light: #707070,
+		border-product:#EAEAEA,
+		border-light:#E0E0E0,
+		border: #CDCDCD,
+		border-md: #A7A7A7,
+	)
+);
+
+$box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.1);
+$border-radius: 4px;
+
+
+
+/*
+   Z-Index
+   ========================================================================== */
+$z-index: (
+	swiper-nav: 100,
+	select-dd: 200,
+	main-nav: 500,
+	main-nav-dropdown-menu: 100,
+	main-nav-user-menu: 550,
+	search-bar: 999,
+	select-dropdown: 1200,
+	popup: 5000,
+    side-nav: 999999,
+);
+
+/*
+   Fonts
+   ========================================================================== */
+
+$font-default: inter, sans-serif;
+
+/*
+   Spacing
+   ========================================================================== */
+
+$spacing-xxs: 10px;
+$spacing-xs: 15px;
+$spacing-sm: 20px;
+$spacing-mdsm: 30px;
+$spacing: 40px;
+$spacing-lg: 80px;
+$spacing-xl: 150px;
+
+$spacing-sizes: (
+	'none': 0,
+	'xxs': $spacing-xxs,
+	'xs': $spacing-xs,
+	'sm': $spacing-sm,
+	'mdsm': $spacing-mdsm,
+	'md': $spacing,
+	'lg': $spacing-lg,
+	'xl': $spacing-xl
+);

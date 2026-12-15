@@ -1,0 +1,11 @@
+columnSuffix: vdnfakdp
+handle: shortLink
+instructions: null
+name: 'Short Link'
+searchable: false
+settings:
+  redirectHttpCode: 307
+  redirectSrcMatch: pathonly
+translationKeyFormat: null
+translationMethod: none
+type: nystudio107\retour\fields\ShortLink

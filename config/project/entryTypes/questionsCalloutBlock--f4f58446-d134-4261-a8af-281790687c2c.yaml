@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  9d1acab0-94bf-47d9-9050-64d0b1dfa6a3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: dcb4caf4-b82a-4d06-91c0-f587a6831213 # Questions Callout - Headline
+            handle: headline
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b600d89b-67f7-484b-b4f5-ccc7e2f936d9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bb0aae27-7754-4a49-bd1b-48056dcc8f3b # Questions Callout - Text
+            handle: text
+            instructions: null
+            label: Text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b7881454-54ef-4fbc-b661-9fabd60a3043
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: da340c30-c6ce-486f-b1aa-dcc5911740e7
+        userCondition: null
+    thumbFieldKey: null
+handle: questionsCalloutBlock
+hasTitleField: false
+icon: null
+name: 'Questions Callout Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

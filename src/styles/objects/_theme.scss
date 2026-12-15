@@ -1,0 +1,87 @@
+.o-theme {
+    @mixin theme {
+        color: var(--theme-color);
+        background-color: var(--theme-bg);
+        --color-2: var(--theme-color);
+        --icon-color: #{color(red)};
+        --link-color: #{color(red)};
+    }
+
+    &--white {
+        @include theme;
+        --theme-color: #{color(black)};
+        --theme-bg: #{color(white)};
+        --color-2: #{color(gray)};
+    }
+
+    &--gray {
+        @include theme;
+        --theme-color: #{color(black)};
+        --theme-bg: #{color(gray, extra-light)};
+        --color-2: #{color(gray)};
+    }
+
+    &--gray-dark {
+        @include theme;
+        --theme-color: #{color(white)};
+        --theme-bg: #{color(gray, medium)};
+    }
+
+    &--black {
+        @include theme;
+        --theme-color: #{color(white)};
+        --theme-bg: #{color(gray, dark)};
+    }
+
+    &--red {
+        @include theme;
+        --theme-color: #{color(white)};
+        --theme-bg: #{color(red)};
+        --link-color: #{color(white)};
+    }
+
+    &--image {
+        @include theme;
+        --theme-color: #{color(white)};
+        --theme-bg: transparent;
+    }
+
+
+    // Product tags
+    &--info {
+        @include theme;
+        --theme-color: #{color(black)};
+        --theme-bg: #{color(gray, extra-light)};
+        --icon-color: var(--theme-color);
+    }
+    &--info-white {
+        @include theme;
+        --theme-color: #{color(black)};
+        --theme-bg: #{color(white)};
+        --icon-color: var(--theme-color);
+    }
+    &--success {
+        @include theme;
+        --theme-color: #{color(green)};
+        --theme-bg: #{color(green, light)};
+        --icon-color: var(--theme-color);
+    }
+    // &--success-white {
+    //     @include theme;
+    //     --theme-color: #{color(green)};
+    //     --theme-bg: #{color(white)};
+    //     --icon-color: var(--theme-color);
+    // }
+    &--danger {
+        @include theme;
+        --theme-color: #{color(red)};
+        --theme-bg: #{color(red, light)};
+        --icon-color: var(--theme-color);
+    }
+    // &--danger-white {
+    //     @include theme;
+    //     --theme-color: #{color(red)};
+    //     --theme-bg: #{color(white)};
+    //     --icon-color: var(--theme-color);
+    // }
+}

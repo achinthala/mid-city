@@ -1,0 +1,34 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Orders" %}
+{% set elementType = 'modules\\midcitycommerce\\elements\\Order' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Orders',
+    url: url('orders'),
+  },
+] %}
+
+{% set tabs = {
+  content: {
+    label: 'Orders'|t,
+    url: 'orders',
+  },
+} %}
+
+{# {% if craft.app.config.general.allowAdminChanges %}
+  {% set tabs = tabs|merge({
+    settings: {
+      label: 'Settings'|t,
+      url: 'customer-accounts/fields',
+    },
+  }) %}
+{% endif %} #}
+
+{# {% block actionButton %}
+    {% if currentUser.can('create-customer-accounts') %}
+        <a class="btn submit add icon" href="{{ url('customer-accounts/new') }}">{{ "New Account"|t }}</a>
+    {% endif %}
+{% endblock %} #}

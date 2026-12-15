@@ -1,0 +1,141 @@
+.c-checkout {
+    --checkout-main-color: #{color(gray, extra-light)};
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    @include mq($until: tablet) {
+        display: block;
+    }
+
+    .c-shipping-info-form {
+        --shipping-info-main-color: var(--checkout-main-color);
+    }
+
+    &__sidebar {
+        position: -webkit-sticky; /* for Safari */
+        position: sticky;
+        margin-left: 60px;
+        flex: 0 1 50%;
+        max-width: 540px;
+        top: calc( var(--mc-header-height, 0px) + 40px );
+
+        @include mq($until: desktop) {
+            margin-left: 30px;
+        }
+        @include mq($until: tablet) {
+            margin-left: 0px;
+            margin-top: 30px;
+            max-width: unset;
+        }
+    }
+
+    &__sidebar-section {
+
+        font-size: 14px;
+        padding: 20px;
+        background-color: var(--checkout-main-color);
+
+        h2 {
+            font-size: 20px;
+        }
+        p {
+            font-size: inherit;
+        }
+    }
+
+    &__summary-table {
+        font-weight: 500;
+        width: 100%;
+
+        tr {
+            &:not(:last-of-type) td {
+                padding-bottom: 10px;
+            }
+
+            td:first-of-type {
+                @include mq($from: 400px) {
+                    min-width: 200px;
+                }
+
+            }
+
+            td:last-of-type {
+                text-align: right;
+            }
+        }
+
+    }
+
+    &__product {
+        display: flex;
+        align-items: flex-start;
+        justify-content: stretch;
+        padding: 20px 0px;
+        border-top: 1px solid color(gray, border-light);
+
+        @include mq($until: 360px) {
+            display: block;
+        }
+
+        &:last-child {
+            padding-bottom: 0px;
+        }
+
+        &-image {
+            width: 70px;
+            flex: 0 0 70px;
+            margin-right: 20px;
+
+            @include mq($until: 360px) {
+                margin-right: 0px;
+                margin-bottom: 15px;
+            }
+        }
+
+        &-details {
+            flex-grow: 1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            .divider-mobile-up {
+                @include mq($until: mobile) {
+                    display: none;
+    
+                    + span {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+
+    .divider,
+    .divider-mobile-up {
+        display: inline-block;
+        margin: 0px 1.5ch;
+    }
+
+    &__btn-spacer {
+        height: 60px;
+
+        @include mq($until: tablet) {
+            display: none;
+        }
+    }
+
+}

@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8942cd8c-15ef-4f3a-b2f2-8eb9022e1ec1:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:dfeb5b78-6c11-428f-8776-ca12df8cfa93'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:29:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 31cbb12e-6650-4870-846c-944a5c937374 # Blocks - Product Slider - Products
+            handle: products
+            instructions: null
+            label: Products
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a96296c0-095c-43cf-87c4-c39d5ba0285a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:29:13+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7d81c3c1-db62-4e33-a664-6c7e9be4a1b9 # Blocks - Card Slider - Headline
+            handle: null
+            instructions: null
+            label: Headline
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: dfeb5b78-6c11-428f-8776-ca12df8cfa93
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 4418c529-6c22-4464-b4c5-0773e7df2508
+        userCondition: null
+    thumbFieldKey: 'layoutElement:a96296c0-095c-43cf-87c4-c39d5ba0285a'
+handle: productSlider2
+hasTitleField: false
+icon: tags
+name: 'Product Slider'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

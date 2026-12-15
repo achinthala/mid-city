@@ -1,0 +1,55 @@
+.c-table-nav {
+    display: inline-flex;
+    color: color(gray, dark);
+
+    &__btn {
+        @include buttonReset;
+        background-color: color(gray, light);
+        padding: 6px 8px;
+        border-radius: 4px;
+        transition: all 0.15s;
+
+        &:first-child {
+            border-radius: 4px 0px 0px 4px;
+        }
+
+        &:last-child {
+            border-radius: 0px 4px 4px 0px;
+        }
+
+        &:not(:last-child) {
+            margin-right: 1px;
+        }
+
+        &:hover {
+            background-color: #C9C9C9;
+        }
+
+        &.selected {
+            background-color: color(gray, dark);
+            color: color(white);
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+
+            &:not(.svg-stroke) {
+                path {
+                    fill: currentColor;
+                }
+            }
+
+            &.svg-stroke {
+
+                path {
+                    stroke: currentColor;
+                }
+
+            }
+
+
+        }
+    }
+}

@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: settings
+instructions: null
+name: 'Blocks - Table Lookup - Settings'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - a8d17517-5be8-40e5-9ff5-bf6aeaff67ec # Blocks - Table Lookup - Settings Block
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

@@ -1,0 +1,52 @@
+{% import "_macros/_images" as images %}
+
+{% cache %}
+        
+    {% set component = globalComponents.ctaImageCallout.one() %}
+
+    {% set component = component|merge({
+        image: image ?? component.image.one(),
+        headline: headline ?? component.headline,
+        text: text ?? component.text,
+        contactInfo: contactInfo ?? component.includeContactInfo|filter(
+            option => option.selected
+        )|column('value'),
+    }) %}
+
+
+    <div class="c-image-cta-callout">
+        {% if component.image %}
+            {{
+                images.foreground(component.image, 'WrapperImage', {
+                    classes: "c-image-cta-callout__image"
+                })
+            }}
+        {% endif %}
+        <div class="c-image-cta-callout__container">
+            <div class="o-callout o-callout--bt o-theme--white">
+                <div class="c-image-cta-callout__inner">
+                    <div class="c-image-cta-callout__content">
+                        <div class="c-rte c-rte--sm">
+                            <h2>{{ component.headline }}</h2>
+                            {{ component.text|raw }}
+                        </div>
+                    </div>
+                    <div class="c-image-cta-callout__contact-info">
+                        {% if component.contactInfo|length %}
+                        
+                            <div class="o-tag-group">
+                                {% if 'phone' in component.contactInfo %}
+                                    {% include "_partials/phone" with {classes: "o-tag o-theme--gray"} %}
+                                {% endif %}
+                                {% if 'email' in component.contactInfo %}
+                                    {% include "_partials/email" with {classes: "o-tag o-theme--gray"} %}
+                                {% endif %}
+                            </div> 
+
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endcache %}

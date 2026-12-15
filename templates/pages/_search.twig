@@ -1,0 +1,130 @@
+{% extends "_layouts/page-with-sidebar.twig" %}
+
+{# When InstantSearch is active, omit #product-search so Vue ProductSearch does not mount. #}
+{% block pageId %}{% if not instantCfg %}product-search{% endif %}{% endblock %}
+{% set query = craft.app.request.getParam('q') %}
+{# {% set query = query|purify %} #}
+{% set title = 'Search Results For "' ~ query ~ '"' %}
+
+{% set algoliaModule = craft.app.getModule('algolia-search') %}
+{% set instantCfgRaw = algoliaModule ? algoliaModule.search.getInstantSearchClientConfig(query ?? '') : null %}
+{# Viewer fallback if main.min runs after InstantSearch (same shape as SignIn → shared.user) #}
+{% set instantViewerAccount = craft.customerAccounts.myCustomerAccount %}
+{% set instantViewerUser = {} %}
+{% if currentUser %}
+  {% set instantViewerUser = {
+    username: currentUser.username,
+    fullName: currentUser.fullName,
+    permission_tags: instantViewerAccount ? instantViewerAccount.permissionTags.ids() : [],
+    my_store_id: craft.customerAccounts.myStoreId,
+    my_store_label: craft.customerAccounts.myStoreLabel,
+    my_store_manager: craft.customerAccounts.myStoreManager,
+    is_admin: currentUser.admin ? true : false,
+    product_access: (instantViewerAccount and instantViewerAccount.restrictProductAccess) ? 'restricted' : 'full',
+    product_restrictions: craft.customerAccounts.buyLineRestrictions,
+  } %}
+{% endif %}
+{% set instantViewer = {
+  signedIn: currentUser ? true : false,
+  csrf: { (craft.app.config.general.csrfTokenName): craft.app.request.csrfToken },
+  user: instantViewerUser,
+} %}
+{% set instantCfg = instantCfgRaw ? instantCfgRaw|merge({ viewer: instantViewer }) : null %}
+
+{% block pageTop %}
+<div class="o-wrapper">
+    {% include "_partials/breadcrumbs" %}
+</div>
+
+{% if not instantCfg %}
+<section>
+    <div class="o-modules o-modules--sm o-modules--withBorders">
+        <div class="o-modules__block">
+            <div class="o-grid" data-cols="2">
+                <div>
+                    {% do craft.mcCommerce.log("page search: " ~ query, 'search') %}
+                    <h2 class="u-mb-xs">Search Results For "{{ query }}"</h2>
+                </div>
+                <div class="o-callout o-callout--sm o-callout--bt o-theme--gray">
+                    <h4>Need Help? Contact Our Sales Team</h4>
+                    <div class="o-tag-group o-tag-group--inline">
+                        {% include "_partials/phone" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                        {% include "_partials/email" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block main %}
+{% if instantCfg %}
+    {% do craft.mcCommerce.log("page search (InstantSearch): " ~ query, 'search') %}
+    <div class="o-wrapper">
+        {% include '_partials/instantsearch-search-page' %}
+    </div>
+{% else %}
+
+<section>
+    <div class="o-modules o-modules--sm o-modules--withBorders">
+
+        <div class="o-modules__block">
+            <div class="o-grid" data-cols="2">
+                <div>
+                    {% do craft.mcCommerce.log("page search: " ~ query, 'search') %}
+                    <h2 class="u-mb-xs">Search Results For "{{ query }}"</h2>
+                </div>
+                <div class="o-callout o-callout--sm o-callout--bt o-theme--gray">
+                    <h4>Need Help? Contact Our Sales Team</h4>
+                    <div class="o-tag-group o-tag-group--inline">
+                        {% include "_partials/phone" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                        {% include "_partials/email" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<div data-vue-props>
+    {% set data = {
+        categoryName: 'Search results for "' ~ query ~ '"',
+        allCategories: true,
+        searchTerm: query,
+        productSearchParams: (productSettings.productSearchFilters ?? [])|map(row => {
+            name: row.name,
+            label: (row.label ?: row.name)|title,
+        })|values,
+    } %}
+    {{ data|json_encode|raw|striptags('<br><p>')}}
+</div>
+
+{% if productSettings.noResultsMessage %}
+    <div class="c-rte" data-vue-content data-vue-prop="globalNoResultsMessage">
+        {{ productSettings.noResultsMessage|raw }}
+    </div>
+{% endif %}
+
+{% endif %}
+{% endblock %}
+
+
+{% block pageBottom %}
+<section class="o-section o-theme--white">
+    <div class="o-wrapper">
+        {% include "_components/imageCta" %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extraJs %}
+{% if instantCfg %}
+<script type="text/javascript" src="/assets/js/instantsearch-page.min.js?v={% include '_partials/cache-smash' %}"></script>
+{% endif %}
+{% endblock %}

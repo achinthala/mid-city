@@ -1,0 +1,161 @@
+{% extends "_layouts/cp.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = customerAccount.id ? (customerAccount.title|length ? customerAccount.title : "Edit Customer Account") : "New Customer Account"%}
+{% set selectedSubnavItem = 'accounts' %}
+{% set fullPageForm = true %}
+
+
+{% set crumbs = [
+  {
+    label: 'Customer Accounts',
+    url: cpUrl('customer-accounts'),
+  },
+  {
+    label: title,
+    url: cpUrl('customer-accounts/' ~ customerAccount.id ?? "new"),
+  },
+] %}
+
+{% set formActions = [
+  {
+    label: 'Save and continue editing',
+    redirect: 'customer-accounts/{id}'|hash,
+    retainScroll: true,
+    shortcut: true,
+  },
+  {
+    label: 'Save and add another',
+    redirect: 'customer-accounts/new'|hash,
+    shortcut: true,
+    shift: true,
+  },
+  customerAccount.id ? {
+    label: 'Delete',
+    confirm: 'Are you sure you want to delete this?',
+    action: 'customer-accounts/accounts/delete',
+    redirect: 'customer-accounts'|hash,
+    destructive: true,
+  } : {
+    label: 'Discard',
+    confirm: 'Are you sure you want to discard changes to this new account?',
+    action: 'customer-accounts/accounts',
+    redirect: 'customer-accounts'|hash,
+    destructive: true,
+  },
+] %}
+
+
+{% set fieldLayout = customerAccount.getFieldLayout() %}
+{% set form = fieldLayout.createForm(customerAccount) %}
+{% set tabs = {
+    _details: {
+      label: 'Details',
+      url: '#_details',
+    },
+  }|merge(
+    form.getTabMenu()
+  )
+%}
+{% set fieldsHtml = form.render() %}
+
+
+{% block pageTitle %}
+
+  <div>
+    <h1>{{ customerAccount.id ? title : 'Create New Account' }}</h1>
+  </div>
+
+{% endblock %}
+
+{% block content %}
+  
+  <div id="_details">
+    {{ forms.textField({
+        label: 'Account Name'|t,
+        instructions: 'Customer Account Name',
+        id: 'title',
+        name: 'title',
+        value: customerAccount.title ?? "",
+        required: true,
+        errors: customerAccount.getErrors('title'),
+      }) }}
+
+    {{ forms.textField({
+      label: 'Eclipse ID',
+      instructions: 'Enter the matching ID found in Eclipse',
+      id: 'eclipse_id',
+      name: 'eclipse_id',
+      class: 'u-hide-arrows',
+      inputType: 'number',
+      min: 0,
+      value: customerAccount.eclipse_id ?? "",
+      required: true,
+      errors: customerAccount.getErrors('eclipse_id'),
+    }) }}
+  </div>
+
+  <style>
+      /* Chrome, Safari, Edge, Opera */
+    input.u-hide-arrows::-webkit-outer-spin-button,
+    input.u-hide-arrows::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Firefox */
+    input.u-hide-arrows[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+
+	{# Have the form submit to a customer-accounts/accounts/save controller action #}
+	{{ actionInput('customer-accounts/accounts/save') }}
+	{% if customerAccount.id %}
+		{{ hiddenInput('accountId', customerAccount.id) }}
+	{% endif %}
+
+	{# Have the save action redirect to /customer-accounts afterward #}
+	{{ redirectInput('customer-accounts') }}
+
+
+	{{ fieldsHtml|raw }}
+
+  {# Hide default initial visible tab #}
+  <script>
+    const el = document.querySelector("#main [data-layout-tab]");
+    if (el) {
+      el.classList.add('hidden');
+    }
+  </script>
+
+{% endblock %}
+
+
+
+{% block details %}
+<div class="meta" style="padding-top: 20px; padding-bottom: 20px;">
+  <h3>Users</h3>
+
+
+  {% set users = craft.users
+    .customerAccount(customerAccount)
+    .orderBy('email ASC')
+    .all()
+  %}
+  <table>
+    <tbody>
+      {% for user in users %}
+        <tr>
+          <td style="padding-right: 16px">
+            <a href="{{ cpUrl('users/' ~ user.id) }}">{{ user.fullName }}</a>
+          </td>
+          <td style="word-break: break-all">{{ user.email }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+
+{% endblock %}

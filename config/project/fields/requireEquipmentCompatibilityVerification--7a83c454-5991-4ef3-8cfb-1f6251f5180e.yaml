@@ -1,0 +1,13 @@
+columnSuffix: xlxxplnw
+handle: requireEquipmentCompatibilityVerification
+instructions: null
+name: 'Require Equipment Compatibility Verification'
+searchable: false
+settings:
+  default: false
+  offLabel: 'No'
+  onLabel: 'Yes'
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

@@ -1,0 +1,10 @@
+columnSuffix: ladsqqan
+handle: videoUrl2
+instructions: null
+name: 'Blocks - Video - Video Url'
+searchable: true
+settings:
+  url: ''
+translationKeyFormat: null
+translationMethod: none
+type: wrav\oembed\fields\OembedField

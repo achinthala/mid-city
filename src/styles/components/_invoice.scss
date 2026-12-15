@@ -1,0 +1,68 @@
+.c-invoice {
+    color: color(gray, dark);
+    font-size: 14px;
+    line-height: 1.2;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: auto;
+
+    &__logo {
+        height: 90px;
+
+        svg {
+            height: 100%;
+            width: auto;
+        }
+    }
+
+    &__title {
+        display: inline-block;
+        margin-left: auto;
+        min-width: 220px;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 28px;
+    }
+
+    &__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__table {
+        border-collapse: collapse;
+        
+        &, & td, & th {
+            border: 2px solid color(gray, dark);
+        }
+
+        th, td {
+            padding: 3px;
+        }
+
+        th {
+            background-color: color(gray, light);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        td {
+            font-size: 13px;
+        }
+
+        tr.collapse {
+            td {
+                padding: 0px;
+                border: none;
+            }
+        }
+    }
+
+    &__notes {
+        font-size: 10px;
+
+        p {
+            font-size: inherit;
+        }
+    }
+}

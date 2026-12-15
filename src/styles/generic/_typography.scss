@@ -1,0 +1,74 @@
+body {
+    font-family: $font-default;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+    line-height: 1.2;
+}
+
+h1,
+.h1 {
+    font-size: 36px;
+    font-weight: 800;
+
+    @include mq($until: tablet) {
+        font-size: 32px;
+    }
+
+    @include mq($until: mobile-lg) {
+        font-size: 28px;
+    }
+
+    @include mq($until: mobile) {
+        font-size: 24px;
+    }
+}
+
+h2,
+.h2 {
+    font-size: 24px;
+    font-weight: 800;
+
+    @include mq($until: mobile-lg) {
+        font-size: 20px;
+    }
+}
+
+h3,
+.h3 {
+    font-size: 20px;
+    font-weight: 800;
+
+    @include mq($until: mobile-lg) {
+        font-size: 18px;
+    }
+}
+
+h4,
+.h4 {
+    font-size: 18px;
+    font-weight: 700;
+
+    @include mq($until: mobile) {
+        font-size: 16px;
+    }
+}
+h5,
+.h5 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+p,
+.p {
+    font-size: 16px;
+    line-height: 1.625;
+}

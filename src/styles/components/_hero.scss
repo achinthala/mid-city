@@ -1,0 +1,33 @@
+.c-hero {
+    position: relative;
+    min-height: 250px;
+    display: flex;
+
+    .o-wrapper {
+        display: flex;
+    }
+
+    &__image {
+        @include fill();
+        object-fit: cover;
+    }
+
+    &__content {
+        position: relative;
+        z-index: 10;
+        padding: 25px 0px 40px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__breadcrumbs {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: -25px;
+    }
+
+    &__title {
+        padding-top: 15px;
+        margin-top: auto;
+    }
+}

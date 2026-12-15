@@ -1,0 +1,48 @@
+.o-header-filters {
+
+    --flex-gap: 20px;
+    --flex-item-margin: calc(0.5 * var(--flex-gap));
+    --flex-container-margin: calc(-1 * var(--flex-item-margin));
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: var(--flex-container-margin);
+
+    @include mq($until: desktop) {
+        --flex-gap: 10px;
+    }
+
+    > * {
+        margin: var(--flex-item-margin);
+        
+        // need to override another style - being more specific
+        &:is(button) {
+            margin: var(--flex-item-margin);
+        }
+    }
+
+    &__subgroup {
+        display: flex;
+        align-items: center;
+
+        > * {
+            margin: var(--flex-item-margin);
+        }
+    }
+
+    &--product-groups {
+        .o-link {
+            @include mq($until: desktop) {
+                margin-top: 10px;
+                margin-bottom: 10px;
+            }
+        }
+
+        .o-select {
+            @include mq($until: 400px) {
+                min-width: unset !important;
+                width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,215 @@
+{# {% import "_macros/_images" as images %} #}
+{% import "_macros/_helpers" as helpers %}
+{% extends "_layouts/page.twig" %}
+{# {% set product = craft.products.getProductById(entry.id) %} #}
+
+{% set productSubstitutes = craft.products.getSubstitutes(entry) %}
+
+{% block main %}
+	<div class="o-product-page">
+		<section class="o-section o-section--lg o-theme--white" style="padding-top: 0px">
+			<div class="o-wrapper">
+				<div class="u-mb-sm">
+					{% include "_partials/breadcrumbs" %}
+				</div>
+				<div class="o-product-page__overview">
+					<div class="o-product-page__images u-hide-tablet-down">
+						{% include "_components/product-images-module" with {
+                            product: entry
+                        } %}
+					</div>
+					<div class="o-product-page__basic-info" data-product-details-vue>
+						{% include "_partials/vue-props/product-details-data" with {
+							product: entry
+						} %}
+					</div>
+				</div>
+
+				{# {% if productSubstitutes|length > 2 %}
+					<div class="u-mt-lg">
+						<h2 class="u-text-center u-mb-sm">Alternate Products</h2>
+
+						<div data-product-slider-vue>
+							{% include "_partials/vue-props/product-list-data" with {
+								products: productSubstitutes,
+								cols: 4,
+							} %}
+						</div>
+					</div>
+				{% endif %} #}
+			</div>
+		</section>
+
+		{# Algolia Recommend: PDP carousels when API enabled in Algolia Search settings #}
+		{% set algoliaRec = craft.app.getModule('algolia-search') %}
+		{% set recCfg = algoliaRec ? algoliaRec.settings.getSettings() : null %}
+		{% if recCfg and recCfg.recommendEnabled %}
+		<section class="o-section o-section--md o-theme--white">
+			<div class="o-wrapper">
+				<div data-product-recommendations-vue>
+					<div data-vue-props>{{ {
+						seedObjectId: entry.id,
+					}|json_encode|raw }}</div>
+				</div>
+			</div>
+		</section>
+		{% endif %}
+
+		<section class="o-section o-theme--gray">
+			<div class="o-wrapper o-wrapper--sm">
+				<div class="o-product-page__details">
+					<div>
+						{# Overview #}
+						{% if entry.productDescription %}
+							<h3 class="u-mb-sm">Product Overview</h3>
+							<div class="c-rte u-mb-md">
+								<p>{{ entry.productDescription|raw }}</p>
+							</div>
+						{% endif %}
+
+						{# Highlights #}
+						{% if entry.productHighlights|length %}
+							<h3 class="u-mb-sm">Highlights</h3>
+							<ul class="u-mb-md u-pl-sm" style="font-size: 14px;">
+								{% cache %}
+									{% for row in entry.productHighlights.all() %}
+										<li class="u-mb-xxs">{{ row.highlight|raw }}</li>
+									{% endfor %}
+								{% endcache %}
+							</ul>
+						{% endif %}
+
+						{# Specs Table #}
+
+						{# include first four fields if present #}
+						{% set specs = [
+							{name: "Mid-City Product ID", value: entry.productId},
+							{name: "Manufacturer", value: entry.manufacturer},
+							{name: "Manufacturer Part Number", value: entry.modelNumber},
+							{name: "Manufacturer Part Number Additional", value: entry.modelNumberAdditional},
+							{name: "UPC", value: entry.upc},
+						]|filter(row => row.value) %}
+
+						{# merge with all non-hidden specs from table #}
+						{% set specs = specs|merge(entry.specifications|filter(row => not row.hidden)) %}
+
+						{% if specs|length %}
+							<h3 class="u-mb-sm">Specifications</h3>
+
+							{# Loop through specs and list #}
+							{% for row in specs %}
+								<p class="u-mb-xxs">
+									<strong>{{row.name}}:</strong>
+									{{row.value}}</p>
+							{% endfor %}
+						{% endif %}
+
+					</div>
+					<div>
+						{# Documentation #}
+						{% if entry.documents.count() > 0 %}
+							<div class="o-callout o-callout--bt o-theme--white u-mb-sm">
+								<h3>Documentation</h3>
+								<div class="o-tag-group">
+									{% cache %}
+										{% for item in entry.documents.all() %}
+											{% if item.file.one() %}
+												<a class="o-tag o-tag--sm o-theme--gray" style="--tag-icon-spacing: 10px;" href="{{item.file.one().url}}" target="_blank">
+													{{ svg("@webroot/assets/images/icons/document.svg") }}
+													<div class="o-tag__div">
+														<h4>{{ item.label }}</h4>
+														<span>{{ item.file.one().kind|upper }}
+															({{ helpers.formatFileSize(item.file.one().size) }})</span>
+													</div>
+												</a>
+											{% endif %}
+										{% endfor %}
+									{% endcache %}
+								</div>
+							</div>
+						{% endif %}
+
+						{# Videos #}
+						{% cache %}
+						
+							{% if entry.videos.count() > 0 %}
+								<div class="o-callout o-callout--bt o-theme--white u-mb-sm">
+									<h3>Videos</h3>
+									<div class="o-tag-group">
+										{% for video in entry.videos.all() %}
+
+											<a class="o-tag o-tag--sm o-theme--gray" style="--tag-icon-spacing: 10px;" href="{{video.videoUrl}}" target="_blank">
+												{{ svg("@webroot/assets/images/icons/video-file.svg") }}
+												<div class="o-tag__div">
+													<h4>{{ video.label ?: video.videoUrl.media.title }}</h4>
+													<span>{{ video.videoUrl.media.providerName }}</span>
+												</div>
+											</a>
+										{% endfor %}
+									</div>
+								</div>
+							{% endif %}
+							
+						{% endcache %}
+
+						{# Package Info #}
+
+						{% set packageFields = ['width', 'length', 'height', 'volume', 'weight', 'quantity', 'description'] %}
+						{% set packageInfoTable = [] %}
+						{# Loop through specs and list #}
+						{% for field in packageFields %}
+							{% if entry.packageInfo[field] %}
+								{% set packageInfoTable = packageInfoTable|merge([{
+									label: field|title,
+									value: entry.packageInfo[field],
+								}]) %}
+							{% endif %}
+						{% endfor %}
+
+						{% if packageInfoTable|length %}
+						<div class="o-callout o-callout--bt o-theme--white u-mb-sm">
+							<h3>Package Information</h3>
+							<table>
+								{% for row in packageInfoTable %}
+									<tr class="">
+										<td><strong>{{row.label}}:</strong></td>
+										<td>{{row.value}}</td>
+									</tr>
+								{% endfor %}
+							</table>
+						</div>
+						{% endif %}
+
+						{# Questions #}
+						{% set questionsBlock = productSettings.questionsCallout.one() %}
+						{% if questionsBlock %}
+							<div class="o-callout o-callout--bt o-theme--white">
+								{% if questionsBlock.headline|length %}
+									<h3>{{ questionsBlock.headline }}</h3>
+								{% endif %}
+								{% if questionsBlock.text|length %}
+									<div class="u-mb-xxs u-theme-color-2">
+										{{ questionsBlock.text|raw }}
+									</div>
+								{% endif %}
+								<div class="o-tag-group o-tag-group--inline o-tag-group--no-pad">
+									{% include "_partials/phone" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+									{% include "_partials/email" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+								</div>
+							</div>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="o-section o-section--lg o-theme--white">
+			<div class="o-wrapper">
+				<h2 class="u-text-center u-mb-md">Frequently Bought Together</h2>
+				{% set relatedProducts = craft.orders.productsOrderedWith(entry.id) %}
+				{% include "_components/vue-product-grid" with {
+                    products: relatedProducts,
+                } %}
+			</div>
+		</section>
+	</div>
+{% endblock %}

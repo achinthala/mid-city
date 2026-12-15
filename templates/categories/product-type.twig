@@ -1,0 +1,134 @@
+{% extends "_layouts/page-with-sidebar.twig" %}
+
+{% set hasSubCategories = category.children|reduce((val, child) => val or child.children|length, false) %}
+{% set pageType = category.children|length ? 'product-type-parent' : 'product-type-results' %}
+
+{% block pageId %}
+{% if not category.children|length %}product-search{% endif %}
+{% endblock %}
+
+{% block pageTop %}
+<div class="o-wrapper">
+    {% include "_partials/breadcrumbs" %}
+</div>
+{% endblock %}
+
+{% block sideBar %}{% if category.children|length %}
+
+<div class="c-sidebar">
+
+    <div class="o-callout o-callout--sm o-callout--bt o-theme--gray u-hide-sidebar-down">
+        {% if hasSubCategories %}
+            {% include "_partials/sidebar/product-types-nested" %}
+        {% else %}
+            {% include "_partials/sidebar/product-types" %}
+        {% endif %}
+    </div>
+
+</div>
+
+{% endif %}{% endblock %}
+
+{% block main %}
+{% if category.children|length %}
+    <section>
+        <div class="o-modules o-modules--sm o-modules--withBorders">
+
+            <div class="o-modules__block">
+                <div class="o-grid o-grid--collapse-tablet-lg" data-cols="2">
+                    <div>
+                        <h1 class="u-mb-xs">{{ category.title }}</h1>
+                        {{ category.productCategoryDescription|raw }}
+                    </div>
+                    <div class="o-callout o-callout--sm o-callout--bt o-theme--gray">
+                        <h4>Need Help? Contact Our Sales Team</h4>
+                        <div class="o-tag-group o-tag-group--inline">
+                            {% include "_partials/phone" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                            {% include "_partials/email" with {classes: "o-tag o-tag--sm o-theme--white"} %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% cache %}
+                    
+                {% if hasSubCategories %}
+
+                    {% set baseCategories = category.children|filter(cat => cat.children|length == 0) %}
+
+                    {% for cat in category.children|filter(cat => cat.children|length > 0)|merge([{
+                        title: "Other",
+                        children: baseCategories
+                    }]) %}
+                        {% if cat.children|length > 0 %}
+                            <div class="o-modules__block">
+                                {% if cat.title %}
+                                    <h3 class="u-mb-mdsm">{{ cat.title }}</h3>
+                                {% endif %}
+
+                                <div class="o-grid o-grid--sm" data-cols="5" style="--grid-item-min-width: 125px">
+                                    {% for subCat in cat.children|sort((a, b) => a.title <=> b.title) %}
+                                        {% include "_components/product-listing" with {
+                                            product: subCat,
+                                            type: 'category',
+                                            sizes: "150px",
+                                        } %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="o-modules__block">
+                        <h3 class="u-mb-sm">{{ category.title }} Categories</h3>
+                        <div class="o-grid o-grid--sm" data-cols="5" style="--grid-item-min-width: 125px">
+                            {% for cat in category.children|sort((a, b) => a.title <=> b.title) %}
+                            {% include "_components/product-listing" with {
+                                product: cat,
+                                type: 'category',
+                                sizes: "150px",
+                            } %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                {% endif %}
+
+            {% endcache %}
+
+        </div>
+
+    </section>
+{% else %}
+    <div data-vue-props>
+        {% cache %}
+            {% set filters = category.productSearchFilters ?? [] %}
+            {% set defaultFilters = (productSettings.productSearchFilters ?? [])|filter(x => x.name not in filters|map(f => f.name) ) %}
+            {% set data = {
+                categoryId: category.id,
+                categoryName: category.title,
+                productSearchParams: (defaultFilters|merge(filters))|map(row => {
+                    name: row.name,
+                    label: (row.label ?: row.name)|title,
+                })|values,
+            } %}
+            {{ data|json_encode|raw}}
+        {% endcache %}
+    </div>
+    <div class="c-rte" data-vue-content data-vue-prop="globalNoResultsMessage">
+        {{ productSettings.noResultsMessage|raw }}
+    </div>
+{% endif %}
+{% endblock %}
+
+
+{% block pageBottom %}
+<section class="o-section o-theme--white">
+    <div class="o-wrapper">
+        {% include "_components/imageCta" %}
+    </div>
+</section>
+
+{% endblock %}

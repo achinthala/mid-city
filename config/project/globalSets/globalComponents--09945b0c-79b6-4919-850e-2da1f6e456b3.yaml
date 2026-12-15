@@ -1,0 +1,30 @@
+fieldLayouts:
+  4cc4198a-ec88-48ae-964d-542bea5e2dfb:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 97e990a6-3fab-4468-afa1-41534dee4009 # CTA Image Callout
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6dee8492-4b91-426e-95a0-26e94768936a
+            userCondition: null
+            warning: null
+            width: 100
+        name: CTA
+        uid: 7dbf1b4a-b0c3-4c4e-899e-a50c6aec2d3e
+        userCondition: null
+    thumbFieldKey: null
+handle: globalComponents
+name: 'Global Components'
+sortOrder: 3

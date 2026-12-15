@@ -1,0 +1,103 @@
+{# Full InstantSearch UI: facets + hits (ALGOLIA_SEARCH_API_KEY). facetAttributes from Algolia index attributesForFaceting via getInstantSearchClientConfig. #}
+{% if instantCfg is defined and instantCfg %}
+<div class="c-instantsearch c-instantsearch--page">
+  <script type="application/json" id="instantsearch-config">{{ instantCfg|json_encode|raw }}</script>
+
+  <div class="o-page__header c-instantsearch__page-header u-mb-sm">
+    <div class="u-mb-xxs">
+      <h1>
+        Search Results<span id="instantsearch-page-search-label"{% if not query %} hidden{% endif %}>{% if query %} <span class="subheader" style="white-space: nowrap;">(searching "{{ query }}")</span>{% endif %}</span>
+      </h1>
+    </div>
+    <div class="c-instantsearch__sort-wrap u-mb-xxs" id="instantsearch-sort-wrap" hidden>
+      Sort By
+      <div id="instantsearch-sort-by" class="c-instantsearch__sort" aria-label="Sort results"></div>
+    </div>
+  </div>
+
+  <div class="c-instantsearch__layout">
+    <div class="c-instantsearch__mobile-filter-bar o-callout o-callout--xs o-callout--bt o-theme--gray">
+      <div id="instantsearch-mobile-filters" class="c-mobile-filters c-instantsearch__mobile-filters"></div>
+    </div>
+    <aside class="c-instantsearch__sidebar c-select-popup__popup o-theme--white o-callout o-callout--sm o-callout--bt o-theme--gray" id="instantsearch-filters-panel" aria-label="Filter results">
+      <div class="o-wrapper">
+      <div class="c-instantsearch__popup-inner c-select-popup__content">
+      <div class="c-select-popup__headline c-instantsearch__popup-headline">
+        <h4 id="instantsearch-popup-title">Filters</h4>
+        <button type="button" id="instantsearch-close-filters" class="o-link">Close</button>
+      </div>
+      <div class="c-instantsearch__sidebar-body">
+      <div id="instantsearch-clear-refinements"></div>
+      {# Preferred layout: Craft Categories links (redirect with ?q=). Default: Algolia facets only. #}
+      <div id="instantsearch-craft-categories" class="c-instantsearch-craft-categories" hidden>
+        <div id="instantsearch-craft-categories-loading" class="c-instantsearch-craft-categories__loading u-my-md u-text-center" hidden aria-live="polite" aria-busy="true" aria-label="Loading categories">
+          <div class="o-loading-ellipse" style="--icon-size: 48px;" aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+        <div id="instantsearch-craft-categories-content" hidden>
+          <h3 class="u-mb-sm">Categories</h3>
+          <ul id="instantsearch-craft-categories-list" class="c-sidebar__links u-mb-sm"></ul>
+          <p id="instantsearch-craft-categories-empty" class="c-instantsearch-craft-categories__empty" hidden>No matching categories.</p>
+        </div>
+      </div>
+      <div id="instantsearch-facets" class="c-instantsearch-facets"></div>
+      {% if currentUser %}
+        {# Last in sidebar — parity with ProductSearch Hide Restricted Products #}
+        <label class="c-instantsearch__hide-restricted" for="instantsearch-hide-restricted">
+          <input
+            type="checkbox"
+            id="instantsearch-hide-restricted"
+            name="hideRestricted"
+            value="1"
+            class="c-instantsearch__hide-restricted-input"
+            {% if craft.app.request.getParam('hideRestricted') %}checked{% endif %}
+          >
+          <span class="c-instantsearch__hide-restricted-label">Hide Restricted Products</span>
+        </label>
+      {% endif %}
+      </div>
+      </div>
+      </div>
+    </aside>
+    <div
+      class="c-select-popup__pageFilter c-instantsearch__filters-backdrop"
+      id="instantsearch-filters-backdrop"
+    ></div>
+
+    <div class="c-instantsearch__main">
+      <div id="instantsearch-error" class="c-instantsearch-error" role="alert" hidden></div>
+      <div class="c-instantsearch__search-row">
+        <div class="c-instantsearch__search-row-main">
+          <div class="c-search-bar c-search-bar--small c-instantsearch__search">
+            <div id="instantsearch-search-box" aria-label="Search within results"></div>
+          </div>
+          <button type="button" id="instantsearch-reset-query" class="o-link c-instantsearch__search-reset">Reset</button>
+          <div id="instantsearch-sort-desktop-slot" class="c-instantsearch__sort-desktop-slot"></div>
+        </div>
+      </div>
+      <div class="o-modules o-modules--withBorders">
+        <div class="o-modules__block">
+          <div id="instantsearch-hits"></div>
+        </div>
+        {# Match live ProductSearch Pagination.vue: range + page links + items-per-page #}
+        <div class="o-modules__block">
+          <div class="c-pagination c-instantsearch-pagination">
+            <div class="c-pagination__details">
+              <div id="instantsearch-pagination-range"></div>
+              <div class="c-pagination__perPageSelect">
+                <div id="instantsearch-hits-per-page"></div>
+                Items per page
+              </div>
+            </div>
+            <div id="instantsearch-pagination" class="c-pagination__links"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

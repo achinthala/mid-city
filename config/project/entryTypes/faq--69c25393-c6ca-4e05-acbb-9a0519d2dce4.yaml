@@ -1,0 +1,92 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  cf2f0074-c2be-4276-8efa-bc1051396c37:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-03-03T14:20:31+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: d6053f7a-c80e-4d9e-8c60-0a05dcc12178
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 624d0caf-d4c8-411e-ba3f-fc98f7c259b9 # FAQs
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 39d0d221-e241-4d53-9f64-76b87a9a9e54
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: d35bb56a-a705-40cb-bf18-48dee7c0dd9a
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:20:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 673bb51b-1ae2-425e-b4cc-712f7b91e967 # SEO
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ed4c58e5-2bf2-4007-a086-0673c11fef85
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: c3c467e2-4d9c-4eae-92fb-79de638a4322
+        userCondition: null
+    thumbFieldKey: null
+handle: faq
+hasTitleField: true
+icon: message-question
+name: FAQ
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

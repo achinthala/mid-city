@@ -1,0 +1,57 @@
+{% import "_macros/_images" as images %}
+
+{% if block.locations.all()|length %}
+    <div
+        class="swiper c-location-slider"
+        data-slider-type="locations"
+    >
+        <div class="swiper-wrapper">
+            {% for slide in block.locations.all() %}
+                {% set store = slide.storeSelector.one() %}
+                <div class="swiper-slide">
+                    <div class="c-location-card">
+                        <div class="c-location-card__image">
+                            {{
+                                images.foreground(slide.image.one(), 'FeaturedImage', {
+                                    sizes: "400px",
+                                })
+                            }}
+                        </div>
+                        <div class="c-location-card__content">
+                            <h3>{{ store.title }}</h3>
+                            <div class="o-store-details">
+                                <p class="u-mb-xs">
+                                    {{ svg('@webroot/assets/images/icons/geo-pin.svg') }}
+                                    <a
+                                        class="o-link"
+                                        href="https://www.google.com/maps/dir/?api=1&destination={{ store.address }}"
+                                        target="_blank"
+                                    >{{ store.address }}</a>
+                                </p>
+                                <p class="u-mb-xs">
+                                    {% include "_partials/phone" with {
+                                        phone: store.storeDetails.phone,
+                                        classes: "o-link"
+                                    } %}
+                                </p>
+                            </div>
+                            {% if not slide.bookShowroomAppointmentLink.isEmpty() %}
+                                <a class="o-btn" href="{{ slide.bookShowroomAppointmentLink.getUrl() }}" target="{{ slide.bookShowroomAppointmentLink.getTarget() }}">Book a Showroom Appointment</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {# NAVIGATION #}
+        <div class="swiper-navigation">
+            <div class="swiper-btn-prev">
+                {{ svg('@webroot/assets/images/icons/left-arrow.svg') }}
+            </div>
+            <div class="swiper-btn-next">
+                {{ svg('@webroot/assets/images/icons/right-arrow.svg') }}
+            </div>
+        </div>
+    </div>
+{% endif %}

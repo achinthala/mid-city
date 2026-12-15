@@ -1,0 +1,49 @@
+.c-pre-nav {
+    display: flex;
+    justify-content: space-between;
+
+    &__details {
+        --nav-detail-spacing: 18px;
+        margin-right: 20px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+    }
+
+    &__detail {
+        display: flex;
+        align-items: center;
+
+        &:not(:first-child) {
+            padding-left: var(--nav-detail-spacing);
+            margin-left: var(--nav-detail-spacing);
+            border-left: 1px solid #8D8D8D;
+        }
+
+        > *:not(:first-child) {
+            margin-left: 10px;
+        }
+    }
+
+    &__links {
+        display: flex;
+        font-size: 12px;
+        font-weight: 600;
+        align-items: stretch;
+    }
+
+    &__link {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        padding-left: 15px;
+        padding-right: 15px;
+
+        &.highlighted {
+            margin: calc(-1 * var(--header-section-padding, 0px)) 0px;
+            background-color: color(red);
+            color: color(white);
+        }
+    }
+}

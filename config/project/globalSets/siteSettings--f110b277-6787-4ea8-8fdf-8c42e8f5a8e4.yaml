@@ -1,0 +1,52 @@
+fieldLayouts:
+  18642020-8aa5-4862-8f16-68bbc388f114:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a01e7a84-c4ac-4adf-9f2c-7a14fbae0039 # Social Media
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9e439d3e-5248-4e1f-8aa1-2c9a757d43c1
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Social Media'
+        uid: 2cf8742e-a259-48c8-979c-20cf0057ad91
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3bfb6f0f-28c5-4586-a4da-50dd9cf35a1e # Contact Info
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 299ccec9-d8bc-46a9-a4ec-f98a9bb9d641
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Contact Info'
+        uid: 40a6acf4-38aa-4d08-af21-cd3ab6396734
+        userCondition: null
+    thumbFieldKey: null
+handle: siteSettings
+name: 'Site Settings'
+sortOrder: 9

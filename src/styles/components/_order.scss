@@ -1,0 +1,194 @@
+.c-order {
+    --order-line-padding: 30px;
+
+    @include mq($until: mobile-lg) {
+        --order-line-padding: 15px;
+    }
+
+    &__header {
+        background-color: color(gray, border-product);
+        padding: 12px var(--order-line-padding);
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        font-size: 12px;
+
+        @include mq($until: tablet) {
+            display: block;
+        }
+    }
+
+    &__flex-info {
+        
+        @include mq($from: tablet) {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-right: 10px;
+
+            > span {
+                white-space: nowrap;
+    
+                &:not(:last-of-type)::after {
+                    content: "";
+                    display: inline-block;
+                    vertical-align: middle;
+                    margin-right: 20px;
+                    margin-left: 20px;
+                    height: 1.67em;
+                    width: 1px;
+                    background-color: #C3C3C3;
+                }
+            }
+        }
+
+        @include mq($until: tablet) {
+            > span {
+                display: block;
+                margin-bottom: 12px;
+            }
+        }
+    }
+
+    &__total {
+        margin-left: auto;
+        font-weight: 700;
+    }
+
+    &__lines {
+        padding: var(--order-line-padding);
+    }
+
+    &__details {
+        font-size: 14px;
+        display: flex;
+        padding-top: 20px;
+
+        @include mq($until: mobile) {
+            display: block;
+        }
+
+        h4 {
+            font-size: inherit;
+        }
+
+        > div:not(:last-child) {
+            margin-right: 15px;
+
+            @include mq($until: mobile) {
+                margin-right: 0px;
+                margin-bottom: 15px;
+            }
+        }
+    }
+
+}
+
+.c-order-line {
+    --order-image-width: 50px;
+    --order-image-gap: 20px;
+    --calc-order-image-col: calc(var(--order-image-width, 0px) + var(--order-image-gap, 0px));
+
+    &__row {
+        display: flex;
+        align-items: center;
+        
+        @include mq($until: mobile-lg) {
+            display: block;
+        }
+    }
+
+    &:not(:first-child) {
+        padding-top: var(--order-line-padding);
+    }
+
+    &:not(:last-child) {
+        padding-bottom: var(--order-line-padding);
+        border-bottom: 1px solid color(gray, border-light);
+    }
+
+    &__img {
+        display: block;
+        width: var(--order-image-width);
+        margin-right: var(--order-image-gap);
+
+        @include mq($until: mobile-lg) {
+            width: 100px;
+            margin-right: 0px;
+            margin-bottom: 15px;
+        }
+
+        @include mq($until: mobile) {
+            width: 70px;
+        }
+        
+        .o-product-image {
+            --product-padding: calc(min(10px, 10%));
+        }
+    }
+
+    &__title {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 10px;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__details {
+        font-size: 14px;
+        font-weight: 400;
+
+        @include mq($from: mobile-lg) {
+                
+            display: flex;
+            align-items: center;
+
+            > *:not(:first-child) {
+                &::before {
+                    display: inline-block;
+                    content: "|";
+                    margin: 0 1.5ch;
+                }
+            }
+        }
+
+        @include mq($until: mobile-lg) {
+            > * {
+                margin-bottom: 10px;
+            }
+        }
+
+    }
+
+    &__note {
+        font-size: 13px;
+        margin-top: 18px;
+        padding-left: var(--calc-order-image-col);
+
+        @include mq($until: mobile-lg) {
+            padding-left: 0px;
+        }
+    }
+
+    &__serial {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        letter-spacing: 0.01em;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background-color: color(gray, border-light);
+        user-select: all;
+
+        + .c-order-line__serial {
+            margin-left: 4px;
+        }
+    }
+}

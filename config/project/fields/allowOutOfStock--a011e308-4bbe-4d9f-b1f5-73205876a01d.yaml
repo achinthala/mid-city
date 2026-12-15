@@ -1,0 +1,13 @@
+columnSuffix: rzifshwm
+handle: allowOutOfStock
+instructions: 'Turn off to disable purchase of out of stock items'
+name: 'Blocks - Product List - Allow Out Of Stock'
+searchable: false
+settings:
+  default: true
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

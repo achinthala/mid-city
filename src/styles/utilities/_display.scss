@@ -1,0 +1,30 @@
+// ==========================================================================
+// CORE/UTILITIES/DISPLAY
+// ==========================================================================
+
+
+// Set display property & value via class
+.u-block {
+  display: block !important;
+}
+
+.u-inline-block {
+  display: inline-block !important;
+}
+
+.u-flex {
+  display: flex !important;
+}
+
+input, button {
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.u-print-only {
+  @media not print {
+    display: none !important;
+  }
+}
+

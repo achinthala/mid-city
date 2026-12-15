@@ -1,0 +1,13 @@
+columnSuffix: rzerufrd
+handle: isConsignment
+instructions: null
+name: 'Is Consignment'
+searchable: false
+settings:
+  default: false
+  offLabel: 'No'
+  onLabel: 'Yes'
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

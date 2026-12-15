@@ -1,0 +1,332 @@
+.c-cart {
+    --cart-main-color: #{color(gray, border-product)};
+
+    &__discardChangesContainer {
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+
+    &__discardChangesButton {
+        @include buttonReset;
+        font-size: 14px;
+        text-decoration: underline;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+
+    &__table {
+
+        .o-table__col[data-col="note"] {
+
+            label {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                input {
+                    flex: 1 0 auto;
+                }
+            }
+        }
+
+        @include mq($until: desktop) {
+            .o-table {
+                --table-row-pad-y: 15px;
+                --table-row-pad-x: 7px;
+
+                &__row {
+                    display: grid;
+                    grid-template-columns: auto auto 180px 120px 30px;
+                    grid-gap: 10px;
+                    grid-template-areas:
+                        "product  product  stock    qty         delete"
+                        "note     note     unit     unitPrice   ."
+                        ".        .        .        total       .";
+                }
+
+                &__input {
+                    width: auto;
+                }
+
+                &__col {
+                    text-align: left;
+                    justify-content: flex-start;
+
+                    &[data-col="product"] {
+                        grid-area: product;
+                    }
+                    &[data-col="qty"] {
+                        grid-area: qty;
+                        input {
+                            width: 70px;
+                        }
+                    }
+                    &[data-col="unitSelect"] {
+                        grid-area: unit;
+                        justify-content: flex-end;
+                    }
+                    &[data-col="stock"] {
+                        justify-content: flex-end;
+                    }
+                    &[data-col="note"] {
+                        grid-area: note;
+                        padding-left: 90px;
+                    }
+                    &[data-col="unitPrice"] {
+                        grid-area: unitPrice;
+                        justify-content: flex-end;
+                    }
+                    &[data-col="totalPrice"] {
+                        font-weight: 700;
+                        grid-area: total;
+                        justify-content: flex-end;
+                    }
+                    &[data-col="delete"] {
+                        grid-area: delete;
+                    }
+
+                    label {
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+
+        @include mq($until: 820px) {
+            .o-table {
+
+                &__row {
+                    grid-template-columns: 1fr 140px 120px 30px;
+                    grid-template-areas:
+                        "product    product     available   delete"
+                        "note       unit        qty         ."
+                        ".          unitPrice   unitPrice   ."
+                        ".          total       total       .";
+                }
+
+                &__col {
+                    &[data-col="unitPrice"] {
+                        padding-top: 20px;
+                        padding-bottom: 10px;
+                    }
+                }
+            }
+
+        }
+
+        @include mq($until: 700px) {
+            .o-table {
+
+                &__row {
+                    grid-template-columns: 1fr 140px 120px 30px;
+                    grid-template-areas:
+                        "product    product product delete"
+                        "available  unit    qty     ."
+                        "note       note    note    ."
+                        ".          unitPrice   unitPrice   ."
+                        ".          total       total       .";
+                }
+
+                &__col {
+                    &[data-col="stock"] {
+                        justify-content: flex-start;
+                        padding-left: 90px;
+                    }
+
+                    &[data-col="delete"] {
+                        align-self: start;
+                        padding-top: 7px;
+                    }
+                }
+            }
+
+        }
+
+        @include mq($until: mobile-lg) {
+            .o-table {
+                --table-row-pad-x: 15px;
+
+                &__row {
+                    grid-template-columns: 140px 1fr 30px;
+                    grid-template-areas:
+                        "product    product delete"
+                        "available  .     ."
+                        "unit       qty   qty"
+                        "note       note  note"
+                        ".          unitPrice   unitPrice"
+                        ".          total       total";
+                }
+
+                &__col {
+                    &[data-col="stock"],
+                    &[data-col="note"] {
+                        padding-left: 0px;
+                    }
+
+                    &[data-col="unitSelect"] {
+                        justify-content: flex-start;
+                    }
+
+                    &[data-col="product"] {
+                        flex-direction: column;
+                        align-items: flex-start;
+                    }
+                }
+
+                &__productImage {
+                    margin-bottom: 12px;
+                }
+                &__productTitle {
+                    p > span {
+                        display: block;
+                        padding-top: 5px;
+                    }
+                }
+            }
+
+        }
+
+        @include mq($until: 340px) {
+            .o-table {
+                &__row {
+                    grid-template-columns: 1fr 30px;
+                    grid-template-areas:
+                        "product    delete"
+                        "available  ."
+                        "unit       ."
+                        "qty        ."
+                        "note       note"
+                        "unitPrice  unitPrice"
+                        "total      total";
+                }
+    
+                &__col {
+                    &[data-col="qty"] {
+                        justify-content: flex-start;
+                        strong {
+                            width: 36px;
+                            display: inline-block;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // &__input {
+    //     border: 1px solid var(--cart-main-color);
+    //     font-size: 14px;
+    //     padding: 8px 3px;
+    //     width: 100%;
+    //     height: 100%;
+    // }
+
+    .o-table {
+        --table-main-color: var(--cart-main-color);
+        --table-input-padding: 12px 8px;
+
+        &__col {
+            position: relative;
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        align-items: flex-start;
+
+        @include mq($until: 760px) {
+            flex-direction: column-reverse;
+        }
+
+        @include mq($until: mobile-lg) {
+            align-items: stretch;
+        }
+
+        // > div:first-child {
+        //     flex-grow: 1;
+        //     max-width: 500px;
+        //     margin-right: 30px;
+        // }
+    }
+
+    &__buttons {
+        display: flex;
+        margin-right: -10px;
+        margin-bottom: -10px;
+
+        @include mq($until: mobile-lg) {
+            flex-wrap: wrap;
+        }
+
+        > * {
+            margin-right: 10px;
+            margin-bottom: 10px;
+            @include mq($until: mobile-lg) {
+                flex: 1 0 200px;
+
+                > .o-btn {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    &__summary {
+        padding: 20px;
+        border: 1px solid var(--cart-main-color);
+        margin-left: auto;
+
+        @include mq($until: 760px) {
+            width: 100%;
+            max-width: 280px;
+            margin-left: 0px;
+            margin-right: auto;
+            margin-bottom: 20px;
+        }
+
+        @include mq($until: mobile-lg) {
+            max-width: unset;
+            margin-right: 0px;
+        }
+
+        table {
+            font-size: 14px;
+            font-weight: 500;
+
+            tr {
+                &:not(:last-of-type) td {
+                    padding-bottom: 10px;
+                }
+
+                td:first-of-type {
+                    min-width: 20px;
+                    padding-right: 20px;
+                }
+            }
+        }
+    }
+
+    &__total {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    &__price-changed-note {
+        position: absolute;
+        top: 150%;
+        white-space: nowrap;
+        font-size: 12px;        
+    }
+
+    .o-select {
+        --select-border-color: var(--cart-main-color);
+        --select-box-padding: 13px 8px;
+        --select-arrow-spacing: 3px;
+        --select-dropdown-padding: 0px;
+        --select-option-padding: 8px;
+        --select-icon-color: currentColor;
+    }
+}

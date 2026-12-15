@@ -1,0 +1,16 @@
+{% set classes = classes ?? "" %}
+
+{% set contactInfo = siteSettings.contactInfo.one() %}
+{% set phone = phone ?? contactInfo.phone ?? null %}
+
+{% if phone %}
+
+    <a
+        class="{{ classes }}"
+        href="tel:{{ phone|replace("/[^0-9]/", "") }}"
+    >
+        {{ svg('@webroot/assets/images/icons/phone.svg') }}
+        <span>{{ phone }}</span>
+    </a>
+
+{% endif %}

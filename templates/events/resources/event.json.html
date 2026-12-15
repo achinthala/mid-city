@@ -1,0 +1,18 @@
+{% set events = craft.calendar.events({
+    rangeStart: craft.app.request.post("rangeStart"),
+    rangeEnd: craft.app.request.post("rangeEnd"),
+    calendar: craft.app.request.post("calendar") ?: null,
+    limit: 500,
+}) %}
+{{ events.with(['storeSelector']).all()|map(e => e|merge({
+    backgroundColor: e.calendar.color,
+    registrationLink: e.registrationLink ? e.registrationLink.getUrl() : null,
+    start: e.startDate,
+    end: e.endDate,
+    calendar: e.calendar ? {
+        name: e.calendar.name,
+        color: e.calendar.color,
+        contrastColor: e.calendar.contrastColor,
+        lighterColor: e.calendar.lighterColor,
+    } : null,
+}))|json_encode|raw }}

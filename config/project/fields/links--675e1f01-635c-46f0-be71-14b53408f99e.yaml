@@ -1,0 +1,32 @@
+columnSuffix: null
+handle: links
+instructions: null
+name: 'Footer Menu - Links'
+searchable: false
+settings:
+  createButtonLabel: 'Add Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 303da495-a768-4997-85ff-e5a093fa53d8 # Link
+        -
+          - handle
+          - link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

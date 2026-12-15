@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: orange
+description: null
+fieldLayouts:
+  d1d43fbe-b49e-4b35-be59-366069aaf544:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-02T21:36:15+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 92c2c542-c87a-4d7f-9b3a-a7b0d4cc72ba # Advertisements - Two-Ad Row - Link Two - Image
+            handle: image
+            instructions: "Image will crop to 5:2 ratio\r\nIdeal image size should be approximately 1200x480px"
+            label: Image
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 20f482a1-8dd5-4aa5-9e72-d3f44c893773
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-02T21:36:15+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: eb22436f-4653-453d-b651-369c0bc58910 # Advertisements - Two-Ad Row - Link One - Link Field
+            handle: linkField
+            instructions: null
+            label: 'Link Field'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 99209d87-4068-478c-a6a5-07d54ccbb442
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: d8d9fe20-6be2-4910-9e28-838f620f7b9d
+        userCondition: null
+    thumbFieldKey: null
+handle: linkOneBlock
+hasTitleField: false
+icon: link-horizontal
+name: 'Image Link'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

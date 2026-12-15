@@ -1,0 +1,129 @@
+{% if navLinks is defined and navLinks|length %}
+    {% set id = id ?? "nav" %}
+    <nav class="c-nav" id="{{id}}">
+        {% for i, link in navLinks %}
+            {% if link.url %}
+                <div class="c-nav__link" data-menu-index="{{i}}">{{ link.title }}</div>
+            {% endif %}
+        {% endfor %}
+    </nav>
+
+    <div class="c-nav-menu" data-nav="{{id}}" aria-expanded="false">
+        {# Two div containers for animating height, shadow, overflow-hidden #}
+        <div>
+            <div>
+                {# Dropdown Menu Container #}
+                <div class="c-nav-menu__container o-theme--gray">
+                    {# Category Links #}
+                    <div class="c-nav-menu__column">
+                        <div class="c-nav-menu__dynamicContent">
+                            {# Main Nav Loop #}
+                            {% for i, link in navLinks %}
+                                <div data-index="{{ i }}">
+                                    <a class="c-nav-menu__category-link" href="{{ link.url }}"><h3 class="h5 u-mb-xs">All {{ link.title }}</h3></a>
+                                    <div class="c-nav-menu__links">
+                                        {% if link.children|length %}
+                                            {% set showSubCats = link.children|reduce((ans, child) => ans or child.children|length > 0, false) %}
+
+
+                                            {# Categories loop #}
+                                            {% for link in link.children|sort((a,b) => a.title <=> b.title ) %}
+
+                                                {% if showSubCats %}
+                                                    <div class="u-mb-xs" style="max-width: 300px;">
+                                                        {# main link #}
+                                                        <a href="{{ link.url }}" class="o-link c-nav-menu__parent-link u-mb-xxs">
+                                                            <strong>{{ link.title }}</strong>
+                                                        </a>
+
+                                                        {# SubCategories #}
+                                                        {% for link in link.children|sort((a,b) => a.title <=> b.title ) %}
+                                                            {% if link.url %}
+                                                                <a href="{{ link.url }}" class="o-link">{{ link.title }}</a>
+                                                            {% endif %}
+                                                        {% endfor %}
+
+                                                    </div>
+                                                    
+                                                {% else %}
+                                                    {# Just display the link, no sub categories #}
+                                                    {% if link.url %}
+                                                        <a href="{{ link.url }}" class="o-link">{{ link.title }}</a>
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {# Featured Products #}
+                    <div class="c-nav-menu__column">
+                        <h3 class="h5">Featured Products</h3>
+                        <div class="c-nav-menu__featured">
+                            <div class="c-nav-menu__dynamicContent">
+                                {% for i, link in navLinks %}
+                                    <div data-index="{{ i }}">
+
+                                        {# override featured products #}
+                                        {% set featuredProducts = link.categoryFeaturedProducts.with(['productFeaturedImage']).all() %}
+
+                                        {# If less than two, fill remaining spots with global featured products #}
+                                        {% if featuredProducts|length < 2 %}
+
+                                            {# Don't duplicate override products #}
+                                            {% set omitIds = featuredProducts|length > 0 ? 'and, not ' ~ featuredProducts|column('id')|join(', not ') : null %}
+
+                                            {# Merge global featured products related to category, up to two #}
+                                            {% set featuredProducts = featuredProducts|merge(
+                                                productSettings.featuredProducts
+                                                .productType(link)
+                                                .id(omitIds)
+                                                .with(['productFeaturedImage'])
+                                                .limit(2 - featuredProducts|length)
+                                            ) %}
+                                        
+                                        {% endif %}
+                                        
+
+                                        {% if featuredProducts|length %}
+
+                                            {% for product in featuredProducts %}
+                                                <div class="u-mt-sm">
+                                                    {% include "_components/product-listing" with {
+                                                        sizes: "125px",
+                                                    } %}
+                                                </div>
+                                            {% endfor %}
+                                        
+                                        {% endif %}
+
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Contact Info #}
+                    <div class="c-nav-menu__column o-theme--gray-dark">
+                        <div class="c-nav-menu__contact">
+                            <h2>Need help? We’re happy to help you find what you’re looking for.</h2>
+                            <div class="o-tag-group">
+                                {# {% if 'phone' in component.contactInfo %} #}
+                                    {% include "_partials/phone" with {classes: "o-tag o-theme--black"} %}
+                                {# {% endif %} #}
+                                {# {% if 'email' in component.contactInfo %} #}
+                                    {% include "_partials/email" with {classes: "o-tag o-theme--black"} %}
+                                {# {% endif %} #}
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+    
+            </div>
+
+        </div>
+    </div>
+{% endif %}

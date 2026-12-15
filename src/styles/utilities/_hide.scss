@@ -1,0 +1,40 @@
+// ==========================================================================
+// CORE/UTILITIES/HIDE
+// ==========================================================================
+
+
+.u-hide {
+  @include responsivize() {
+    display: none !important;
+  }
+}
+
+.u-hide-print {
+  @media print {
+    display: none;
+  }
+}
+
+
+.u-hide-visually {
+  @include responsivize() {
+    visibility: hidden !important;
+  }
+}
+
+
+// Hides an element visually while keeping it available to screen readers.
+// Use for content that should be announced but not shown (e.g. a page <h1>,
+// icon-button labels). Unlike .u-hide / .u-hide-visually, this does NOT
+// remove the element from the accessibility tree.
+.u-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

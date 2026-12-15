@@ -1,0 +1,30 @@
+fieldLayouts:
+  104abf4e-5108-4796-8baa-1eb40f6f4b05:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d665125c-2b48-4929-af89-c1e5f7344408 # Hero Image
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7338a8fa-c4b5-495a-b84e-fb7fac6f354a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Defaults
+        uid: 6d236c6d-059b-41d9-b779-39777a79158e
+        userCondition: null
+    thumbFieldKey: null
+handle: techTopics
+name: 'Tech Topics'
+sortOrder: 8

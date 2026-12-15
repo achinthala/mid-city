@@ -1,0 +1,38 @@
+columnSuffix: null
+handle: maintenanceGraphic
+instructions: null
+name: 'Maintenance Graphic'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+    - pdf
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  defaultUploadLocationSubpath: /maintenance
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: false
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  restrictedLocationSubpath: null
+  selectionLabel: 'Select an Image'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  targetSiteId: null
+  validateRelatedElements: true
+  viewMode: thumbs
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets

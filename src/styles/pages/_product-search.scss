@@ -1,0 +1,43 @@
+#product-search {
+    .o-page__header {
+
+        @include mq($until: tablet) {
+            display: block;
+        }
+
+        @include mq($until: mobile-lg) {
+            margin-bottom: 25px !important;
+        }
+
+        > h1 + div {
+            white-space: nowrap;
+            margin-left: 10px;
+
+            @include mq($until: tablet) {
+                margin-left: 0px;
+                margin-top: 15px;
+                text-align: right;
+            }
+
+            .o-select {
+                margin-left: 20px;
+
+                @include mq($until: desktop) {
+                    margin-left: 15px;
+                }
+
+                @include mq($until: tablet) {
+                    --select-border-radius: 3px;
+                    --select-color: #{color(gray, dark)};
+                    --select-border-color: #{color(gray, border)};
+                    --select-icon-color: currentColor;
+                    --select-box-padding: 7px;
+                    --select-option-padding: 7px;
+                    --select-dropdown-padding: 5px 2px;
+
+                    margin-left: 10px;
+                }
+            }
+        }
+    }
+}

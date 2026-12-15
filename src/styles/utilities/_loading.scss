@@ -1,0 +1,39 @@
+// ==========================================================================
+// CORE/UTILITIES/LOADING
+// ==========================================================================
+
+
+.u-loading {
+  position: relative;
+  color: transparent !important;
+
+  & > * {
+    opacity: 0;
+  }
+
+  &:after {
+    animation: spinAround 500ms infinite linear;
+    border: 2px solid #dbdbdb;
+    border-radius: 290486px;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 1em;
+    width: 1em;
+    transform-origin: center center;
+  }
+}
+
+@keyframes spinAround {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(359deg);
+  }
+}

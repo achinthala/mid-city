@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  5d90341d-f9b8-47c8-a543-cd8dd05bf531:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:47:20+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 63d59890-c692-42df-8498-2e1e9a1007ae # Pricing Units - Unit
+            handle: null
+            instructions: null
+            label: Unit
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3240d4cf-2b48-433c-940d-f3a57487360a
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-03T15:47:20+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 551f6c47-de81-47cb-816e-2f288b754cd4 # Pricing Units - Qty
+            handle: null
+            instructions: null
+            label: Qty
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 955354c1-9d00-40d3-8459-9ec2e8d1354f
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-03T15:47:20+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 29d29ae6-5bb1-4a24-b45b-9f1c8cd449f4 # Pricing Units - Increment
+            handle: null
+            instructions: null
+            label: Increment
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 707480c1-66c8-42c1-9cce-262fdf385e62
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: 03ff916a-cab5-4c2e-ac08-025edeb35bdd
+        userCondition: null
+    thumbFieldKey: null
+handle: pricingUnitsBlock
+hasTitleField: false
+icon: dollar-sign
+name: 'Pricing Units Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

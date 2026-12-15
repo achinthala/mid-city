@@ -1,0 +1,33 @@
+.o-product-image {
+    --border-color: #{color(gray, border-product)};
+    --aspect-ratio: 1;
+    --product-padding: calc(min(30px, 18%));
+
+    @include mq($until: mobile) {
+        --product-padding: calc(min(30px, 10%));
+    }
+
+    position: relative;
+    display: block;
+    background-color: color(white);
+    border: 1px solid var(--border-color);
+    padding-bottom: calc(var(--aspect-ratio) * 100%);
+
+    &.active {
+        --border-color: #{color(red)};
+    }
+
+    img {
+        position: absolute;
+        object-fit: contain;
+        display: block;
+        margin: auto;
+
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: calc(100% - 2 * var(--product-padding));
+        height: calc(100% - 2 * var(--product-padding));
+    }
+}

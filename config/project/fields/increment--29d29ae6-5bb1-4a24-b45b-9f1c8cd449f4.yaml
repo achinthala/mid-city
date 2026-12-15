@@ -1,0 +1,19 @@
+columnSuffix: qtjezaxv
+handle: increment
+instructions: 'Constrain the allowable quantities for purchase. Leave blank for no constraint.'
+name: 'Pricing Units - Increment'
+searchable: false
+settings:
+  decimals: 0
+  defaultValue: null
+  max: null
+  min: 0
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: null
+  suffix: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number

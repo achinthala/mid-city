@@ -1,0 +1,57 @@
+.c-image-cta-callout {
+
+    position: relative;
+    padding: 20px;
+    padding-top: 50px;
+    padding-bottom: 70px;
+
+    &__image {
+        @include fill();
+        object-fit: cover;
+    }
+
+    &__container {
+        position: relative;
+        z-index: 10;
+        width: 80%;
+        max-width: 790px;
+        margin: auto;
+
+        @include mq($until: tablet) {
+            width: 90%;
+        }
+    }
+
+    &__inner {
+        display: flex;
+        align-items: flex-start;
+
+        @include mq($until: tablet-lg) {
+            flex-direction: column;
+        }
+    }
+
+    &__content {
+        flex: 0 0 50%;
+        margin-right: 40px;
+
+        @include mq($until: tablet-lg) {
+            flex-basis: auto;
+            margin-right: 0px;
+            margin-bottom: 30px;
+        }
+    }
+
+    &__contact-info {
+        flex: 1 1 300px;
+
+        @include mq($until: tablet-lg) {
+            flex-basis: auto;
+        }
+
+        .o-tag {
+            width: 100%;
+
+        }
+    }
+}

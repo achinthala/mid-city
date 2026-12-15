@@ -1,0 +1,17 @@
+{% include [ 	
+	"/" ~ entry.section.handle ~ "/_" ~ entry.type, 
+	"/" ~ entry.section.handle ~ "/" ~ entry.slug, 
+	"/pages" ~ "/_" ~ entry.type, 
+	"/pages" ~ "/" ~ entry.slug, 
+	"/" ~ entry.slug ~ "/index", 
+	"/" ~ entry.type ~ "/index" ] 
+%}
+
+{#
+	1. section/_type
+	2. section/slug
+	3. _pages/_type
+	4. _pages/slug
+	5. slug/index
+	6. type/index
+#}

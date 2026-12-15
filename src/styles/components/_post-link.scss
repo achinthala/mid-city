@@ -1,0 +1,99 @@
+.c-post-link {
+    display: flex;
+    align-items: flex-start;
+
+    &--vertical {
+        @include mq($from: tablet) {
+            flex-direction: column;
+        }
+    }
+
+    &__image {
+        position: relative;
+        margin-right: 50px;
+        flex: 0 1 280px;
+
+        @include mq($until: tablet-lg) {
+            margin-right: 30px;
+        }
+
+        @include mq($until: mobile-lg) {
+            flex: 0 1 50%;
+            margin-right: 15px;
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+
+    &__category {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 10px 14px;
+        z-index: 10;
+        font-size: 12px;
+        font-weight: 700;
+
+        @include mq($until: mobile) {
+            display: none;
+        }
+    }
+
+    &--vertical &__image {
+        @include mq($from: tablet) {
+            align-self: stretch;
+            margin-right: 0px;
+            margin-bottom: 30px;
+            flex: 0 0 auto;
+        }
+
+        @include mq($from: tablet-lg) {
+            margin-bottom: 50px;
+        }
+    }
+
+    &__details {
+        flex: 1 1 55%;
+
+        @include mq($until: mobile) {
+            .o-eyebrow {
+                margin-bottom: 8px;
+            }
+        }
+    }
+
+    &__title {
+        display: block;
+        margin-bottom: 30px;
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            @include mq($until: tablet-lg) {
+                font-size: 20px;
+            }
+
+            @include mq($until: mobile) {
+                font-size: 16px;
+            }
+        }
+    }
+
+    &__excerpt {
+
+
+    }
+
+    &__link {
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-block;
+        margin-top: 24px;
+        color: inherit;
+    }
+}

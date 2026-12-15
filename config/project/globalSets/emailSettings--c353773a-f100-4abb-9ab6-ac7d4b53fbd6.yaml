@@ -1,0 +1,74 @@
+fieldLayouts:
+  6e66b13c-3f59-4f9f-9ddf-c9d2526ce10d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 68bda555-44e3-4149-bec3-7be7b4e91adc # Email Footer
+            handle: null
+            instructions: 'This will display at the bottom of every email sent from the mid-city website'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1e85e45a-eb77-49eb-8cf1-4bbca20326cc
+            userCondition: null
+            warning: null
+            width: 100
+        name: General
+        uid: f02993da-2442-46f9-acb6-bbac3099b1d9
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 21f1113f-1a18-40c7-a8fd-88e22915376a # Order Confirmation Note
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9bd7c775-9458-4f9f-9832-8b534fc7b44f
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Order Confirmation'
+        uid: eb970cb2-2561-4109-b1c7-423159715ef6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3d8d8b89-06c0-4449-b10e-1889e5ac7272 # Search Log Email List
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 22cb0a79-d625-46f4-93e7-72e548cb4e72
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Search Logs'
+        uid: 1a7b62bb-bec2-41b4-8102-cdbaf4fab657
+        userCondition: null
+    thumbFieldKey: null
+handle: emailSettings
+name: 'Email Settings'
+sortOrder: 5

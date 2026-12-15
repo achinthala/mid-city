@@ -1,0 +1,125 @@
+.o-tag {
+    --tag-pad-y: 14px;
+    --tag-pad-x: 16px;
+    --tag-icon-spacing: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    border-radius: $border-radius;
+    padding: var(--tag-pad-y) var(--tag-pad-x);
+    max-width: var(--tag-max-width, 100%);
+    font-size: 12px;
+    text-decoration: none;
+    position: relative;
+
+
+    &--sm {
+        --tag-pad-y: 10px;
+        --tag-pad-x: 10px;
+        --tag-icon-spacing: 5px;
+    }
+
+    &:is(a):hover {
+        text-decoration: underline;
+    }
+
+    > svg {
+        flex: 0 0 auto;
+        margin-right: var(--tag-icon-spacing);
+        width: 20px;
+        height: 20px;
+
+        path {
+            fill: var(--icon-color);
+        }
+    }
+
+
+    > &__div {
+        line-height: 1.4;
+        
+        h4, h5 {
+            font-size: inherit;
+            line-height: inherit;
+        }
+    }
+
+    @mixin activeAvailability {
+        display: block;
+        box-shadow: 0px 4px 3px rgba(0,0,0,0.2);
+    }
+
+    .c-branch-availability {
+        display: none;
+        position: absolute;
+        top: calc(100% - #{$border-radius});
+        left: 0;
+        min-width: 100%;
+        z-index: 100;
+        background-color: inherit;
+        font-weight: 400;
+        font-size: 11px;
+        border-radius: 0 0 $border-radius $border-radius;
+        text-align: center;
+
+        &.active {
+            @include activeAvailability;
+        }
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            top: #{$border-radius - 1px};
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            opacity: 0.5;
+        }
+    }
+
+    @media (hover: hover) {
+        &:hover .c-branch-availability {
+            @include activeAvailability;
+        }
+    }
+}
+
+.o-tag-group {
+    --tag-gap: 10px;
+    --tag-margin: calc(0.5 * var(--tag-gap));
+    --tag-max-width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    margin: calc(-1 * var(--tag-margin));
+
+    &--inline, &--row{
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    &--no-pad {
+        // Set for o-tag--sm.
+        // Add additional settings if needed for larger tags.
+        // 10px pad-x plus 2 px for svg padding = 12px
+        margin-left: calc(-1 * var(--tag-margin) - 12px);
+        margin-right: calc(-1 * var(--tag-margin) - 12px);
+    }
+
+    &--row {
+        width: 100%;
+        &, & > .o-tag {
+            flex: 1 1 auto;
+        }
+
+        > .o-tag {
+            justify-content: center;
+        }
+    }
+
+    > .o-tag {
+        margin: var(--tag-margin);
+    }
+}

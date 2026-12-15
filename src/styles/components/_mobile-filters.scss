@@ -1,0 +1,24 @@
+.c-mobile-filters {
+    display: flex;
+    overflow-x: scroll;
+    padding: 10px 0px;
+    margin: -5px 0px;
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+    
+
+    > * {
+        white-space: nowrap;
+
+        &:not(:first-child) {
+            margin-left: 10px;
+        }
+    }
+
+}

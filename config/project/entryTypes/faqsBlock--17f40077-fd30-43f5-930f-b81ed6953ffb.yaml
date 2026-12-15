@@ -1,0 +1,90 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  57b04b63-8d7f-424c-b81d-90a579c1ea9d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d294c0d6-0e13-4693-8d60-8ef31338ce7a # FAQs - Category
+            handle: category
+            instructions: null
+            label: Category
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5ae29fcd-8667-4b98-81be-af5244f5163a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b0650f2a-b519-4a71-9f1d-4903e24b64a8 # FAQs - Description
+            handle: description
+            instructions: null
+            label: Description
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1cda83b6-8d25-4cd0-a923-3bff5a3c6dd8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 07304f31-26db-496d-883d-7bc5eb43c836 # FAQs - Icon
+            handle: icon
+            instructions: null
+            label: Icon
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ff3ad763-517a-4b7c-b974-27b310dc5cbe
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 86e40978-bae3-418e-8c61-cefa6fc7886c # FAQs - Questions
+            handle: null
+            instructions: null
+            label: Questions
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a5ab1fc5-2f86-4baf-9fe3-22d8255d8fbb
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: f042914d-86e6-4940-92bb-aadf8cb03960
+        userCondition: null
+    thumbFieldKey: null
+handle: faqsBlock
+hasTitleField: false
+icon: null
+name: 'FAQs Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

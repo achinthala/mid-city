@@ -1,0 +1,19 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Product Certifications" %}
+{% set elementType = 'modules\\midcitycommerce\\elements\\ProductPermissionTag' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Product Certifications',
+    url: url('commerce/product-certifications'),
+  },
+] %}
+
+
+{% block actionButton %}
+  {% if currentUser.can('mcc:create-product-permission-tags') %}
+    <a class="btn submit add icon" href="{{ url('commerce/product-certifications/new') }}"> {{ "New Tag"|t }}</a>
+	{% endif %}
+{% endblock %}

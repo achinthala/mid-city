@@ -1,0 +1,10 @@
+columnSuffix: wimsjjky
+handle: videoUrl
+instructions: null
+name: 'Videos - Video - Video URL'
+searchable: true
+settings:
+  url: ''
+translationKeyFormat: null
+translationMethod: none
+type: wrav\oembed\fields\OembedField

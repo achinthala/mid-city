@@ -1,0 +1,40 @@
+#my-account-page {
+    --page-gap: 20px;
+
+    @include mq($until: desktop-lg) {
+        --sidebar-size: 220px;
+    }
+
+    .o-page__main {
+        flex: 1 1 auto;
+        @include mq($until: tablet-lg) {
+            max-width: 100%;
+        }
+    }
+
+    .o-page__header {
+        margin-bottom: 30px;
+        @include mq($until: tablet-lg) {
+            margin-bottom: 15px;
+        }
+    }
+
+    .o-page__sidebar {
+        @include mq($until: tablet-lg) {
+            margin-bottom: 30px;
+            flex: 0 0 100%;
+            max-width: 100%;
+            margin-right: 0px;
+            position: static;
+            overflow: unset;
+            overflow-y: unset;
+        }
+    }
+
+    .c-sidebar > .o-select {
+        @include mq($until: mobile) {
+            width: 100%;
+            min-width: unset !important;
+        }
+    }
+}

@@ -1,0 +1,530 @@
+allowLineBreaksInTitles: false
+color: red
+description: null
+fieldLayouts:
+  dc9c9868-fb16-448c-a609-c0f49b823cbe:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1c66f66d-d180-4906-87f2-46c9d5eb1f8f # Title Override
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6f3ad76d-37cf-4cd8-ac4f-1b85a751dfa0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: 'This value is synced from Eclipse and should not be changed'
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 0bed98bd-98b3-4d56-8061-bfa0683cfacc
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5f3d015f-3fd8-48a5-b2d7-033c0473f724 # Product ID
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f48fd9fd-26e2-4231-ab58-5cf727b6b7c3
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 864f6442-0fa5-4043-8ea9-5360cff29e19 # Manufacturer
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 72d10f68-8ca1-4955-b4ac-91d2fac8b6c1
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e11eb63-0a52-4256-8707-6f6b0da2561c # Model Number
+            handle: null
+            instructions: 'Manufacturer Part Number / Model Number'
+            label: 'Model Number'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 87aee9fa-a16c-457a-a499-375b6fbace94
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 76a554f6-9621-417e-9e0a-b1886df17d57 # Model Number Additional
+            handle: null
+            instructions: 'Optional - Additional Manufacturer Part Number / Model Number'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b1c6b5d1-09e8-4670-a321-fc2b185632a9
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c338b9e0-fb15-4cc7-a955-236d41e7fda6 # UPC
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0c747c48-25f7-4d37-b677-d40a811c8656
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3be16d8d-dd72-4f50-ad35-afa202159893 # Buy Line ID
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0136c3d2-07f4-4839-a126-acb16a89e017
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9711830c-5b70-4139-8b5c-5054024c5951 # Product Description
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d7338f8f-1658-43cd-8665-3116f009a91b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6623720f-c7a9-4467-be2e-03e2d094ebee # Product Highlights
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fc024760-c28b-4e03-9d6d-aa675ae0dacc
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Basic Info'
+        uid: 9acd4dbf-5441-4277-8893-6d49bd1a67d9
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c0dc5692-c137-4dff-adb7-5ce92dbc50cf # Notice
+            handle: null
+            instructions: "Display's a Notice box under the product title"
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8b8dea86-adcd-4e89-9b6a-0024386a01cb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4c5ea55c-97d4-445e-a189-1d699b00e13d # Product Type
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3a7c3ab8-8a6e-49f3-b4af-8cd266b28963
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 24378945-fe30-4a88-b3fe-18b50c42aa69 # Keywords
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 11bb94df-b300-4c2f-b262-fa7f8780653f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e77569cf-4857-4479-a808-5b24856185f7 # Product Searchable Keywords
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7ec03c67-3dfe-4f87-af4f-bb278a3fb6df
+            userCondition:
+              class: craft\elements\conditions\users\UserCondition
+              conditionRules:
+                -
+                  class: craft\elements\conditions\users\UsernameConditionRule
+                  operator: '='
+                  uid: ad5ce7c8-50b8-4dcb-9a86-f7fe11ad5cb1
+                  value: EdenCreative
+              elementType: craft\elements\User
+              fieldContext: global
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 97e9cbef-856f-496f-afa5-5c7b29a6f201 # Search Sizes
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0f02cedb-649e-45e1-a02f-5a3cc0bb78b9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 29a0db10-c215-4a97-9891-85acc2f08ad5 # Specifications
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: af48edb6-8579-47c1-bb3e-bc1ec7a03add
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 87aaaca1-7a2f-4d2c-bf97-693e002bc0cd # Package Info
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0c3e36f8-9910-4451-94e9-b5c01db0585d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7b83b7e5-f879-4b5a-8393-6cd48d669b70 # Non Stock
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2faab3c3-503f-4b2e-9512-df34cd337d17
+            userCondition: null
+            warning: null
+            width: 100
+        name: Details
+        uid: 45126377-58e2-4423-8f49-5dfb5ac6312d
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 99f4d0f3-1fb2-439c-8af1-fd77740b6a2e # Product Featured Image
+            handle: null
+            instructions: 'This image will be used for product listings and as the initially selected image on the image details page.'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d82b3ec6-e55b-4806-b9d4-a38e60180807
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: cfb7520e-a12e-451c-a7a7-7e861fa9bf95 # Product Images
+            handle: null
+            instructions: null
+            label: 'Additional Product Images'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5c37913f-6a56-4a15-be21-09a1f33b45da
+            userCondition: null
+            warning: null
+            width: 100
+        name: Images
+        uid: 5a795076-f94f-4f6e-b02f-07bcb2801072
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ae15ea73-61d1-4f49-b862-4051f19f9ac5 # Videos
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e1ba5651-2e6a-41b8-9988-85c6648904a2
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9691abea-8f02-4408-8f6b-8c52a2427027 # Document Creator
+            handle: null
+            instructions: 'Placeholder field for importing documents. Just leave this empty.'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 64ddbf12-ca44-4c6c-bb73-096f20e0f664
+            userCondition:
+              class: craft\elements\conditions\users\UserCondition
+              conditionRules:
+                -
+                  class: craft\elements\conditions\users\EmailConditionRule
+                  operator: '='
+                  uid: 9b1b55c3-d6dc-4e11-99c2-7d6086461a0b
+                  value: developers@edencreative.co
+              elementType: craft\elements\User
+              fieldContext: global
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 92c18b41-07e5-4f9f-a0b3-1dcdf817760e # Documents
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 063419ae-3a04-442c-8ef0-5d92733cad1c
+            userCondition: null
+            warning: null
+            width: 100
+        name: Documentation
+        uid: 80982f76-707a-4ccf-8486-5c2eaa6d245b
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c8cd74f0-c964-4c88-8f36-2080466d1985 # Pricing Units
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 13c4d066-46a7-45eb-a3e3-75b958e2a4be
+            userCondition: null
+            warning: null
+            width: 100
+        name: Pricing
+        uid: 02bafd11-90a9-42af-b16a-5eefbf5c189c
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8bf5a0c4-265a-4f81-8fa1-0f6dc3b049ba # Permission Tags
+            handle: null
+            instructions: null
+            label: 'Product Restriction Groups'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f453516b-d56f-4b9e-8de6-d8707709f218
+            userCondition: null
+            warning: null
+            width: 100
+        name: Certifications
+        uid: 392c0787-1e49-4e0f-b7ed-0b3a88b887ee
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9fc09b8e-426e-4e35-9475-9536ca18b92e # Substitutes
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1392077a-a3c5-411d-a4e4-62163205e270
+            userCondition: null
+            warning: null
+            width: 100
+        name: Substitutes
+        uid: de56601a-4614-4068-9c8c-4f28074286f6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:09:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 673bb51b-1ae2-425e-b4cc-712f7b91e967 # SEO
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1fe07b89-607f-45ae-a365-1e849c14f9c1
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: bdede4e8-a9ed-4fe4-8b12-952306281513
+        userCondition: null
+    thumbFieldKey: null
+handle: products_default
+hasTitleField: true
+icon: toolbox
+name: Default
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,58 @@
+allowLineBreaksInTitles: false
+color: green
+description: null
+fieldLayouts:
+  525be268-9f0f-42c2-82a5-ac362aabd1fa:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-02T21:35:37+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2a263044-39ef-4a38-9a63-cce8b317e145 # Image Fader - Image
+            handle: image
+            instructions: null
+            label: Image
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 532980b7-e447-4637-b009-ffdac9d24fc1
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-03-02T21:35:37+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c3649c32-3f09-47cf-a75c-1dede8f8dc60 # Image Fader - Image Link
+            handle: null
+            instructions: null
+            label: 'Image Link'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5e3d2ac8-4d95-44a2-8ddd-2b3268aa09ad
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: ad32c20b-abe4-4a17-9f5e-5ffba18a1c8c
+        userCondition: null
+    thumbFieldKey: null
+handle: imageFaderBlock
+hasTitleField: false
+icon: image-landscape
+name: 'Image Link'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: policyLinks
+instructions: null
+name: 'Policy Links'
+searchable: false
+settings:
+  createButtonLabel: 'Add Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - c9e85693-b403-41aa-925f-4e0d9ca5d882 # Policy Link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

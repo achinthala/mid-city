@@ -1,0 +1,72 @@
+// ==========================================================================
+// TOOLS/SPACING
+// ==========================================================================
+
+@mixin spacing($breakpoint: null) {
+
+  @each $size, $value in $spacing-sizes {
+
+
+    .u-m-#{$size}#{$breakpoint} {
+      margin: $value !important;
+    }
+
+    .u-mx-#{$size}#{$breakpoint} {
+      margin-left: $value !important;
+      margin-right: $value !important;
+    }
+
+    .u-my-#{$size}#{$breakpoint} {
+      margin-top: $value !important;
+      margin-bottom: $value !important;
+    }
+
+    .u-mt-#{$size}#{$breakpoint} {
+      margin-top: $value !important;
+    }
+
+    .u-mb-#{$size}#{$breakpoint} {
+      margin-bottom: $value !important;
+    }
+
+    .u-ml-#{$size}#{$breakpoint} {
+      margin-left: $value !important;
+    }
+
+    .u-mr-#{$size}#{$breakpoint} {
+      margin-right: $value !important;
+    }
+
+    .u-p-#{$size}#{$breakpoint} {
+      padding: $value !important;
+    }
+
+    .u-px-#{$size}#{$breakpoint} {
+      padding-left: $value !important;
+      padding-right: $value !important;
+    }
+
+    .u-py-#{$size}#{$breakpoint} {
+      padding-top: $value !important;
+      padding-bottom: $value !important;
+    }
+
+    .u-pt-#{$size}#{$breakpoint} {
+      padding-top: $value !important;
+    }
+
+    .u-pb-#{$size}#{$breakpoint} {
+      padding-bottom: $value !important;
+    }
+
+    .u-pl-#{$size}#{$breakpoint} {
+      padding-left: $value !important;
+    }
+
+    .u-pr-#{$size}#{$breakpoint} {
+      padding-right: $value !important;
+    }
+
+  }
+
+}

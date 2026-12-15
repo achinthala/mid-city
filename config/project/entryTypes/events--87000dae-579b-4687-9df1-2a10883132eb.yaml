@@ -1,0 +1,47 @@
+allowLineBreaksInTitles: false
+color: indigo
+description: null
+fieldLayouts:
+  4077816f-49be-4650-adbe-6d8bf4dfc18a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        name: Content
+        uid: f6a189fd-8bb7-40f7-a103-a6ac5f1f3983
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:08:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 673bb51b-1ae2-425e-b4cc-712f7b91e967 # SEO
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: abae3092-646a-411d-8a50-727bec7ff8f9
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 78d8811c-eec2-4cc3-b5f9-d4abbcd501a6
+        userCondition: null
+    thumbFieldKey: null
+handle: events
+hasTitleField: false
+icon: calendar-days
+name: Events
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: '{section.name|raw}'
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

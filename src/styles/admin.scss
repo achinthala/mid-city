@@ -1,0 +1,14 @@
+@import 'admin/env-label';
+@import 'admin/non-stock';
+
+.matrixblock[data-type="imageFaderBlock"] {
+    $forest-green: #228B22;
+    --custom-bg-color: #{rgba($forest-green, 0.05)} !important;
+    --custom-text-color: #{darken($forest-green, 14%)} !important;
+    --custom-titlebar-bg-color: #{rgba($forest-green, 0.1)} !important;
+    --custom-border-color: #{rgba($forest-green, 0.25)} !important;
+
+    .cp-icon {
+        --icon-color: #{$forest-green};
+    }
+}

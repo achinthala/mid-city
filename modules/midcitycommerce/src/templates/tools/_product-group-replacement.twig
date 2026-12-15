@@ -1,0 +1,131 @@
+{% extends "commerce/_layouts/tools.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Product Group Replacement" %}
+{% set fullPageForm = true %}
+{% set submitButtonLabel = "Replace Products" %}
+
+{# {% block submitButton %}{% endblock %} #}
+
+{% set crumbs = [
+    {
+        label: 'Product Group Replacement',
+        url: url('commerce/tools/product-group-replacement'),
+    },
+] %}
+
+{% set formActions = [
+  {
+    label: 'Replace', 
+    retainScroll: true,
+    shortcut: false,
+  },
+] %}
+
+{% block content %}
+    <style>
+        .update-field-container {
+            display: flex;
+            gap: 20px;
+        }
+        .update-field-toggle {
+            padding-top: 18px;
+        }
+    </style>
+
+    {# Have the form submit to tools/save controller action #}
+    {{ actionInput('commerce/admin/tools/bulk-replace-product-group-items') }}
+
+    <h3 style="font-size:18px;margin:15px 0px 35px;">Product Groups: Product Replacement</h3>
+
+    <div class="flex-fields">
+
+        <div class="field width-25">
+            {{ forms.elementSelectField({
+                label: "Original Product",
+                id: "itemId",
+                name: "itemId",
+                elements: data.originalProduct ?? [],
+                elementType: "craft\\elements\\Entry",
+                sources: [productSource],
+                selectionLabel: "Select Product",
+                limit: 1,
+                required: true,
+                errors: errors.itemId ?? null
+            }) }}
+        </div>
+
+        <div class="field width-25">
+            {{ forms.elementSelectField({
+                label: "Replacement Product",
+                id: "replacementItemId",
+                name: "replacementItemId",
+                elements: data.replacementProduct ?? [],
+                elementType: "craft\\elements\\Entry",
+                sources: [productSource],
+                selectionLabel: "Select Product",
+                limit: 1,
+                required: true,
+                errors: errors.replacementItemId ?? null
+            }) }}
+        </div>
+
+    </div>
+
+    <div style="margin-top: 30px;">
+        <p>NOTE: The email fields below are not yet functional. Emails will not be sent to users.</p>
+        {{
+            forms.lightswitchField({
+                label: "Send Email Notification",
+                id: "sendEmail",
+                name: "sendEmail",
+                on: data.emailSent ?? false,
+                disabled: true,
+            })
+        }}
+        {{
+            forms.textareaField({
+                label: "Email Body",
+                instructions: "Only applies if 'Send Email Notification' is enabled. An automatic message will be generated, detailing the original product, replacement product, and affected product groups. If this field is filled, it will be appended to the automatic message.",
+                id: "emailBody",
+                name: "emailBody",
+                value: data.emailBody ?? '',
+                errors: errors.emailBody ?? null,
+                disabled: true,
+            })
+        }}
+    </div>
+
+    {% if data.results.message is defined %}
+        <div style="margin-bottom: 16px"></div>
+        <div class="notice">
+            {{ data.results.message }}
+        </div>
+    {% endif %}
+
+
+    <div style="margin-bottom: 40px"></div>
+
+    {% set linkAttributes = {
+        class: [
+            'formsubmit btn submit',
+        ],
+        data: {
+            action: 'commerce/admin/tools/bulk-replace-product-group-items',
+            confirm: 'Do you want to replace the original product with the replacement product in all product groups?',
+        },
+    } %}
+
+
+    <a {{ attr(linkAttributes) }}>Replace Products</a>
+  
+<script>
+    // always clear query on load
+    (function() {
+        const url = new URL(window.location.href);
+        url.search = ''; // Clear the query string
+        window.history.replaceState(null, '', url.toString());
+    })();
+</script>
+  
+{% endblock %}

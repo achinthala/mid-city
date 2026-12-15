@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: productHighlights
+instructions: null
+name: 'Product Highlights'
+searchable: false
+settings:
+  createButtonLabel: 'New Highlight'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 56873341-5477-4266-80f0-98c8cc2b793d # Highlight
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

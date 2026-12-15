@@ -1,0 +1,26 @@
+columnSuffix: null
+handle: questionsCallout
+instructions: 'This global callout will display on the product details page, with documentation and videos.'
+name: 'Questions Callout'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - f4f58446-d134-4261-a8af-281790687c2c # Questions Callout Block
+  includeTableView: false
+  maxEntries: 1
+  minEntries: 1
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

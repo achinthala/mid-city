@@ -1,0 +1,44 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  35a547d9-b9f5-45f1-9c30-01da572ef1f8:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:fb3190c9-9be4-4f53-9d1f-abfe61c4f94d'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 772b9eda-0c77-405a-8e4c-a6d5c6050d43 # Blocks - Embed - Code
+            handle: null
+            instructions: null
+            label: Code
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fb3190c9-9be4-4f53-9d1f-abfe61c4f94d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: f996a60e-29a3-4333-86d8-9705ce2f931e
+        userCondition: null
+    thumbFieldKey: null
+handle: embed2
+hasTitleField: false
+icon: null
+name: Embed
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

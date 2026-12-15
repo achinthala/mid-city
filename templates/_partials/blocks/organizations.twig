@@ -1,0 +1,13 @@
+{% import "_macros/_images" as images %}
+
+{% if block.headline %}
+	<h2 class="h1 u-text-center u-mb-lg">{{ block.headline }}</h2>
+{% endif %}
+
+{% if block.organizations.count() > 0 %}
+	<div class="o-grid o-grid--lg" data-cols="5" style="--grid-item-min-width: 150px;">
+		{% for org in block.organizations.all() %}
+			<a class="c-organization-link" href="{{ org.linkField.getUrl() }}" target="_blank" aria-label="{{ org.linkField.getText() }}" {# Reduce padding for extra wide image ratios #} {% if org.logo.one().height / org.logo.one().width < 0.6 %}style="--logo-padding: 10%;"{% endif %} > {{ images.foreground(org.logo.one(), 'Organization', { sizes: "200px", } ) }} </a>
+		{% endfor %}
+	</div>
+{% endif %}

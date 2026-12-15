@@ -1,0 +1,13 @@
+columnSuffix: eewhteti
+handle: maintenanceMode
+instructions: 'Turn on to disable the website for all non-admin users. The admin panel will remain active.'
+name: 'Maintenance Mode'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

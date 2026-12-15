@@ -1,0 +1,94 @@
+{% extends "_layouts/email-default.twig" %}
+
+{% block content %}
+    <div>
+        <h1 style="margin-bottom: 15px">Search Logs Report</h1>
+        <p>Attached are the search logs from {{ logDate ?? ('YESTERDAY'|date("F j, Y")) }}</p>
+
+        <strong>Summary:</strong>
+        <table class="table" style="max-width: 300px">
+            <tr>
+                <td>Page Searches:</td>
+                <td>{{ searchData.total_page }}</td>
+            </tr>
+            <tr>
+                <td>Searchbar Searches:</td>
+                <td>{{ searchData.total_searchbar }}</td>
+            </tr>
+            <tr>
+                <td><strong>Total Searches:</strong></td>
+                <td><strong>{{ searchData.total }}</strong></td>
+            </tr>
+            {% if searchData.no_result_searches is defined %}
+                <tr>
+                    <td><strong>No Result Searches:</strong></td>
+                    <td><strong>{{ searchData.no_result_searches|length }}</strong></td>
+                </tr>
+            {% endif %}
+        </table>
+
+
+        {% if searchData.word_count is defined and searchData.word_count|length > 0 %}
+
+            <div style="margin-top: 30px;">
+                <h4>Most Common Words:</h4>
+                <p>
+                    <ul>
+                        {% for row in searchData.word_count[:20] %}
+                            <li>{{ row.key }}: {{ row.value }}</li>
+                        {% endfor %}
+                    </ul>
+                </p>
+            </div>
+            
+        {% endif %}
+
+        {% if searchData.no_result_searches is defined and searchData.no_result_searches|length > 0 %}
+            <div style="margin-top: 30px;">
+                <h4>No Result Searches:</h4>
+                <p>
+                    <ul>
+                        {% for query in searchData.no_result_searches %}
+                            <li>{{ query }}</li>
+                        {% endfor %}
+                    </ul>
+                </p>
+            </div>
+        {% endif %}
+
+
+        {% if searchData.user_searches is defined and searchData.user_searches|length > 0 %}
+            <div style="margin-top: 30px;">
+                <h4>Top "no results" users:</h4>
+
+                {% set sortedUserData = searchData.user_searches|values|sort((a, b) => b.no_result_searches <=> a.no_result_searches)|slice(0, 10) %}
+                <table class="table" style="max-width: 800px">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Customer ID</th>
+                            <th>No Result Searches</th>
+                            <th>Total Page Searches</th>
+                        </tr>
+                    </thead>
+
+                    {% for row in sortedUserData %}
+                        <tr>
+                            <th>{{ row.username }}</th>
+                            <td>{{ row.user.full_name }}</td>
+                            <td>{{ row.user.customer_account_id }}</td>
+                            <td><strong>{{ row.no_result_searches|length }}</strong></td>
+                            <td>{{ row.page_searches }}</td>
+                        </tr>
+                    {% endfor %}
+                    
+                </table>
+            </div>
+        {% endif %}
+
+        {# <p>
+            Most Common Searches:
+        </p> #}
+    </div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% set data = {
+    cols: cols ?? 3,
+    maxCols: maxCols ?? 3,
+    products: craft.products.productsResource(products ?? []),
+    tagTheme: tagTheme ?? null,
+    display: display ?? 'details',
+} %}
+
+<div data-vue-props>{{ data|json_encode|raw }}</div>

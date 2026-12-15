@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: faqs
+instructions: null
+name: FAQs
+searchable: true
+settings:
+  createButtonLabel: 'New FAQs Block'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 17f40077-fd30-43f5-930f-b81ed6953ffb # FAQs Block
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

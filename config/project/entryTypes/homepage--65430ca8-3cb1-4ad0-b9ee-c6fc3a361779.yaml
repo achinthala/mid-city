@@ -1,0 +1,172 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  2a2fd3a2-e953-42bc-9d96-ecd0a449828e:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 536c4762-bbb2-4ffe-9253-4fc6895f4cc8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 94a7a4e2-2e18-46c4-bd21-f46e07ddd293 # Image Fader
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 76d4f74d-4937-4054-b2f2-07b188d837a0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0f8c7cd0-a7bb-4b2e-8cee-84f484e892fd # Content Blocks
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 15e05f29-aa58-4caa-acbe-d445120a21b7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2d24f981-eee8-4443-977d-009a8d9aba4d # Product Category Selector
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7f4512af-5988-43f7-840d-ab50ce3683c9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 059664f2-bc19-4101-b4ab-f7b523a0c946 # Advertisements
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 36aab027-1ccf-47e8-a3fe-438718584609
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1f6cf049-ec80-4f73-8ca2-f99bb2937053 # Featured Products
+            handle: null
+            instructions: 'Leave blank to pull from global featured products (recommended)'
+            label: 'Featured Products'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5065ca5f-1546-4387-ab0d-b949a4d9ee17
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f7c20958-3c53-4a8d-b935-fc47f9bb10a5 # Homepage CTA Section
+            handle: null
+            instructions: null
+            label: 'CTA Section'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9070d612-046d-48d2-b11f-e301b98ae484
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 55aa3be9-0170-4464-92a3-35e734acc084
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:20:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 673bb51b-1ae2-425e-b4cc-712f7b91e967 # SEO
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f6d081db-acf8-4ab0-b4c2-b06b421ad6fe
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 79b94e29-2bf9-4ee0-94da-e0af2c151aff
+        userCondition: null
+    thumbFieldKey: null
+handle: homepage
+hasTitleField: true
+icon: house-window
+name: Homepage
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

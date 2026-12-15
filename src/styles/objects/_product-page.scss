@@ -1,0 +1,214 @@
+.o-product-page {
+    &__overview {
+        display: flex;
+        justify-content: space-between;
+
+        @include mq($until: tablet) {
+            display: block;
+        }
+    }
+
+    &__images {
+        flex: 1 1 40%;
+        margin-right: 70px;
+        max-width: 660px;
+
+        @include mq($until: desktop) {
+            margin-right: 40px;
+        }
+
+        &.is-sticky {
+            position: sticky;
+            align-self: flex-start;
+            top: calc(var(--mc-header-height) + 15px);
+
+            @include mq($from: desktop) {
+                flex: 0 1 calc(min(45%, 100dvh - var(--mc-header-height) + 50px));
+            }
+
+            @include mq($from: tablet-lg, $until: desktop) {
+                flex: 0 1 calc(100dvh - var(--mc-header-height) - 60px);
+            }
+            @include mq($from: tablet, $until: tablet-lg) {
+                flex: 0 1 calc(100dvh - var(--mc-header-height) - 5a0px);
+            }
+
+
+            .c-product-images__featured {
+
+                @include mq($from: desktop) {
+                    max-width: calc(100dvh - var(--mc-header-height) - 20px);
+                }
+    
+                @include mq($from: tablet-lg, $until: desktop) {
+                    max-width: calc(100dvh - var(--mc-header-height) - 110px);
+                }
+                @include mq($from: tablet, $until: tablet-lg) {
+                    max-width: calc(100dvh - var(--mc-header-height) - 85px);
+                }
+            }
+
+        }
+    }
+
+    &__basic-info {
+        max-width: 700px;
+
+        @include mq($from: tablet) {
+            flex: 1 0 50%;
+            min-width: 400px;
+        }
+
+        @include mq($from: desktop) {
+            flex: 1 0 44%;
+        }
+    }
+
+    &__id {
+        font-size: 14px;
+        color: color(gray, medium);
+    }
+
+    &__details {
+        display: flex;
+
+        @include mq($until: tablet-lg) {
+            display: block;
+        }
+
+        > div {
+            flex: 1 1 50%;
+
+            &:first-child {
+                margin-right: 100px;
+
+                @include mq($until: tablet-lg) {
+                    margin-right: 0px;
+                    margin-bottom: 50px;
+                }
+            }
+        }
+
+        p {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .o-callout {
+            
+            table {
+                display: inline-block;
+                font-size: 14px;
+                line-height: 1.5;
+                // color: var(--color-2);
+    
+                td {
+                    padding-bottom: 5px;
+                    &:not(:last-child) {
+                        padding-right: 30px;
+                    }
+                }
+            }
+
+            .o-tag-group:not(.o-tag-group--no-pad) {
+                @include mq($from: mobile-lg, $until: tablet-lg) {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    grid-gap: 10px;
+                }
+            }
+        }
+    }
+}
+
+
+// ======================================================= //
+// ================  OLD COLUMN SPACING:  ================ //
+// ======================================================= //
+
+
+// .o-product-page {
+//     &__overview {
+//         display: flex;
+
+//         @include mq($until: tablet) {
+//             display: block;
+//         }
+//     }
+
+//     &__images {
+//         flex: 1 1 auto;
+//         margin-right: 70px;
+//         max-width: 660px;
+
+//         @include mq($until: tablet-lg) {
+//             margin-right: 40px;
+//         }
+//     }
+
+//     &__basic-info {
+
+//         @include mq($from: tablet) {
+//             flex: 0 0 40%;
+//             min-width: 400px;
+//         }
+//     }
+
+//     &__id {
+//         font-size: 14px;
+//         color: color(gray, text-light);
+//     }
+
+//     &__details {
+//         display: flex;
+
+//         @include mq($until: tablet-lg) {
+//             display: block;
+//         }
+
+//         > div {
+//             flex: 1 1 50%;
+
+//             &:first-child {
+//                 margin-right: 100px;
+
+//                 @include mq($until: tablet-lg) {
+//                     margin-right: 0px;
+//                     margin-bottom: 50px;
+//                 }
+//             }
+//         }
+
+//         p {
+//             font-size: 14px;
+//             font-weight: 400;
+//             line-height: 1.5;
+//         }
+
+//         .o-callout {
+            
+//             table {
+//                 display: inline-block;
+//                 font-size: 14px;
+//                 line-height: 1.5;
+//                 // color: var(--color-2);
+    
+//                 td {
+//                     padding-bottom: 5px;
+//                     &:not(:last-child) {
+//                         padding-right: 30px;
+//                     }
+//                 }
+//             }
+
+//             .o-tag-group:not(.o-tag-group--no-pad) {
+//                 @include mq($from: mobile-lg, $until: tablet-lg) {
+//                     display: grid;
+//                     grid-template-columns: 1fr 1fr;
+//                     grid-gap: 10px;
+//                 }
+//             }
+//         }
+//     }
+// }

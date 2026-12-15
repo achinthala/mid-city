@@ -1,0 +1,29 @@
+columnSuffix: nlptonxb
+handle: buttons
+instructions: null
+name: 'Blocks - Button Group - Buttons'
+searchable: true
+settings:
+  createButtonLabel: 'New Button'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 860497d8-d560-4b7d-83c2-1e35127b7ca8 # Button
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

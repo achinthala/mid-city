@@ -1,0 +1,42 @@
+{% extends "_layouts/page.twig" %}
+
+{% block pageTop %}
+    {% if entry.useHeroSection %}
+        {% set heroImage = entry.hero.one() ? entry.hero.one().image.one() : null %}
+        {% set heroTitle = entry.hero.one() ? entry.hero.one().titleOverride :  null %}
+        {% include "_components/hero" with {
+            image: heroImage ?? techTopics.heroImage.one(),
+            title: heroTitle ?? entry.title,
+        } %}
+
+    {% endif %}
+{% endblock %}
+
+{% block main %}
+    {% set lastBg = null %}
+    {% for section in entry.pageBuilder %}
+        <section class="o-section o-theme--{{ section.background }}">
+            <div class="o-wrapper{% if not section.wideWrapper %} o-wrapper--desktop-sm{% endif %}">
+                {% include "_partials/blocks" with {
+                    dividers: section.dividers,
+                    blocks: section.blocks
+                } %}
+            </div>
+        </section>
+        {% set lastBg = section.background %}
+    {% endfor %}
+
+    {% if entry.useGlobalCtaBlock %}
+        {% if lastBg == 'white' %}
+            <div class="o-wrapper">
+                <div class="o-section--divider"></div>
+            </div>
+        {% endif %}
+        <section class="o-section o-theme--white">
+            <div class="o-wrapper">
+                {% include "_components/imageCta" %}
+            </div>
+        </section>
+    {% endif %}
+
+{% endblock %}

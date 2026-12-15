@@ -1,0 +1,78 @@
+.o-section {
+    --section-padding: 50px;
+    --section-z-index: 1;
+
+    padding-top: var(--section-padding);
+    padding-bottom: var(--section-padding);
+    position: relative;
+    z-index: var(--section-z-index);
+
+    @include mq($until: tablet-lg) {
+        --section-padding: 35px;
+    }
+
+    &--xs {
+        --section-padding: 15px;
+
+        @include mq($until: tablet-lg) {
+            --section-padding: 10px;
+        }
+    }
+
+    &--sm {
+        --section-padding: 30px;
+
+
+        @include mq($until: tablet-lg) {
+            --section-padding: 20px;
+        }
+    }
+
+    &--lg {
+        --section-padding: 100px;
+
+
+        @include mq($until: tablet-lg) {
+            --section-padding: 60px;
+        }
+    }
+
+    &--cover {
+        // cover other sections
+        --section-z-index: 2;
+    }
+
+    &--no-pad {
+        --section-padding: 0px;
+        border: 1px solid transparent;
+        margin: -1px;
+    }
+
+    &--image {
+        --section-padding: 80px;
+    }
+
+    &__bg {
+        @include fill();
+        z-index: -1;
+
+        img {
+            @include fill();
+            object-fit: cover;
+        }
+
+        &::after {
+            content: "";
+            display: block;
+            @include fill();
+            background-color: black;
+            opacity: 0.35;
+        }
+
+    }
+
+    &--divider {
+        --section-padding: 0px;
+        border-bottom: 1px solid color(gray, light);
+    }
+}

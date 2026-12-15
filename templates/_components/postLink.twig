@@ -1,0 +1,42 @@
+{% import "_macros/_images" as images %}
+{% import "_macros/_helpers" as helpers %}
+
+{% set component = {
+    withExcerpt: withExcerpt ?? false,
+} %}
+
+
+{% if post is defined %}
+    <div class="c-post-link{% if not component.withExcerpt %} c-post-link--vertical{% endif %}">
+        <div class="c-post-link__image">
+            {{
+                images.foreground(post.featuredImage.one(), 'FeaturedImage', {
+                    sizes: "280px",
+                })
+            }}
+            {% if post.techTopicsCategory.one() %}
+                <div class="c-post-link__category o-theme--gray-dark">{{ post.techTopicsCategory.one().title }}</div>
+            {% endif %}
+        </div>
+        <div class="c-post-link__details">
+            <span class="o-eyebrow">{{ post.postDate|date("F j, Y") }}</span>
+            <a class="c-post-link__title" href="{{ post.url }}"><h2>{{ post.title }}</h2></a>
+            {% if component.withExcerpt %}
+                <div class="c-post-link__exerpt">
+                    <div class="c-rte c-rte--sm">
+                        {% if post.excerpt %}
+                            {{ post.excerpt|raw }}
+                        {% else %}
+                            <p>
+                                {{ helpers.formatExcerpt(seomatic.helper.extractTextFromField(post.postContent), 600) }}
+                            </p>
+                        {% endif %}
+                        
+                    </div>
+                </div>
+                <a class="c-post-link__link" href="{{ post.url }}">Read Full Post</a>
+            {% endif %}
+        </div>
+    </div>
+
+{% endif %}

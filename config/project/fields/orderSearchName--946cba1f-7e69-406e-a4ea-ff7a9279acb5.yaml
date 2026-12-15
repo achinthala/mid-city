@@ -1,0 +1,66 @@
+columnSuffix: cvzldojt
+handle: orderSearchName
+instructions: null
+name: 'Order Search Name'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Bid
+        -
+          - value
+          - Bid
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Cancelled
+        -
+          - value
+          - Cancelled
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Complete
+        -
+          - value
+          - Complete
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Invoiced
+        -
+          - value
+          - Invoiced
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Open Order'
+        -
+          - value
+          - 'Open Order'
+        -
+          - default
+          - '1'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

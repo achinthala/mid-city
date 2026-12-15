@@ -1,0 +1,280 @@
+{% import "_macros/_helpers" as helpers %}
+
+{% if generation.customerAccount %}
+    {% set homeBranch = generation.customerAccount.storeSelector.one() %}
+{% else %}
+    {# default home branch #}
+    {% set homeBranch = craft.entries({
+        section: 'stores',
+        warehouseId: 1
+    }).one() %}
+{% endif %}
+
+{% set shipBranch = craft.entries({
+    section: 'stores',
+    warehouseId: generation.shipBranch
+}).one() %}
+
+{% set descriptionColWidth = generation.orderType == 'Invoice' ? 4 : 3 %}
+{% set includeStatusCol = generation.orderType != 'Invoice' %}
+
+
+{# Get Available QTY for Bids #}
+{% set productInventory = {} %}
+{% if generation.orderType == 'Bid' and generation.lineItems|length < 50 %}
+    {% set productData = craft.eclipseProducts.loadProducts(
+        generation.lineItems|map(line => line.productId),
+        ['qty']
+    ) %}
+    {% for data in productData %}
+        {# have to make key non-numeric #}
+        {% set productInventory = productInventory|merge({
+            ( "_" ~ data.productId|string ) : data.total
+        }) %}
+    {% endfor %}
+{% endif %}
+
+<div class="c-invoice">
+
+    {# TODO - invoice paid date based on payments (will need to import) #}
+    <div class="c-invoice__logo">
+        {{ svg("@webroot/assets/images/logo.svg") }}
+    </div>
+
+    <div class="u-text-right">
+        <h1 class="c-invoice__title">{{ generation.orderType == "Order" ? "Acknowledgement" : generation.orderType }}</h1>
+    </div>
+
+    <div class="c-invoice__row u-mb-sm">
+        <strong class="c-invoice__address">
+            {# payment address #}
+            {{ shipBranch.title }}<br>{{ shipBranch.address.multiline() }}
+        </strong>
+        <table class="c-invoice__table" style="min-width: 220px;">
+            <tbody>
+                <tr>
+                    <th width="50%">{{ generation.orderType }} Date</th>
+                    <th width="50%">{{ generation.orderType }} Number</th>
+                </tr>
+                <tr>
+                    <td align="center">{{ (generation.orderType == 'Invoice' ? generation.invoiceDate : generation.orderDate)|date("m/d/Y") }}</td>
+                    <td align="center"><strong>{{ generation.refNumber }}</strong></td>
+                </tr>
+                <tr>
+                    {% set orderToLabels = {
+                        Bid: 'Attention Of:',
+                        Invoice: 'Please Remit Payment To:',
+                        Order: 'Order To:'
+                    } %}
+                    <th colspan="2">{{ orderToLabels[generation.orderType] }}</th>
+                </tr>
+                <tr>
+                    {% if generation.orderType == 'Bid' %}
+                        <td colspan="2" align="center"><br><strong>Mid-City Supply Co., Inc.</strong><br><br><br></td>
+                    {% else %}
+                        <td colspan="2" align="center">{{ homeBranch.title }}<br>{{ homeBranch.address.multiline() }}</td>
+                    {% endif %}
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <table class="u-mb-sm" style="width: 100%;" cellspacint="5">
+        <tbody>
+            <tr>
+                <td style="vertical-align: top;">
+                    <strong>Shipping Address:</strong><br>
+                    {{ generation.shipToName }}<br>
+                    {% for line in generation.shippingAddress.multiline %}
+                        {{ line }}<br>
+                    {% endfor %}
+                    <br>
+                </td>
+                <td style="vertical-align: top;">
+                    <strong>{{ generation.orderType == "Bid" ? "Bid To" : "Company Address" }}:</strong><br>
+                    {% if generation.customerAccount %}
+                        {{ generation.customerAccount.title }}<br>
+                        {{ generation.customerAccount.billingAddress.multiline() }}<br>
+                    {% endif %}
+                    <br>
+                </td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">
+                    <strong>Ship Branch:</strong><br>
+                    {% set shipBranch = craft.entries({
+                        section: 'stores',
+                        warehouseId: generation.shipBranch
+                    }).one() %}
+                    {% if shipBranch %}
+                        <span>{{ shipBranch.title }}</span>
+                    {% endif %}
+                </td>
+                <td style="vertical-align: top;">
+                    <strong>Ordered By:</strong><br>
+                    {{ generation.orderedBy }}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="c-invoice__table u-mb-sm" style="width: 100%">
+        <tbody>
+            <tr>
+                <th colspan="2">Customer Number</th>
+                <th colspan="2">Purchase Order Number</th>
+                {# TODO - just keep this standard? #}
+                <th colspan="2" style="width: 27%">{{ generation.releaseNumber ? "Release Number" : "Order Number"}}</th> 
+                <th colspan="2">Salesperson</th>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">{{ generation.billToId }}</td>
+                <td colspan="2" align="center">{{ generation.poNumber }}</td>
+                <td colspan="2" align="center">{{ generation.releaseNumber ?: generation.eclipseOid }} </td>
+                <td colspan="2" align="center">{{ generation.salesperson }}</td>
+            </tr>
+            <tr>
+                <th colspan="2">Terms</th>
+                <th colspan="2">Ship Via</th>
+                <th colspan="2">Writer</th>
+                {% if generation.orderType == "Invoice" %}
+                    <th colspan="1">Ship Date</th>
+                    <th colspan="1">Order Date</th>
+                {% else %}
+                    <th colspan="2">{% if generation.orderType == "Order" %}Ship Date{% endif %}</th>
+                {% endif %}
+            </tr>
+            <tr>
+                <td colspan="2" align="center">{{ generation.terms }}</td>
+                <td colspan="2" align="center">{{ generation.shipVia }}</td> {# TODO check this! "no-ship" option? #}
+                <td colspan="2" align="center">{{ generation.writer}} </td>
+
+                {% if generation.orderType == "Invoice" %}
+                    <td colspan="1" align="center">{% if generation.shipDate %}{{ generation.shipDate|date("m/d/Y") }}{% endif %}</td>
+                    <td colspan="1" align="center">{% if generation.orderDate %}{{ generation.orderDate|date("m/d/Y") }}{% endif %}</td>
+                {% else %}
+                    <td colspan="2" align="center">{{ (generation.orderType == "Order" and  generation.shipDate) ? generation.shipDate|date("m/d/Y") : "" }}</td>
+                {% endif %}
+            </tr>
+
+            {% if generation.lineItems|length %}
+                <tr>
+                    <th style="width: 10%">Ordered</th>
+                    <th style="width: 10%">{{ generation.orderType == "Invoice" ? "Shipped" : "Ship" }}</th>
+                    <th colspan="{{ descriptionColWidth }}">Product Description</th>
+                    {% if includeStatusCol %}
+                        <th style="width: 12%">{{ generation.orderType == 'Bid' ? 'Availability' : 'Status' }}</th> {# TODO this is optional #}
+                    {% endif %}
+                    <th>Net Unit Price</th>
+                    <th>Net Amount</th>
+                </tr>
+            {% endif %}
+            {% for line in generation.lineItems %}
+                {% set statusColValue = line.isOpen ? "Open" : "Shipped" %}
+                {% if generation.orderType == 'Bid' %}
+                    {# TODO get available quantity of product #}
+                    {% set statusColValue = (productInventory["_" ~ line.productId] ?? "N/A") %}
+                {% endif %}
+                <tr>
+                    <td align="right">{{ line.qty }} {{ line.unit }}</td>
+                    <td align="right">{{ line.qtyShipped }} {{ line.unit }}</td>
+                    <td colspan="{{ descriptionColWidth }}">
+                        {{ line.description}}
+                        {% if line.note is not empty %}
+                            <br><em>Note: {{ line.note }}</em>
+                        {% endif %}
+                        {% set lineSerials = line.serialNumbers ?? [] %}
+                        {% if lineSerials|length %}
+                            <br><strong>Serial #{{ lineSerials|length > 1 ? 's' : '' }}:</strong>
+                            {{ lineSerials|join(', ') }}
+                        {% endif %}
+                    </td>
+                    {% if includeStatusCol %}
+                        <td align="center">{{ statusColValue }}</td>
+                    {% endif %}
+                    <td align="right">{{ helpers.formatCurrency( line.price ) }}{% if line.unit %} / {{ line.unit }}{% endif %}</td>
+                    <td align="right">{{ helpers.formatCurrency( line.total ) }}</td>
+                </tr>
+                
+            {% endfor %}
+            <tr>
+                <td colspan="6" rowspan="5"> {# TODO rowspan changes based on which of the below to show #}
+                    {% if generation.order and generation.order.comments %}
+                        <strong>Order Comments:</strong><br>
+                        {{ generation.order.comments|raw }}
+                        <br><br>
+                    {% endif %}
+
+                    <strong>Shipping Instructions:</strong>
+                    {% if generation.shippingInstructions %}
+                        <br>
+                        {{ generation.shippingInstructions|striptags('<br><p>')|raw }}
+                    {% endif %}
+                    <br><br>
+
+                    {% if generation.discountIsAvailable and generation.balanceDue > 0 %}
+                        <strong>If paid by {{ generation.discountDate|date("m/d/Y") }} you may deduct ${{ generation.discount|abs|number_format(2) }}</strong>
+                        <br><br>
+                    {% endif %}
+
+                    {% if generation.paymentDate %}
+                        <strong>Invoice paid on {{ generation.paymentDate|date("m/d/Y") }}</strong>
+                        <br><br>
+                    {% elseif generation.balanceDue %}
+                        {% if generation.balanceDue not in [generation.total, generation.total - generation.discount] %}
+                            <strong>Remaining Balance: {{ helpers.formatCurrency( generation.balanceDue ) }}</strong>
+                            <br><br>
+                        {% endif %}
+                        {% if generation.invoiceDueDate %}
+                            <strong>Invoice is due by {{ generation.invoiceDueDate|date("m/d/Y") }}</strong>
+                            <br><br>
+                        {% endif %}
+                    {% elseif generation.balanceDue == 0 and generation.balanceDue is not null %}
+                        <strong>This has been fully paid.</strong>
+                        <br><br>
+                    {% endif %}
+
+                    <div class="c-invoice__notes">
+                        <strong style="font-size: 11px">Notes:</strong><br>
+                        {{ invoices.invoiceNotes.one()[generation.orderType]|striptags('<br><p><strong><em><a>')|raw }}
+                    </div>
+
+                </td>
+                <td style="vertical-align: bottom"><strong>Subtotal</strong></td>
+                <td style="vertical-align: bottom" align="right"><strong>{{ helpers.formatCurrency( generation.subtotal ) }}</strong></td>
+            </tr>
+            {% if generation.totalShipping %}
+                <tr>
+                    <td style="vertical-align: bottom"><strong>Freight</strong></td>
+                    <td style="vertical-align: bottom" align="right"><strong>{{ helpers.formatCurrency( generation.totalShipping ) }}</strong></td>
+                </tr>
+            {% endif %}
+            <tr>
+                <td style="vertical-align: bottom"><strong>Tax</strong></td>
+                <td style="vertical-align: bottom" align="right"><strong>{{ helpers.formatCurrency( generation.totalTax ) }}</strong></td>
+            </tr>
+            {% if generation.discountIsAvailable  %}
+                <tr>
+                    <td style="vertical-align: bottom"><strong>Discount</strong></td>
+                    <td style="vertical-align: bottom" align="right"><strong>{{ helpers.formatCurrency( generation.discount ) }}</strong></td>
+                </tr>
+            {% endif %}
+            <tr>
+                <td style="width: 12%"><strong>Total</strong></td>
+                <td style="width: 12%" align="right"><strong>{{ helpers.formatCurrency( generation.total ) }}</strong></td>
+            </tr>
+            {# <tr class="collapse u-print-only">
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr> #}
+        </tbody>
+    </table>
+
+</div>

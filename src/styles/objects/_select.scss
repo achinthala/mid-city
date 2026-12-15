@@ -1,0 +1,234 @@
+.o-select {
+    --select-bg: #{color(white)};
+    --select-color: #{color(black)};
+    --select-border-color: #{color(black)};
+    --select-focus-color: #{color(red)};
+    --select-icon-color: #{color(red)};
+    --select-border-radius: 0px;
+    --select-box-padding: 14px;
+    --select-dropdown-padding: 10px;
+    --select-option-padding: 10px 12px;
+    --select-arrow-spacing: 10px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--select-box-padding);
+    border: 1px solid var(--select-border-color);
+    background-color: var(--select-bg);
+    color: var(--select-color);
+    font-size: 14px;
+    border-radius: var(--select-border-radius);
+
+    @include mq($until: mobile-lg) {
+        --select-box-padding: 8px 10px;
+    }
+
+    &--light {
+        --select-border-color: #{color(gray, border)};
+        --select-color: #{color(gray, medium)};
+        --select-label-font-weight: 600;
+    }
+
+    &--rounded {
+        --select-border-radius: #{$border-radius};
+    }
+
+    &--sm {
+        --select-box-padding: 8px 10px;
+        --select-dropdown-padding: 8px;
+        --select-option-padding: 8px 10px;
+    }
+
+    &--input {
+        --select-box-padding: 15px 20px;
+        --select-border-radius: #{$border-radius};
+        --select-border-color: var(--border-color, var(--theme-color));
+        font-size: 12px;
+
+        @include mq($until: mobile-lg) {
+            --select-box-padding: 8px 10px;
+        }
+    }
+
+    &.disabled {
+        --select-color: #{color(gray, text-light)};
+        --select-bg: #{color(gray, light)};
+        cursor: not-allowed;
+
+        * {
+            cursor: inherit;
+        }
+    }
+
+    &.open {
+        border-radius: var(--select-border-radius) var(--select-border-radius) 0px 0px;
+        // box-shadow: 0px 8px 8px rgba(0, 0, 0, 0.1);
+    }
+
+
+    &:focus {
+        outline: 1px solid var(--select-focus-color);
+        border-color: var(--select-focus-color);
+
+        &.open {
+            outline: none;
+        }
+    }
+
+    &__label,
+    &__short-label {
+        cursor: default;
+        font-weight: var(--select-label-font-weight, 400);
+        white-space: nowrap;
+        overflow: hidden;
+    }
+
+    &__short-label {
+        display: none;
+    }
+
+    &__arrow {
+        margin-left: var(--select-arrow-spacing);
+
+        svg {
+            height: 0.5em;
+            width: 15px;
+            transition: transform 0.2s;
+            outline: none;
+
+            path {
+                fill: var(--select-icon-color);
+            }
+        }
+    }
+
+    &.open &__arrow {
+        svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__options {
+        visibility: hidden;
+        padding: var(--select-dropdown-padding);
+        padding-top: 4px;
+        background-color: color(white);
+        border: 1px solid var(--select-border-color);
+        border-top: 0px;
+        border-radius: 0px 0px var(--select-border-radius) var(--select-border-radius);
+        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1),
+            0px 8px 8px rgba(0, 0, 0, 0.1);
+
+        position: absolute;
+        top: 100%;
+        left: -1px;
+        right: -1px;
+        min-width: max-content;
+        max-height: 350px;
+        overflow-y: scroll;
+        z-index: z-index(select-dropdown);
+
+        width: calc(100% + 2px);
+
+
+        // &::-webkit-scrollbar {
+        //     width: 10px;
+
+        //     &-track {}
+
+        //     &-thumb {
+        //         background-color: color(red);
+        //         border-radius: 5px;
+        //     }
+        // }
+    }
+
+    &.open &__options {
+        visibility: visible;
+    }
+
+
+
+    &__option {
+        @include buttonReset();
+        display: flex;
+        width: 100%;
+        text-align: left;
+        justify-content: flex-start;
+        align-items: center;
+        padding: var(--select-option-padding);
+        border-radius: var(--select-border-radius);
+        cursor: pointer;
+
+        svg path {
+            fill: currentColor;
+        }
+
+        &:hover, &:focus {
+            background-color: color(gray, hover);
+            outline: none;
+        }
+
+        &.selected {
+            font-weight: bold;
+        }
+
+        &.disabled, &[disabled] {
+            color: color(gray, text-light);
+            cursor: default;
+        }
+    }
+
+    &__option-input {
+        --btn-size: 20px;
+        --btn-font-size: 16px;
+        position: relative;
+
+        input {
+            width: 100%;
+            padding: 10px calc(12px + var(--btn-size)) 10px 12px;
+            border-radius: var(--select-border-radius);
+            border: 1px solid var(--select-border-color);
+
+            &::placeholder {
+                color: inherit;
+                font-weight: 700;
+                transform: translateX(-8px);
+            }
+
+            &:placeholder-shown {
+                cursor: pointer;
+                border: 1px solid transparent;
+            }
+
+            &:focus {
+                cursor: text;
+                border-color: var(--select-border-color);
+
+                &::placeholder {
+                    color: transparent;
+                }
+            }
+        }
+
+        button {
+            @include buttonReset();
+            position: absolute;
+            top: 50%;
+            right: 6px;
+            transform: translateY(-50%);
+            height: var(--btn-size);
+            width: var(--btn-size);
+            font-size: var(--btn-font-size);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: color(green);
+            color: color(white);
+            font-weight: 700;
+            border-radius: 2px;
+        }
+    }
+}

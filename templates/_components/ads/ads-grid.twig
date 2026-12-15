@@ -1,0 +1,5 @@
+<div class="o-mid-city-ads">
+    {% for row in entry.advertisements.all() %}
+        {% include "_components/ads/" ~ row.type %}
+    {% endfor %}
+</div>

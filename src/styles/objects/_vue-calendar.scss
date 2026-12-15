@@ -1,0 +1,27 @@
+.dp__main,
+.dp__menu,
+.dp__input {
+
+    &.o-vue-calendar {
+        --dp-primary-color: #{color(red)};
+        --dp-primary-disabled-color: #{rgba(color(red), 0.5)};
+        font-family: inherit;
+
+        .dp__selection_preview,
+        .dp__action_buttons {
+            font-size: 0.9em;
+        }
+
+        .dp__select {
+            color: var(--dp-primary-color);
+            
+            &:disabled {
+                color: var(--dp-primary-disabled-color);
+            }
+        }
+
+        .dp__icon {
+            color: var(--dp-primary-color);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{% extends "_layouts/page.twig" %}
+
+{% block main %}
+    {# Setup SEO #}
+    {% do seomatic.helper.loadMetadataForUri('homepage') %}
+    {% do seomatic.meta.seoTitle("500 Server Error") %}
+
+
+    <section class="o-section o-section--xl o-theme--white">
+        <div class="o-wrapper">
+            <div class="c-rte">
+                <h1 class="u-mb-sm">500 - Server Error</h1>
+                <p>Oops, our servers experienced an error.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,17 @@
+
+{% set products = block.products.all() %}
+
+{% if block.headline %}
+    <h2 class="u-mb-md u-text-center">{{ block.headline }}</h2>
+{% endif %}
+
+{% if products|length %}
+
+    <div data-product-slider-vue>
+        {% include "_partials/vue-props/product-list-data" with {
+            products,
+            cols: 4,
+            display: 'price',
+        } %}
+    </div>
+{% endif %}

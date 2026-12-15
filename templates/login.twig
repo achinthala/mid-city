@@ -1,0 +1,25 @@
+{% extends "_layouts/page.twig" %}
+
+{% block main %}
+<section class="o-section o-theme--white">
+  <div class="o-wrapper o-wrapper--sm">
+    <div style="margin: auto; max-width: 600px;">
+      <form method="post" class="c-sign-in__form" accept-charset="UTF-8">
+        {{ csrfInput() }}
+        {{ actionInput('users/login') }}
+
+
+        <input class="o-input u-mb-xxs" type="text" name="loginName" placeholder="Username" :value="rememberedUsername" autocomplete="username" required>
+        <input class="o-input" type="password" name="password" placeholder="Password" required>
+
+        <button class="o-btn o-btn--corners u-mb-sm u-mt-sm" type="submit">Log In</button>
+
+        {% if errorMessage is defined %}
+          <p class="u-text-red">{{ errorMessage }}</p>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

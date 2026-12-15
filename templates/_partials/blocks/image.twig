@@ -1,0 +1,9 @@
+{% import "_macros/_images" as images %}
+
+{% if block.image.one() %}
+    {{
+        images.foreground(block.image.one(), "FullImage", {
+            classes: "o-image o-image--full"
+        })
+    }}
+{% endif %}

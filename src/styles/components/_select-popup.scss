@@ -1,0 +1,86 @@
+.c-select-popup {
+    --select-bg: #{color(white)};
+    --select-color: #{color(gray, dark)};
+    --select-border-color: #{color(gray, border)};
+    --select-focus-color: #{color(red)};
+    --select-icon-color: currentColor;
+    --select-border-radius: 3px;
+    --select-box-padding: 7px;
+
+    .o-wrapper {
+        --wrapper-max-width: 560px;
+    }
+
+
+    &__btn {
+        @include buttonReset;
+        padding: var(--select-box-padding);
+        border: 1px solid var(--select-border-color);
+        background-color: var(--select-bg);
+        color: var(--select-color);
+        font-size: 14px;
+        border-radius: var(--select-border-radius);
+
+        &.selected {
+            --select-bg: #{color(red)};
+            --select-color: #{color(white)};
+        }
+
+        svg {
+            width: 0.7em;
+            height: auto;
+            margin-left: 0.5em;
+            display: inline-block;
+
+            path {
+                fill: var(--select-icon-color, #{color(red)});
+            }
+        }
+    }
+
+    &__popup {
+        visibility: hidden;
+        position: fixed;
+        z-index: z-index(popup);
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        transform: translateY(100%);
+        transition: visibility 0.4s, transform 0.4s;
+        overflow: hidden;
+
+        border-top: 2px solid color(red);
+
+        &.active {
+            transform: translateY(0%);
+            visibility: visible;
+            transition: visibility 0s, transform 0.4s;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 0px;
+        padding-right: 10px;
+        max-height: calc(min(90vh, 600px, 98vh - var(--mc-header-height)));
+        max-height: calc(min(90dvh, 600px, 98dvh - var(--mc-header-height)));
+    }
+
+    &__options {
+        overflow-y: scroll;
+    }
+
+    &__pageFilter {
+        @include pageFilter(#{z-index(popup) - 1});
+    }
+
+    &__headline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0px;
+        border-bottom: 1px solid color(gray, border);
+    }
+
+}

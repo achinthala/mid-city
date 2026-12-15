@@ -1,0 +1,140 @@
+allowLineBreaksInTitles: false
+color: green
+description: null
+fieldLayouts:
+  d9c96786-b86c-4314-a1bb-2380eef5a4fa:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: f4629485-c1ec-45f8-9a51-04312a7f66f7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b48ff2c1-a5d9-42ff-b094-214773f35b15 # Warehouse ID
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2562cb3e-cadd-40c2-b486-4b891d9e318d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0c81f63d-b946-4cc6-b22e-4faa428a96a3 # Address
+            handle: null
+            instructions: null
+            label: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2298344b-d1e7-42f3-b32c-5732a831e3f2
+            userCondition: null
+            warning: null
+            width: 100
+        name: Basic
+        uid: 13846a1e-4dbd-4188-8d1e-158bf3216fb9
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: de858b40-df40-4109-b675-37315244e5e5 # Store Details
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 86208e80-d3c9-418a-a738-29ae4e39e321
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 23c5cfc5-05c2-4e63-bfa8-541dec845d4b # Manager
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a7919de8-b09f-48aa-8ca6-a60e6f595bf4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T14:11:48+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 88098a8f-4b74-4440-bba7-ee8e4bce5a8a # Ship Via Selector
+            handle: null
+            instructions: null
+            label: 'Default Ship Via'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2f7d4d67-35b9-4a54-ad1c-bb2b20abcc29
+            userCondition: null
+            warning: null
+            width: 100
+        name: Details
+        uid: 1a2a51a5-5150-44a4-a89f-d14b870846b7
+        userCondition: null
+    thumbFieldKey: null
+handle: stores_default
+hasTitleField: true
+icon: store
+name: Default
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

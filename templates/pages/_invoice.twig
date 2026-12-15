@@ -1,0 +1,31 @@
+{% extends '_layouts/invoice' %}
+
+{% block content %}
+
+    {% set generation = craft.orderGenerations.getOrderGenerationById(generationId) %}
+
+    <div class="o-wrapper o-wrapper--no-print">
+        {% if not currentUser or not currentUser.can('mcc:view-order-history') %}
+            {% redirect '/' %}
+        {% elseif not generation %}
+            <h1 class="u-p-md u-text-center">Invoice not found</h1>
+        {% else %}
+
+            {# SET PERMISSIONS #}
+            {% set canViewInvoice = (
+                currentUser.can('mcc:view-customer-orders') or 
+                (currentUser.customerAccount.one() and currentUser.customerAccount.one().eclipse_id == generation.billToId)
+            ) %}
+
+            {% if canViewInvoice %}
+                <div class="u-py-xxs">
+                    {% include "_components/invoice" %}
+                </div>
+            {% else %}
+                <h1 class="u-p-md u-text-center">ERROR: access denied</h1>
+            {% endif %}
+            
+        {% endif %}
+    </div>
+
+{% endblock %}

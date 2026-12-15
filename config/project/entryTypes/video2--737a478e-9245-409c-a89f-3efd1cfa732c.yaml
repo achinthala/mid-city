@@ -1,0 +1,42 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  dd728892-701e-42ae-bf5e-707ba1daa6f2:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:02:25+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b1c943e5-6643-4943-8eba-d17895ad70b9 # Blocks - Video - Video Url
+            handle: videoUrl
+            instructions: null
+            label: 'Video Url'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 353450e8-006b-4c53-a5ca-0d416ecd10c1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 3a4997c5-88a9-484c-8be8-5906e0a7ad85
+        userCondition: null
+    thumbFieldKey: null
+handle: video2
+hasTitleField: false
+icon: circle-play
+name: Video
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

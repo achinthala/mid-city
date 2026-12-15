@@ -1,0 +1,5 @@
+{% set data = {
+    csrfTokenName: craft.app.config.general.csrfTokenName,
+    csrfTokenValue: craft.app.request.csrfToken,
+} %}
+<div data-vue-props>{{ data|json_encode|raw}}</div>

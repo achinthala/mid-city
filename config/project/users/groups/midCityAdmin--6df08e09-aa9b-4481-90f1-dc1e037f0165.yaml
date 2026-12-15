@@ -1,0 +1,173 @@
+description: null
+handle: midCityAdmin
+name: 'Mid-City Admin'
+permissions:
+  - accesscp
+  - accesscpwhensystemisoff
+  - accessplugin-calendar
+  - accessplugin-feed-me
+  - accessplugin-formie
+  - accessplugin-retour
+  - accessplugin-seomatic
+  - accessplugin-sherlock
+  - accesssitewhensystemisoff
+  - administrateusers
+  - 'assignusergroup:1496e655-a3bb-4b35-a6f5-07217e513638' # Eclipse Admin
+  - 'assignusergroup:6df08e09-aa9b-4481-90f1-dc1e037f0165' # Mid-City Admin
+  - 'assignusergroup:fcaa7bb7-f897-431b-ab58-e04cdbfbcc8a' # Content Admin
+  - assignuserpermissions
+  - calendar-createcalendars
+  - calendar-deletecalendars
+  - calendar-editcalendars
+  - calendar-managecalendars
+  - calendar-manageevents
+  - 'calendar-manageeventsfor:325d4abf-5068-4139-9c86-29df6ecf4c50' # Training
+  - 'calendar-manageeventsfor:5290bbe1-4010-484c-af05-b6c36ac38259' # Events
+  - 'calendar-manageeventsfor:all'
+  - calendar-settings
+  - 'changeauthorforpeerentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'changeauthorforpeerentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'changeauthorforpeerentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'changeauthorforpeerentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - create-customer-accounts
+  - 'createentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'createentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'createentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'createentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'createfolders:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - delete-customer-accounts
+  - 'deleteassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'deletecategories:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'deletecategories:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'deleteentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'deleteentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'deleteentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'deleteentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'deletepeerassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'deletepeercategorydrafts:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'deletepeercategorydrafts:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'deletepeerentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'deletepeerentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'deletepeerentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'deletepeerentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'deletepeerentrydrafts:268b1897-fcbd-4295-8b9a-9e0e71cff5dd' # Events
+  - 'deletepeerentrydrafts:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'deletepeerentrydrafts:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'deletepeerentrydrafts:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'deletepeerentrydrafts:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - deleteusers
+  - 'editglobalset:09945b0c-79b6-4919-850e-2da1f6e456b3' # Global Components
+  - 'editglobalset:73d3b001-eb8e-4c74-90ea-3f6cf6f41586' # Products
+  - 'editglobalset:912f965d-dd0b-4c09-ab79-cdedeef58fc8' # Invoices
+  - 'editglobalset:96b6ebaf-a95c-4a01-b89e-f36106e1be26' # Tech Topics
+  - 'editglobalset:a3163f90-56db-4b91-b296-4c9e7c082e30' # Footer
+  - 'editglobalset:a4b8fc31-bdc1-45c4-9d80-45cadf9d398c' # Header
+  - 'editglobalset:c353773a-f100-4abb-9ab6-ac7d4b53fbd6' # Email Settings
+  - 'editglobalset:f110b277-6787-4ea8-8fdf-8c42e8f5a8e4' # Site Settings
+  - 'editimages:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'editpeerimages:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - editusers
+  - impersonateusers
+  - 'mcc:create-customer-orders'
+  - 'mcc:create-product-permission-tags'
+  - 'mcc:customer-orders'
+  - 'mcc:delete-product-permission-tags'
+  - 'mcc:edit-shipping-info'
+  - 'mcc:manage-order-statuses'
+  - 'mcc:manage-ship-vias'
+  - 'mcc:product-bulk-edit'
+  - 'mcc:product-group-replacement'
+  - 'mcc:save-product-permission-tags'
+  - 'mcc:submit-orders'
+  - 'mcc:tools'
+  - 'mcc:view-account-inquiry'
+  - 'mcc:view-customer-orders'
+  - 'mcc:view-order-history'
+  - 'mcc:view-order-statuses'
+  - 'mcc:view-product-permission-tags'
+  - 'mcc:view-product-prices'
+  - 'mcc:view-ship-vias'
+  - moderateusers
+  - registerusers
+  - 'replacefiles:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'replacepeerfiles:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'retour:dashboard'
+  - 'retour:redirects'
+  - 'retour:shortlinks'
+  - save-customer-accounts
+  - 'saveassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'savecategories:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'savecategories:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'saveentries:268b1897-fcbd-4295-8b9a-9e0e71cff5dd' # Events
+  - 'saveentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'saveentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'saveentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'saveentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'savepeerassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'savepeercategorydrafts:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'savepeercategorydrafts:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'savepeerentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'savepeerentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'savepeerentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'savepeerentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'savepeerentrydrafts:268b1897-fcbd-4295-8b9a-9e0e71cff5dd' # Events
+  - 'savepeerentrydrafts:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'savepeerentrydrafts:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'savepeerentrydrafts:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'savepeerentrydrafts:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'seomatic:content-meta'
+  - 'seomatic:content-meta:facebook'
+  - 'seomatic:content-meta:general'
+  - 'seomatic:content-meta:sitemap'
+  - 'seomatic:content-meta:twitter'
+  - 'seomatic:dashboard'
+  - 'seomatic:global-meta'
+  - 'seomatic:global-meta:ads'
+  - 'seomatic:global-meta:facebook'
+  - 'seomatic:global-meta:general'
+  - 'seomatic:global-meta:humans'
+  - 'seomatic:global-meta:robots'
+  - 'seomatic:global-meta:security'
+  - 'seomatic:global-meta:twitter'
+  - 'seomatic:plugin-settings'
+  - 'seomatic:site-settings'
+  - 'seomatic:site-settings:creator'
+  - 'seomatic:site-settings:identity'
+  - 'seomatic:site-settings:miscellaneous'
+  - 'seomatic:site-settings:sitemap'
+  - 'seomatic:site-settings:social'
+  - 'seomatic:tracking-scripts'
+  - 'seomatic:tracking-scripts:facebookpixel'
+  - 'seomatic:tracking-scripts:fathom'
+  - 'seomatic:tracking-scripts:googleanalytics'
+  - 'seomatic:tracking-scripts:googletagmanager'
+  - 'seomatic:tracking-scripts:gtag'
+  - 'seomatic:tracking-scripts:hubspot'
+  - 'seomatic:tracking-scripts:linkedininsight'
+  - 'seomatic:tracking-scripts:matomo'
+  - 'seomatic:tracking-scripts:pinteresttag'
+  - 'seomatic:tracking-scripts:plausible'
+  - view-customer-accounts
+  - 'viewassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'viewassets:e690a679-8866-4f88-acb0-520a0cde0398' # Private
+  - 'viewcategories:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'viewcategories:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'viewentries:268b1897-fcbd-4295-8b9a-9e0e71cff5dd' # Events
+  - 'viewentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'viewentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'viewentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'viewentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'viewpeerassets:7edc7bf5-ad0f-4dd7-bfbb-6789e07e8238' # General Images
+  - 'viewpeerassets:e690a679-8866-4f88-acb0-520a0cde0398' # Private
+  - 'viewpeercategorydrafts:7921031a-1357-4433-83cf-c29bdca87b08' # Tech Topics
+  - 'viewpeercategorydrafts:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  - 'viewpeerentries:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'viewpeerentries:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'viewpeerentries:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'viewpeerentries:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - 'viewpeerentrydrafts:268b1897-fcbd-4295-8b9a-9e0e71cff5dd' # Events
+  - 'viewpeerentrydrafts:3e2fd1aa-d581-4bc3-bbd6-53d1936b2c50' # Products
+  - 'viewpeerentrydrafts:4d58555f-c575-4afb-afb2-7ac84fa9ecfa' # Stores
+  - 'viewpeerentrydrafts:793d1cc5-871b-4cab-9326-b45c027fde2c' # Pages
+  - 'viewpeerentrydrafts:c199feed-17c4-46f0-9cd6-a47d812a11d5' # Tech Topics
+  - viewusers

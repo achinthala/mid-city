@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  31523b06-8528-47ab-af5c-e47a7931a78a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f9f4ce4-1dcf-4528-8c63-8c6e539f621c # Contact Info - Address
+            handle: address
+            instructions: null
+            label: Address
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8705b65c-1500-4118-9604-c05378eececb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6ac22c81-e4d4-432c-8edd-725d19b99c3f # Contact Info - Phone
+            handle: null
+            instructions: null
+            label: Phone
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e60a8135-5791-42da-8f90-4d6c78e303e8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0302e25d-b8ec-4188-8a74-5c293f6272e9 # Contact Info - Email
+            handle: null
+            instructions: null
+            label: Email
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c8158071-b6de-455b-8987-3b0c568cdc52
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 6cb34e14-c334-40e2-a278-9b85ab4795c6
+        userCondition: null
+    thumbFieldKey: null
+handle: contactInfoBlock
+hasTitleField: false
+icon: null
+name: 'Contact Info Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

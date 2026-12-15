@@ -1,0 +1,49 @@
+{# {% extends "_components/fieldtypes/elementfieldsettings.twig" %} #}
+
+{% import '_includes/forms.twig' as forms %}
+
+
+
+    {# {% block viewModeField %} #}
+        {# {{ field.getViewModeFieldHtml()|raw }} #}
+
+
+        {{
+            forms.textField({
+                label: 'Min Groups',
+                instructions: 'The minimum number of buy line groups that may be selected',
+                id: 'minBuyLineGroups',
+                name: 'minBuyLineGroups',
+                inputType: 'number',
+                size: 2,
+                min: 0,
+                value: field.minBuyLineGroups,
+                errors: field.getErrors('minBuyLineGroups')
+            })
+        }}        
+
+        {{
+            forms.textField({
+                label: 'Max Groups',
+                instructions: 'The maximum number of buy line groups that may be selected',
+                id: 'maxBuyLineGroups',
+                name: 'maxBuyLineGroups',
+                inputType: 'number',
+                size: 2,
+                min: 0,
+                value: field.maxBuyLineGroups,
+                errors: field.getErrors('maxBuyLineGroups')
+            })
+        }}        
+
+        {{
+            forms.lightswitchField({
+                label: 'Include Individual Buy Lines',
+                instructions: 'Whether to add individual comma-separated buy-lines in addition to group selections',
+                id: 'includeIndividualBuyLines',
+                name: 'includeIndividualBuyLines',
+                on: field.includeIndividualBuyLines,
+                errors: field.getErrors('includeIndividualBuyLines'),
+            })
+        }}
+    {# {% endblock %} #}

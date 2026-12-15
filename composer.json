@@ -1,0 +1,65 @@
+{
+  "require": {
+    "craftcms/aws-s3": "2.3.2",
+    "craftcms/ckeditor": "5.11.2",
+    "craftcms/cms": "5.12.6",
+    "craftcms/feed-me": "6.19.0",
+    "doublesecretagency/craft-googlemaps": "5.5.2",
+    "flipboxfactory/saml-idp": "5.0.13",
+    "nystudio107/craft-retour": "5.0.14",
+    "nystudio107/craft-seomatic": "5.1.25",
+    "ostark/craft-async-queue": "4.0.0",
+    "phpoffice/phpspreadsheet": "^5.4.0",
+    "putyourlightson/craft-sendgrid": "3.0.0",
+    "putyourlightson/craft-sherlock": "5.4.0",
+    "solspace/craft-calendar": "5.0.34",
+    "spacecatninja/imager-x": "6.3.0",
+    "spacecatninja/imager-x-aws-storage-driver": "1.0.1",
+    "trendyminds/algolia": "^5.1.0",
+    "verbb/formie": "4.5.0",
+    "verbb/hyper": "3.3.2",
+    "verbb/super-table": "4.0.9",
+    "vlucas/phpdotenv": "^5.6.0",
+    "wamania/php-stemmer": "^3.0",
+    "wrav/oembed": "3.2.3"
+  },
+  "require-dev": {
+    "yiisoft/yii2-shell": "^2.0.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "modules\\customapi\\": "modules/customapi/src/",
+      "modules\\confirmpassword\\": "modules/confirmpassword/src/",
+      "modules\\customeraccounts\\": "modules/customeraccounts/src/",
+      "modules\\eclipse\\": "modules/eclipse/src/",
+      "modules\\midcitycommerce\\": "modules/midcitycommerce/src/",
+      "modules\\ga4purchase\\": "modules/ga4purchase/src/",
+      "modules\\algoliasearch\\": "modules/algoliasearch/src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "craftcms/plugin-installer": true,
+      "php-http/discovery": true,
+      "simplesamlphp/composer-xmlprovider-installer": true,
+      "yiisoft/yii2-composer": true
+    },
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.3"
+    }
+  },
+  "scripts": {
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ]
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://composer.craftcms.com",
+      "canonical": false
+    }
+  ]
+}

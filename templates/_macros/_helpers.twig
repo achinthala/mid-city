@@ -1,0 +1,98 @@
+
+{#
+    formatCurrency
+	Display a number as currency
+#}
+{% macro formatCurrency(price) %}{% apply spaceless %}
+
+	{% if price < 0 %}-{% endif %}${{ price|abs|number_format(2) }}
+
+{% endapply %}{% endmacro %}
+
+
+{% macro lowestVariantPrice(product) %}{% apply spaceless %}
+	{% if product.id %}
+		{% set lowestPriceVariant = craft.variants({
+		  productId: product.id,
+    	orderBy: 'price',
+		}).one() %}
+		{{ lowestPriceVariant.price|currency('USD') }}
+	{% endif %}
+{% endapply %}{% endmacro %}
+
+{% macro variantPriceRange(product) %}{% apply spaceless %}
+	{% if product.id %}
+		{% set lowestPriceVariant = craft.variants({
+		  productId: product.id,
+    	orderBy: 'price asc',
+		}).one() %}
+		{% set highestPriceVariant = craft.variants({
+		  productId: product.id,
+    	orderBy: 'price desc',
+		}).one() %}
+		{% if lowestPriceVariant.price == highestPriceVariant.price %}
+			{{ lowestPriceVariant.price|currency('USD') }}
+		{% else %}
+			{{ lowestPriceVariant.price|currency('USD') ~ ' - ' ~ highestPriceVariant.price|currency('USD') }}
+		{% endif %}
+	{% endif %}
+{% endapply %}{% endmacro %}
+
+{% macro getDiscountedUnitPrice(item) %}
+	{{ (item.price + (item.getDiscount() / item.qty))|currency('USD') }}
+{% endmacro %}
+
+
+{#
+    Format Excerpt
+    Return an excerpt with a maximum of 200 characters
+
+    Usage:
+    - Requires an excerpt and contentModules to be on an entry
+    - {{ helpers.formatExcerpt(excerpt, length) }}
+#}
+{% macro formatExcerpt(excerpt, length) %}{% apply spaceless %}
+
+  {% set length = length|length ? length : 225 %}
+
+  {{ excerpt|length > length ? excerpt|slice(0, length)|striptags ~ ' [...]' : excerpt|striptags }}
+
+{% endapply %}{% endmacro %}
+
+
+{#
+    Short String
+    Return a string with a maximum length (default = 50)
+
+    Usage:
+    - Requires a text string and optional string length
+    - {{ helpers.shortSTring(text, length) }}
+#}
+{% macro shortString(text, length) %}{% apply spaceless %}
+
+  {% set length = length|length ? length : 50 %}
+
+  {{ text|length > length ? text|slice(0, length)|striptags ~ '...' : text|striptags }}
+
+{% endapply %}{% endmacro %}
+
+
+{#
+    Format File Size
+	Return the file size of a document, showing MB or KB
+
+    Usage:
+    - Requires a number representing file size in bytes
+    - {{ helpers.formatFileSize(bytes) }}
+#}
+{% macro formatFileSize(bytes) %}{% apply spaceless %}
+
+	{% set size = bytes / 1000 %}
+	{% if size < 1000 %}
+		{{ size|round }}kb
+	{% else %}
+		{{ (size/1000)|round(1) }}mb
+	{% endif %}
+
+{% endapply %}{% endmacro %}
+

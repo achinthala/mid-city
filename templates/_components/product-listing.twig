@@ -1,0 +1,47 @@
+{% import "_macros/_images" as images %}
+{% import "_macros/_helpers" as helpers %}
+
+{% if productImage is not defined and product.productFeaturedImage is defined %}
+    {% set productImage = product.productFeaturedImage.one() %}
+{% endif %}
+
+{% set component = {
+    image: productImage ?? productSettings.productFeaturedImage.one() ?? product.image.one() ?? null,
+    title: productTitle ?? product.titleOverride ?? product.title ?? null,
+    url: productUrl ?? product.url ?? null,
+    type: type ?? 'product',
+    sizes: sizes ?? "200px",
+    listingClass: listingClass ?? "",
+} %}
+
+
+{# Set utility classes #}
+{% set titleClasses = [] %}
+{% if component.type == "category" %}
+    {% set titleClasses = ['u-text-center'] %}
+{% endif %}
+
+
+<div class="c-product-listing c-product-listing--simple {{ component.listingClass }}">
+
+
+    {% if component.url %}
+        <a class="c-product-listing__image" href="{{ component.url }}" aria-label="{{ component.title }}">
+    {% else %}
+        <div class="c-product-listing__image">
+    {% endif %}
+        <div class="o-product-image">
+            {{
+                images.foreground(component.image, 'ProductImage', {
+                    sizes: component.sizes
+                })
+            }}
+        </div>
+    {% if component.url %}</a>{% else %}</div>{% endif %}
+
+
+    {% if component.url %}<a class="c-product-listing__title-link" href="{{ component.url }}" aria-label="{{ component.title }}">{% endif %}
+        <h4 class="c-product-listing__title {{ titleClasses|join(" ") }}">{{ component.title }}</h4>
+    {% if component.url %}</a>{% endif %}
+
+</div>

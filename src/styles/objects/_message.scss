@@ -1,0 +1,101 @@
+.o-message {
+    --message-color: currentColor;
+    padding: 5px 0px 0px;
+    line-height: 1.1;
+    font-size: 14px;
+    white-space: break-spaces;
+    color: var(--message-color);
+
+    ul {
+        padding-left: 5px;
+        
+        li {
+            padding-left: 5px;
+            line-height: 1.5;
+            
+            &::marker {
+                content: "-"
+            }
+        }
+    }
+
+    &--success {
+        --message-color: #{color(green)};
+        --message-bg: #{rgba(color(green), 0.3)};
+    }
+
+    &--error {
+        --message-color: #{color(red)};
+        --message-bg: #{rgba(color(red), 0.3)};
+    }
+
+    &--info {
+        --message-color: #{color(blue, info)};
+        --message-bg: #{rgba(color(blue, info), 0.3)};
+    }
+
+    &--warning {
+        --message-color: #{color(yellow, gold)};
+        --message-bubble-text-color: #{color(gray, dark)};
+        --message-bg: #{color(yellow, gold)};
+    }
+
+    &--bubble {
+        display: inline-block;
+        position: relative;
+        color: var(--message-bubble-text-color, var(--message-color));
+        background-color: var(--message-bg);
+        border-radius: $border-radius;
+        padding: 14px 38px 14px 20px;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+
+    &--closeButton {
+        --btn-size: 18px;
+        --btn-x-size: 12px;
+        --btn-bg: var(--message-bubble-text-color, var(--message-color));
+        --btn-color: var(--message-color);
+
+        display: block;
+        border: none;
+        outline: none;
+        background-color: var(--btn-bg);
+        border-radius: 50%;
+
+        width: var(--btn-size);
+        height: var(--btn-size);
+        position: absolute;
+        top: 10px;
+        right: 10px;
+
+        cursor: pointer;
+        
+        transition: opacity 0.2s;
+        
+        &:hover {
+            opacity: 0.75;
+        }
+
+        &::before,
+        &::after {
+            content: "";
+            display: block;
+            background-color: var(--btn-color);
+            width: var(--btn-x-size);
+            height: 1px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(var(--tRotate));
+        }
+
+        &::before {
+            --tRotate: 45deg;
+        }
+
+        &::after {
+            --tRotate: -45deg;
+        }
+    }
+}

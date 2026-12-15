@@ -1,0 +1,13 @@
+{% set classes = classes ?? "" %}
+
+{% set contactInfo = siteSettings.contactInfo.one() %}
+{% if contactInfo and contactInfo.email %}
+    <a
+        class="{{ classes }}"
+        href="mailto:{{ contactInfo.email }}"
+    >
+        {{ svg('@webroot/assets/images/icons/email.svg') }}
+        <span>{{ contactInfo.email }}</span>
+    </a>
+
+{% endif %}

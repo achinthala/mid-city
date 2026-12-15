@@ -1,0 +1,32 @@
+columnSuffix: null
+handle: searchLogEmailList
+instructions: null
+name: 'Search Log Email List'
+searchable: false
+settings:
+  addRowLabel: 'Add an Email'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Email
+            -
+              - handle
+              - email
+            -
+              - width
+              - ''
+            -
+              - type
+              - email
+  defaults: null
+  maxRows: null
+  minRows: null
+  staticRows: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table

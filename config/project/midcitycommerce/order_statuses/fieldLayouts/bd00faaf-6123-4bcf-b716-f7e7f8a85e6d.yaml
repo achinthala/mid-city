@@ -1,0 +1,19 @@
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: 946cba1f-7e69-406e-a4ea-ff7a9279acb5 # Order Search Name
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: bf54dd03-47b5-4887-9698-74f475636598
+        userCondition: null
+        warning: null
+        width: 100
+    name: Settings
+    uid: 346add03-f58e-44b6-b88f-8c12f0c2fbe9
+    userCondition: null

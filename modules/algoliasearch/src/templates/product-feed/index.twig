@@ -1,0 +1,35 @@
+{% extends "_layouts/cp.twig" %}
+
+{% set title = "Algolia Product Feed" %}
+{% set selectedSubnavItem = 'product-feed' %}
+
+{% block content %}
+    <div class="readable">
+        <p>Writes the catalog CSV Algolia imports.</p>
+        <p class="light">Output: <code>{{ feedStorageAlias }}</code>. Full catalog can take several minutes — watch <a href="{{ url('utilities/queue-manager') }}">Utilities → Queue</a>.</p>
+
+        <blockquote class="note tip">
+            <p><strong>Algolia CSV import URL</strong></p>
+            {% if feedPublicUrl %}
+                <p><code>{{ feedPublicUrl }}</code></p>
+            {% else %}
+                <p><code>{{ feedPublicUrlPath }}</code> (prepend your primary site URL)</p>
+            {% endif %}
+            {% if feedGeneratedAt %}
+                <p>Last generated: {{ feedGeneratedAt }}</p>
+            {% else %}
+                <p class="light">No feed file found yet — generate once below.</p>
+            {% endif %}
+        </blockquote>
+
+        <form method="post" accept-charset="UTF-8">
+            {{ csrfInput() }}
+            {{ actionInput('algolia-search/product-feed/generate') }}
+            {{ redirectInput('algolia-search/product-feed') }}
+            <div class="buttons">
+                <button type="submit" class="btn submit">Generate product feed</button>
+                <a class="btn" href="{{ url('utilities/queue-manager') }}">View queue</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,87 @@
+.o-checkbox {
+    --checkbox-size: 27px;
+    --checkbox-font-size: 14px;
+    --checkbox-font-weight: 500;
+    --checkbox-fill: #{color(white)};
+    --checkbox-color: #{color(gray)};
+    --checkbox-border-color: #{color(gray, border-md)};
+
+    display: flex !important;
+    align-items: center;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: none;
+    }
+    &:focus-visible &__box {
+        outline: -webkit-focus-ring-color auto 1px;
+    }
+
+    &--rounded {
+        --checkbox-border-radius: 4px;
+    }
+
+    &--small {
+        --checkbox-size: 16px;
+        --checkbox-font-size: 12px;
+        --checkbox-font-weight: 700;
+    }
+
+    &__box {
+
+        input[type="checkbox"],
+        input[type="hidden"] {
+            display: none;
+
+            +span {
+                background: var(--checkbox-bg, transparent);
+                position: relative;
+                display: block;
+                width: var(--checkbox-size);
+                height: var(--checkbox-size);
+                border: 1px solid var(--checkbox-border-color);
+                border-radius: var(--checkbox-border-radius, 0px);
+
+                svg {
+                    display: none;
+                    width: 70%;
+                    height: 70%;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+
+                    path {
+                        fill: var(--checkbox-fill);
+                    }
+                }
+            }
+
+            &.selected + span,
+            &:checked + span {
+                --checkbox-border-color: var(--checkbox-color);
+                background-color: var(--checkbox-color);
+
+                svg {
+                    display: block;
+                }
+            }
+        }
+
+    }
+
+    &__label {
+        font-weight: var(--checkbox-font-weight, 500);
+        font-size: var(--checkbox-font-size, 14px);
+        margin-left: 15px;
+    }
+
+
+    &-group {
+        .o-checkbox:not(:last-child) {
+            margin-bottom: 10px;
+        }
+    }
+
+}

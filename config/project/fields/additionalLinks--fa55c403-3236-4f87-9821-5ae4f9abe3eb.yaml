@@ -1,0 +1,32 @@
+columnSuffix: null
+handle: additionalLinks
+instructions: null
+name: 'Contact Links - Additional Links'
+searchable: false
+settings:
+  createButtonLabel: 'Add Link'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 1615c48b-b696-4eec-8146-8eb92b7b28d9 # Link
+        -
+          - handle
+          - link
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

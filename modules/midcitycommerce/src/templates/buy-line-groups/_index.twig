@@ -1,0 +1,19 @@
+{# {% extends "_layouts/cp.twig" %} #}
+{% extends '_layouts/elementindex.twig' %}
+{% set title = "Buy Line Groups" %}
+{% set elementType = 'modules\\midcitycommerce\\elements\\BuyLineGroup' %}
+
+
+{% set crumbs = [
+  {
+    label: 'Buy Line Groups',
+    url: url('commerce/buy-line-groups'),
+  },
+] %}
+
+
+{% block actionButton %}
+  {% if currentUser.can('mcc:create-buy-line-groups') %}
+    <a class="btn submit add icon" href="{{ url('commerce/buy-line-groups/new') }}"> {{ "New Group"|t }}</a>
+	{% endif %}
+{% endblock %}

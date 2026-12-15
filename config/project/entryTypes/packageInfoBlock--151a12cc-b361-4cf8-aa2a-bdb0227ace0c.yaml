@@ -1,0 +1,138 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  cf23b29e-b671-42b9-86f2-86aa3b6b140a:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8ddc5ed1-063b-4a2d-86b4-895891115a3f # Package Info - Height
+            handle: null
+            instructions: null
+            label: Height
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ed35a433-9361-49c4-8b79-5982d7a73fee
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bad09a96-5482-437f-8ba9-a9139a1944b2 # Package Info - Length
+            handle: null
+            instructions: null
+            label: Length
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3e567f32-c80a-44cd-a0ee-a12a5da8f2ad
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5d4d51d1-ca49-4895-8910-c1bb2a592097 # Package Info - Quantity
+            handle: quantity
+            instructions: null
+            label: Quantity
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 61162194-23ad-4c7f-8270-2d24c4dc982b
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7f8d60a9-0172-4c65-8419-90d6c3bea99e # Package Info - Volume
+            handle: null
+            instructions: null
+            label: Volume
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 75c59973-bb45-4e26-89d4-6cf48e16b799
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 690c09bd-b490-4252-8316-ce48394c6d04 # Package Info - Weight
+            handle: null
+            instructions: null
+            label: Weight
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c15645e8-8587-4f81-993c-23097daaccf4
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 017885ef-894f-46f8-acf1-5916d02d8819 # Package Info - Width
+            handle: null
+            instructions: null
+            label: Width
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 41643f05-6011-4803-96ef-b9908d0076df
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-03-03T15:46:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0b61e814-f14c-4030-a927-3c442b93cc41 # Package Info - Description
+            handle: null
+            instructions: null
+            label: Description
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bb81f275-962b-46a8-a01c-5a51cd63081c
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: de915537-a1d0-43f1-82fa-4bc671684c1b
+        userCondition: null
+    thumbFieldKey: null
+handle: packageInfoBlock
+hasTitleField: false
+icon: null
+name: 'Package Info Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

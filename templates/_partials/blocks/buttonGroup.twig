@@ -1,0 +1,18 @@
+
+<div class="o-button-group">
+    {% for button in block.buttons %}
+
+        {% if button.linkField is defined and not button.linkField.isEmpty() %}
+
+            <a
+                class="o-btn"
+                href="{{ button.linkField.getUrl() }}"
+                target="{{ button.linkField.getTarget() }}"
+            >
+                {{ button.linkField.getText() }}
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
+</div>

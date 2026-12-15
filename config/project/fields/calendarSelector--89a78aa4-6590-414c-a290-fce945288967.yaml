@@ -1,0 +1,8 @@
+columnSuffix: obupavvf
+handle: calendarSelector
+instructions: null
+name: 'Calendar Selector'
+searchable: false
+translationKeyFormat: null
+translationMethod: site
+type: Solspace\Calendar\FieldTypes\CalendarFieldType

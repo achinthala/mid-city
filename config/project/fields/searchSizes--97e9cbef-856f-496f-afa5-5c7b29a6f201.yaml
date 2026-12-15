@@ -1,0 +1,16 @@
+columnSuffix: hywzunmp
+handle: searchSizes
+instructions: "List comma-separated size attributes to target for searches.\r\nUse the following format: 2-1/2\", 10', #70\r\nAny sizes identified in the title and title override fields will also be searchable."
+name: 'Search Sizes'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

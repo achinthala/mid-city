@@ -1,0 +1,36 @@
+
+{% if block.headline %}
+    <h2 class="h1">{{ block.headline }}</h2>
+
+    <div class="c-card-slider u-mt-md">
+        <div
+            class="swiper"
+            data-slider-type="navBelow"
+        >
+            <div class="swiper-wrapper">
+                {% for card in block.cards.all() %}
+                    <div class="swiper-slide">
+                        <div class="o-callout o-theme--red">
+                            <h3>{{ card.headline }}</h3>
+                            <h4>{{ card.subtitle }}</h4>
+                            <div class="c-rte u-mb-xs">
+                                {{ card.text|striptags('<p><br><strong><b><em><i><a>')|raw }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {# NAVIGATION #}
+            <div class="swiper-navigation">
+                <div class="swiper-btn-prev">
+                    {{ svg('@webroot/assets/images/icons/left-arrow.svg') }}
+                </div>
+                <div class="swiper-btn-next">
+                    {{ svg('@webroot/assets/images/icons/right-arrow.svg') }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+{% endif %}

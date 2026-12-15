@@ -1,0 +1,74 @@
+allowLineBreaksInTitles: false
+color: yellow
+description: null
+fieldLayouts:
+  4626b30b-ceac-4ccf-af92-d28e26f13cd6:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T15:53:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f7c9f56e-580c-4e70-a634-b7be0e2753f5 # Manager - Full Name
+            handle: null
+            instructions: null
+            label: 'Full Name'
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: be7714d2-c056-4669-9d75-8897a583726a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:53:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0302e25d-b8ec-4188-8a74-5c293f6272e9 # Contact Info - Email
+            handle: null
+            instructions: null
+            label: Email
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4918f0e4-609d-453c-9dfc-eb8df6363c5d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T15:53:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6ac22c81-e4d4-432c-8edd-725d19b99c3f # Contact Info - Phone
+            handle: null
+            instructions: null
+            label: Phone
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2cd06507-364b-431a-a99c-e3ac03a35b85
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 90268be0-bbbb-4a98-b3d5-513738f30e51
+        userCondition: null
+    thumbFieldKey: null
+handle: managerBlock
+hasTitleField: false
+icon: user-tie
+name: 'Manager Block'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

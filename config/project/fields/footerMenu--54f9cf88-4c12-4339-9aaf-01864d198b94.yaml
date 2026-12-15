@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: footerMenu
+instructions: null
+name: 'Footer Menu'
+searchable: false
+settings:
+  createButtonLabel: 'Add Column'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - f5ecdb68-cef6-49ef-b7d7-b6328924ca87 # Footer Menu Column
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 3
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

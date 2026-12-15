@@ -1,0 +1,16 @@
+columnSuffix: fatnhbvu
+handle: description2
+instructions: null
+name: 'FAQs - Description'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 100
+  code: false
+  initialRows: 2
+  multiline: true
+  placeholder: null
+  uiMode: normal
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText

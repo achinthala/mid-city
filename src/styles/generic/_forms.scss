@@ -1,0 +1,39 @@
+// ==========================================================================
+// GENERIC/FORMS
+// ==========================================================================
+
+
+// Semantically, we’d like all forms to be built with `<fieldset>`s and
+// `<legend>`s, but we don’t want to visually see them.
+
+fieldset {
+  border: none;
+}
+
+legend {
+  // visibility: hidden;
+}
+
+
+// Make sure our form elements don’t use any UA-specific font styles: we want
+// them to use ours.
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font: inherit;
+}
+
+
+input[type=text]::-ms-clear {  display: none; width : 0; height: 0; }
+input[type=text]::-ms-reveal {  display: none; width : 0; height: 0; }
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration { display: none; }
+
+select[disabled] {
+  cursor: not-allowed;
+}

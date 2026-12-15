@@ -1,0 +1,54 @@
+{% import "_macros/_images" as images %}
+{% extends "_layouts/page.twig" %}
+
+{% set stores = craft.entries({
+    section: 'stores'
+}).all() %}
+
+{% block main %}
+
+	<section class="o-section o-section--xs o-theme--gray">
+		<div class="o-wrapper">
+			<div class="c-locations-banner">
+				<div class="c-locations-banner__myStore">
+					{% include "_partials/my-store" with {
+						showIcon: true,
+						showDirections : true
+					} %}
+				</div>
+				{% if entry.showroomCta.one() and (entry.showroomCta.one().label or not entry.showroomCta.one().button.isEmpty()) %}
+					<div>
+						{% if entry.showroomCta.one().label %}
+							<span class="u-hide-mobile-down">{{ entry.showroomCta.one().label }}</span>
+							<span style="display: block" class="u-hide-mobile-up">{{ entry.showroomCta.one().label }}</span>
+						{% endif %}
+						{% if not entry.showroomCta.one().button.isEmpty() %}
+							<a href="{{ entry.showroomCta.one().button.getUrl() }}" class="o-btn o-btn--corners u-ml-xs-from-mobile u-mt-xs-until-mobile" target="{{ entry.showroomCta.one().button.getTarget() }}">{{ entry.showroomCta.one().button.getText() }}</a>
+						{% endif %}
+					</div>
+				{% endif %}
+			</div>
+		</div>
+	</section>
+	<section class="o-section o-section--sm o-theme--white">
+		<div class="o-wrapper">
+			<div class="o-modules o-modules--lg">
+				<div class="o-modules__block">
+					<div id="store-locator">
+						{% set data = {
+							stores: craft.storeLocations.locationsResource(stores)
+						} %}
+						<div data-vue-props>{{ data|json_encode|raw }}</div>
+						<div>
+							{% do googleMaps.loadAssets() %}
+						</div>
+					</div>
+				</div>
+				<div class="o-modules__block">
+					{% include "_components/imageCta" %}
+				</div>
+			</div>
+		</div>
+	</section>
+
+{% endblock %}

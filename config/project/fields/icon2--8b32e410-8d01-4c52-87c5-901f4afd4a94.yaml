@@ -1,0 +1,110 @@
+columnSuffix: zfmheaqa
+handle: icon2
+instructions: null
+name: 'Additional Links - Link - Icon'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Checkmark
+        -
+          - value
+          - checkmark
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - Clipboard
+        -
+          - value
+          - clipboard
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Document
+        -
+          - value
+          - document
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Email
+        -
+          - value
+          - email
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - House
+        -
+          - value
+          - house
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Phone
+        -
+          - value
+          - phone
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Question
+        -
+          - value
+          - question
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Geo Pin'
+        -
+          - value
+          - geo-pin
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Shopping Bag'
+        -
+          - value
+          - shopping-bag
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

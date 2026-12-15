@@ -1,0 +1,148 @@
+.c-order-history {
+    overflow-x: clip;
+    overflow-y: visible;
+    margin: -1px;
+    padding: 1px;
+
+    @include mq($until: wide) {
+        margin: calc(-0.33 * var(--callout-padding, 0px));
+    }
+
+    &__header {
+        display: flex;
+        margin-bottom: 24px;
+
+        h3 {
+            margin-right: 20px;
+        }
+
+        button {
+            margin-left: auto;
+        }
+    }
+
+    
+    &__view {
+        --view-change-duration: 0.3s;
+
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        width: 200%;
+        transition: all 0.4s;
+        > * {
+            flex: 0 0 50%;
+            max-width: 50%;
+        }
+
+        &.showOrder {
+            transform: translateX(-50%);
+        }
+
+        > * {
+            --visibility-delay: 0s;
+            transition: opacity var(--view-change-duration), visibility 0s var(--visibility-delay, 0s);
+
+            &.hide {
+                --visibility-delay: var(--view-change-duration);
+                opacity: 0;
+                visibility: 0;
+            }
+        }
+    }
+
+    &__filters {
+        @extend .o-my-account-panel__flex-row;
+        font-size: 12px;
+        margin-bottom: 10px;
+        --flex-gap: 10px;
+
+        h4 {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .o-input {
+            --border-radius: 4px;
+            padding: 11px;
+        }
+        .o-select--input {
+            --border-radius: 4px;
+            padding: 11px;
+        }
+
+        .o-input, 
+        .dp__input {
+            &:focus {
+                outline: 1px solid color(red);
+            }
+        }
+    }
+
+    &__datepicker {
+        max-width: 140px;
+
+        .dp__main {
+            --dp-border-color: var(--border-color, var(--theme-color));
+            font-family: inherit;
+        }
+
+        .dp__input {
+            font-size: 12px;
+            font-weight: 500;
+            font-family: inherit;
+        }
+    }
+
+    &__search {
+        input {
+            @include hideInputArrows;
+
+            &[type="text"] {
+                width: 120px;
+            }
+        }
+
+
+    }
+
+    &__apply {
+        margin-left: auto;
+        padding-top: 17px;
+
+        .o-btn {
+            --btn-pad-y: 10px;
+        }
+    }
+
+    &__table {
+        overflow-x: scroll;
+        overflow-y: hidden;
+        width: 100%;
+
+        .o-table {
+            min-width: 800px;
+            --table-row-pad-y: 14px;
+            --table-col-gap: 20px;
+            --table-font-size: 13px;
+            --thead-font-size: 11px;
+
+            @include mq($until: wide) {
+                --table-col-gap: 12px;
+                --table-row-pad-x: 12px;
+                --table-col-width-id-long: 100px;
+                --table-col-width-unitPrice: 82px;
+            }
+
+            @include mq($until: desktop) {
+                --table-col-gap: 7px;
+                --table-row-pad-x: 8px;
+                --table-col-width-unitPrice: 75px;
+            }
+        }
+    }
+
+    &__pagination {
+        margin-top: 30px;
+    }
+}

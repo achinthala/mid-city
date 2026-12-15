@@ -1,0 +1,30 @@
+.o-button-group {
+    --col-gap: 10px;
+    --row-gap: 10px;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: calc(-0.5 * var(--row-gap)) calc(-0.5 * var(--col-gap));
+
+    & + & {
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    &--full {
+
+        justify-content: stretch;
+
+        > * {
+            flex: 1 1 100px;
+            min-width: max-content;
+        }
+    }
+
+    > .o-btn {
+        margin-top: calc(var(--row-gap) / 2);
+        margin-bottom: calc(var(--row-gap) / 2);
+        margin-left: calc(var(--col-gap) / 2);
+        margin-right: calc(var(--col-gap) / 2);
+    }
+}

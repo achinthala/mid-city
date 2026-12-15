@@ -1,0 +1,13 @@
+columnSuffix: awmmlimu
+handle: disableEclipseSync
+instructions: 'Turn off feeds which sync with eclipse, such as Orders, Products, and Customer Accounts'
+name: 'Disable Eclipse Sync'
+searchable: false
+settings:
+  default: false
+  offLabel: null
+  onLabel: null
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch

@@ -1,0 +1,75 @@
+<footer class="c-footer o-theme--gray">
+	<div class="o-wrapper">
+
+		<div class="c-footer__row c-footer__main-content">
+			<a
+				href="{{ siteUrl() }}"
+				aria-label="home"
+				class="c-footer__logo"
+			>
+				{# {{ svg("@webroot/assets/images/logo.svg") }} #}
+				<img src="/assets/images/mid-city-logo.png" alt="Mid-City Supply Co., Inc." srcset="/assets/images/mid-city-logo_236x119.png, /assets/images/mid-city-logo_472x238.png 1.5x" width="236px" height="119px" />
+			</a>
+			<div class="c-footer__nav">
+				{% include "_components/footer-menu" with {
+					navLinks: footer.footerMenu.all()
+				} %}
+			</div>
+		</div>
+		<div class="c-footer__row c-footer__contact">
+			<div>
+				<span>Follow Us</span>
+				<span class="c-footer__link-group">
+					{% for social in footer.socialLinkSelector %}
+						<a
+							class="c-footer__socialLink"
+							href="{{ siteSettings.socialMedia.one()[social.value] }}"
+							aria-label="{{ social.label }}"
+						>
+							{{ svg("@webroot/assets/images/icons/socials/#{social.value}.svg") }}
+						</a>
+					{% endfor %}
+				</span>
+			</div>
+			<div>
+				<span>Contact Mid-City Supply</span>
+				<span class="c-footer__link-group c-footer__link-group--contacts">
+					{% set contactLinks = footer.contactLinks.one() %}
+					{% if contactLinks.contactInfoLinks.contains('phone') %}
+						{% include "_partials/phone" with {classes: "c-footer__contactLink"} %}
+					{% endif %}
+					{% if contactLinks.contactInfoLinks.contains('email') %}
+						{% include "_partials/email" with {classes: "c-footer__contactLink"} %}
+					{% endif %}
+					
+
+					{% for link in contactLinks.additionalLinks %}
+						{% if not link.linkField.isEmpty() %}
+							<a
+								href="{{ link.linkField.getUrl() }}"
+								target="{{ link.linkField.getTarget() }}"
+								class="c-footer__contactLink"
+							>
+								{{ svg("@webroot/assets/images/icons/#{link.icon}.svg") }}
+								<span>{{ link.linkField.getText() }}</span>
+							</a>
+						{% endif %}
+					{% endfor %}
+				</span>
+			</div>
+		</div>
+		<div class="c-footer__row c-footer__bottom">
+			<div>
+				<img src="/assets/images/bbb.png" alt="Better Business Bureau Accredited Business" width="37px" height="57px" />
+				{% for link in footer.policyLinks|filter(l => not l.linkField.isEmpty() ) %}
+					<a href="{{ link.linkField.getUrl() }}">{{ link.linkField.getText() }}</a>
+				{% endfor %}
+				<a onclick="window.Cookiebot.show()" href="#">Privacy settings</a>
+			</div>
+			<div>Copyright © {{ 'now'|date('Y') }} Mid-City Supply Co., Inc.</div>
+		</div>
+		<div class="c-footer__row c-footer__row--sm">
+			<p>*Daily delivery is only available in Mid-City Supply’s coverage area and is subject to change.</p>
+		</div>
+	</div>
+</footer>

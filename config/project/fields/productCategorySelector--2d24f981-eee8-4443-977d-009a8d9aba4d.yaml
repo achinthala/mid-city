@@ -1,0 +1,22 @@
+columnSuffix: null
+handle: productCategorySelector
+instructions: null
+name: 'Product Category Selector'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionLabel: 'Add a Category'
+  showSearchInput: true
+  showSiteMenu: true
+  source: 'group:de0f66b0-7806-446f-9ad2-1aa8af9f34ee' # Product Type
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list-inline
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Categories

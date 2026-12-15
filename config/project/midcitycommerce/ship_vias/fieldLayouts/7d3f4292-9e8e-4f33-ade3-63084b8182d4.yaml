@@ -1,0 +1,31 @@
+tabs:
+  -
+    elementCondition: null
+    elements:
+      -
+        elementCondition: null
+        fieldUid: a6977c7d-6888-4cb6-ae1b-9755571b4e7d # Store Selector
+        instructions: null
+        label: null
+        required: true
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 5858f786-9c81-4448-bdf8-0966d3b55673
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        elementCondition: null
+        fieldUid: 39b747d5-6ad3-4819-b6c2-a207b9e70891 # Override User Ship Branch
+        instructions: null
+        label: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 4422beb0-5cc5-4d6c-af17-4b0cbd2d40e7
+        userCondition: null
+        warning: null
+        width: 100
+    name: settings
+    uid: b1441d2a-2beb-4ba7-b006-ffdb23814edf
+    userCondition: null

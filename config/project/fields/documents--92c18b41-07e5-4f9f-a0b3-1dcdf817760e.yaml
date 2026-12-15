@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: documents
+instructions: null
+name: Documents
+searchable: false
+settings:
+  createButtonLabel: 'New Document'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - cc41e926-4f1a-4542-9d5e-d6a1ee18350d # Document
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: true
+  viewMode: cards-grid
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

@@ -1,0 +1,60 @@
+.c-image-slider {
+    --swiper-nav-btn-size: 60px;
+    --swiper-nav-btn-gap: 50px;
+
+    position: relative;
+    margin: auto;
+
+    @include mq($until: tablet) {
+        --swiper-nav-btn-size: 40px;
+        --swiper-nav-btn-gap: 25px;
+    }
+
+    @include mq($until: mobile-lg) {
+        --swiper-nav-btn-gap: 20px;
+    }
+
+    @include mq($until: mobile) {
+        --swiper-nav-btn-gap: 10px;
+    }
+
+    &__slider {
+        padding: 0px calc(var(--swiper-nav-btn-size) + var(--swiper-nav-btn-gap));
+        
+        @include mq($until: 340px) {
+            padding: 0px;
+            max-width: 270px;
+            margin: auto;
+        }
+
+        .swiper-slide {
+            height: unset;
+            display: flex;
+        }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+
+        @include mq($until: 340px) {
+            position: relative;
+            top: unset;
+            left: unset;
+            transform: unset;
+        }
+
+        .swiper-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            @include mq($until: 340px) {
+                justify-content: space-around;
+            }
+        }
+    }
+}

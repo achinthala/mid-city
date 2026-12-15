@@ -1,0 +1,5 @@
+{% set data = {
+    userIsLoggedIn: currentUser ? true : false,
+    initialQty: currentUser ? craft.mcCommerce.getCart().itemCount : 0,
+} %}
+<div data-vue-props>{{ data|json_encode|raw }}</div>

@@ -1,0 +1,137 @@
+fieldLayouts:
+  651a9510-88e7-44c2-8ed2-788f504e25c3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1f6cf049-ec80-4f73-8ca2-f99bb2937053 # Featured Products
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: da453acf-6bac-4831-9ff3-ba78d232b984
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Featured Products'
+        uid: 64cb7af6-bd73-4222-a705-e762467f2c14
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            dismissible: true
+            elementCondition: null
+            style: tip
+            tip: 'If no alternate labels are provided, the spec name will be displayed as the filter name.'
+            type: craft\fieldlayoutelements\Tip
+            uid: f1b691d6-86bc-4efd-9770-39727466cd11
+            userCondition: null
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 31e16658-c494-41f1-9142-9e9de0147c77 # Product Search Filters
+            handle: null
+            instructions: 'The search filters selected here will be loaded for standard search results as well as product category pages. Category pages have the option to add additional search filters as well.'
+            label: 'Default Product Search Filters'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 61751366-afc4-4f28-a63d-520159158223
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9007e0cb-4186-4bf6-8d52-5e1e55d6f13a # No Results Message
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e5f4bc60-73e7-471a-9999-a4c43f5672e0
+            userCondition: null
+            warning: null
+            width: 100
+        name: Search
+        uid: b5545e4f-95a5-4989-b5ca-7e28522b6790
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7b7fecb9-4de2-4bfa-8e36-04ac368c6a42 # Questions Callout
+            handle: null
+            instructions: null
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a9fb356f-938a-41ab-826f-b1b0aeeb410e
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Details Pages'
+        uid: 5fbebf0b-1a4c-4a32-b1a6-e55792bcd6ba
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7bb941d8-fd88-4fde-97e9-b709c3559f32 # Featured Image
+            handle: null
+            instructions: 'Select a default featured image for product categories'
+            label: 'Category Featured Image'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a2152abd-e869-4b67-bda7-27b08e99627c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 99f4d0f3-1fb2-439c-8af1-fd77740b6a2e # Product Featured Image
+            handle: null
+            instructions: 'Select a default featured image for product listings'
+            label: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1a828f5d-a501-40ce-b858-556b561bb2bc
+            userCondition: null
+            warning: null
+            width: 100
+        name: Defaults
+        uid: 1fce5ec9-86eb-4e4d-a35b-9589db12642f
+        userCondition: null
+    thumbFieldKey: null
+handle: productSettings
+name: Products
+sortOrder: 7

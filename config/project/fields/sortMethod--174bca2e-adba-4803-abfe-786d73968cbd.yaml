@@ -1,0 +1,55 @@
+columnSuffix: tmmevgza
+handle: sortMethod
+instructions: null
+name: 'Blocks - Table Lookup - Settings - Sort Method'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - None
+        -
+          - value
+          - none
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - Tables
+        -
+          - value
+          - tables
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Tables and Rows'
+        -
+          - value
+          - tablesAndRows
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Combine Tables'
+        -
+          - value
+          - combineTables
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown

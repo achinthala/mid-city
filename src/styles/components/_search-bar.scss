@@ -1,0 +1,266 @@
+.c-search-bar {
+    --search-dropdown-tDuration: 0.24s;
+    --search-dropdown-max-height: 400px;
+    --search-btn-size: 1.75em;
+    --search-results-padding: 20px;
+
+
+    position: relative;
+    z-index: z-index(search-bar);
+    font-size: 16px;
+
+    @media only screen and (max-height: 560px) {
+        --search-dropdown-max-height: calc( 94vh - 135px );
+    }
+
+    @mixin smallDisplay() {
+        @include mq($from: tablet-lg, $until: 1080px) {
+            @content;
+        }
+        @include mq($until: mobile-lg) {
+            @content;
+        }
+    }
+
+    &__input {
+        display: block;
+        width: 100%;
+        transition: border-radius 0.2s var(--search-dropdown-tDuration);
+        padding-right: calc(20px + var(--search-btn-size));
+
+
+        &:placeholder-shown {
+            text-overflow: ellipsis;
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &.active {
+            transition: border-radius 0s;
+            border-radius: 8px 8px 0px 0px
+        }
+    }
+
+    &--small &__input {
+        padding: 10px 12px;
+        padding-right: calc(12px + var(--search-btn-size));
+    }
+
+    &--products input::placeholder {
+        color: color(gray);
+    }
+
+    &__submit {
+        @include buttonReset();
+        position: absolute;
+        top: 50%;
+        right: 11px;
+        transform: translateY(-50%);
+        width: var(--search-btn-size);
+        height: var(--search-btn-size);
+        padding: 4px;
+        border-radius: 4px;
+        transition: opacity 0.2s, background-color 0.3s;
+
+        &[disabled] {
+            opacity: 0.5;
+        }
+
+        &:hover {
+            background-color: color(gray, hover);
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+
+            path {
+                fill: var(--icon-color, #{color(red)});
+            }
+        }
+    }
+
+    &--small &__submit {
+        right: 10px;
+    }
+
+    &__dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: 0px;
+        overflow: hidden;
+        transition: max-height var(--search-dropdown-tDuration) ease-out;      
+        
+        @include smallDisplay {
+            overflow: scroll;
+        }        
+        
+        &.active {
+            max-height: var(--search-dropdown-max-height);
+            border-top: 1px solid var(--border-color);
+            border-radius: 0px 0px 8px 8px;
+        }
+    }
+
+    &--products &__dropdown {
+        background-color: color(white);
+        box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    &__results-layout {
+        display: flex;
+        font-size: 14px;
+
+        
+        @include smallDisplay {
+            flex-direction: column;
+        }
+    }
+
+    &__results-group {
+        padding: 10px var(--search-results-padding);
+        max-height: var(--search-dropdown-max-height);
+        overflow: scroll;
+        flex: 1 1 auto;
+
+        @include smallDisplay {
+            max-height: unset;
+            overflow: hidden;
+
+            &[data-count="0"] {
+                display: none;
+            }
+        }
+
+        &:not(:last-child) {
+            border-right: 1px solid color(gray, border-md);
+
+            @include smallDisplay {
+                border-right: none;
+            }
+        }
+
+        &[data-results="categories"] {
+            flex: 0 0 215px;
+
+            @include smallDisplay {
+                flex: unset;
+            }
+        }
+
+        &[data-results="products"] {
+
+        }
+
+        > strong {
+            color: color(red);
+            display: block;
+            margin-bottom: 15px;
+        }
+    }
+    
+    &__results {
+        list-style: none;
+        font-weight: 500;
+
+        li {
+            
+            a, button {
+                display: block;
+                text-decoration: none;
+                color: inherit;
+                line-height: 1.2;
+                transition: background-color 0.2s;
+                margin: 0px calc(-1 * var(--search-results-padding));
+                padding: 8px var(--search-results-padding);
+
+                &:hover {
+                    background-color: color(gray, hover);
+                }
+
+                span {
+                    color: var(--color-2);
+                    font-weight: 400;
+                    display: inline-block;
+                    margin-left: 2ch;
+                }
+            }
+
+            button {
+                border: none;
+                background-color: transparent;
+                width: calc(100% + 2 * var(--search-results-padding));
+                text-align: left;
+            }
+        }
+    }
+
+    &__results &__category-result {
+
+        @include smallDisplay {
+            // hide 4th and after
+            + li + li + li {
+                display: none;
+            }
+        }
+
+        a {
+            position: relative;
+            // color: color(red);
+            // background-color: #E9E9E9;
+            // padding: 5px var(--search-results-padding);
+            // border-bottom: 1px solid color(gray, border-md);
+
+            &:hover {
+                // background-color: #C0C0C0;
+            }
+    
+            &::after {
+                content: "";
+                display: block;
+                position: absolute;
+                width: 8px;
+                height: 8px;
+                border-right: 2px solid color(red);
+                border-bottom: 2px solid color(red);
+                top: 50%;
+                right: calc(var(--search-results-padding) - 10px);
+                transform: translate(-50%, -50%) rotate(-45deg);
+            }
+
+
+            > span {
+                display: block;
+                color: color(gray, text-light);
+                font-size: 12px;
+                line-height: 1;
+                margin-left: 0px;
+                margin-bottom: 4px;
+            }
+
+            > div {
+
+            }
+        }
+
+
+        &:first-child a {
+            // border-top: 1px solid color(gray, border-md);
+        }
+    }
+
+    &--products &__results button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    
+    &__pageFilter {
+        @include pageFilter($zIndex: 900, $opacity: 0.5, $tDuration: 0.3s );
+    }
+}

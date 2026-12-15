@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: organizations
+instructions: null
+name: 'Blocks - Organizations - Organizations'
+searchable: false
+settings:
+  createButtonLabel: 'Add Organization'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 6e99db92-ec0d-4846-bf0a-4ec20275c599 # Organization
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

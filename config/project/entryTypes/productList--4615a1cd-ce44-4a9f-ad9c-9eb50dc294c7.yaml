@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  f95f72eb-5501-4731-b7d8-4ec2b45a6319:
+    cardThumbAlignment: end
+    cardView:
+      - 'layoutElement:d1f1efc4-014c-487a-8f8b-e8bee29ee5a5'
+      - 'layoutElement:556d817b-5a0f-4ad4-ac6a-44e4dba54ddc'
+      - 'layoutElement:7229ce9d-9641-4b07-95f4-d2bba029f522'
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-03-03T16:09:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5734cfeb-d716-490e-b84b-e7d657ff2034 # Blocks - Product List - Products
+            handle: null
+            instructions: null
+            label: Products
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b0b743f7-3738-4104-b550-04c691db5aff
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:09:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 73d8f4b3-97ca-4690-8b15-6d267ff5c000 # Blocks - Product List - MC Numbers
+            handle: null
+            instructions: null
+            label: 'MC Numbers'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d1f1efc4-014c-487a-8f8b-e8bee29ee5a5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:09:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 69bd9289-d2a1-41f3-9b8b-2e3d49e321ae # Blocks - Product List - Sort
+            handle: null
+            instructions: null
+            label: Sort
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 556d817b-5a0f-4ad4-ac6a-44e4dba54ddc
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-03-03T16:09:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a011e308-4bbe-4d9f-b1f5-73205876a01d # Blocks - Product List - Allow Out Of Stock
+            handle: null
+            instructions: null
+            label: 'Allow Out Of Stock'
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7229ce9d-9641-4b07-95f4-d2bba029f522
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: edee8b1f-76ad-41ae-ad65-16523544b323
+        userCondition: null
+    thumbFieldKey: 'layoutElement:b0b743f7-3738-4104-b550-04c691db5aff'
+handle: productList
+hasTitleField: false
+icon: toolbox
+name: 'Product List'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

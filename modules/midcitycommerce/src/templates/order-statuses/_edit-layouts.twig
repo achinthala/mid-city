@@ -1,0 +1,25 @@
+{% extends "commerce/_layouts/settings.twig" %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = "Order Status Field Layout" %}
+{% set fullPageForm = true %}
+
+{% if not craft.app.config.general.allowAdminChanges %}
+    {% redirect "commerce/order-statuses" %}
+{% endif %}
+
+{% block content %}
+    {# Have the form submit to order-statuses-field-layout/save controller action #}
+    {{ actionInput('commerce/admin/order-statuses-field-layout/save') }}
+    
+    {# Have the save action redirect to index view afterward #}
+    {{ redirectInput('commerce/settings/order-status-fields') }}
+
+    {{ forms.fieldLayoutDesignerField({
+        fieldLayout: craft.app.fields.getLayoutByType(
+            'modules\\midcitycommerce\\elements\\OrderStatus'
+        ),
+    }) }}
+  
+  
+{% endblock %}
